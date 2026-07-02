@@ -1,0 +1,1311 @@
+{
+  "corpus_path": "Foundation Models and CoreML",
+  "file_count": 71,
+  "files": [
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Apple Intelligence Group Lab.md",
+      "original_name": "Apple Intelligence Group Lab.md",
+      "path": "Apple Intelligence Group Lab.md",
+      "relative_path": "Apple Intelligence Group Lab.md",
+      "session_path": "Apple Intelligence Group Lab.md",
+      "session_title": "Apple Intelligence Group Lab"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Best practices for integrating visual intelligence in your app.md",
+      "original_name": "Best practices for integrating visual intelligence in your app.md",
+      "path": "Best practices for integrating visual intelligence in your app/Best practices for integrating visual intelligence in your app.md",
+      "relative_path": "Best practices for integrating visual intelligence in your app/Best practices for integrating visual intelligence in your app.md",
+      "session_path": "Best practices for integrating visual intelligence in your app",
+      "session_title": "Best practices for integrating visual intelligence in your app"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "code examples.swift",
+      "original_name": "code examples.swift",
+      "path": "Best practices for integrating visual intelligence in your app/code examples.swift",
+      "relative_path": "Best practices for integrating visual intelligence in your app/code examples.swift",
+      "session_path": "Best practices for integrating visual intelligence in your app",
+      "session_title": "Best practices for integrating visual intelligence in your app"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Bring an LLM provider to the Foundation Models framework.md",
+      "original_name": "Bring an LLM provider to the Foundation Models framework.md",
+      "path": "Bring an LLM provider to the Foundation Models framework/Bring an LLM provider to the Foundation Models framework.md",
+      "relative_path": "Bring an LLM provider to the Foundation Models framework/Bring an LLM provider to the Foundation Models framework.md",
+      "session_path": "Bring an LLM provider to the Foundation Models framework",
+      "session_title": "Bring an LLM provider to the Foundation Models framework"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "Bring an LLM provider to the Foundation Models framework/Code Examples.swift",
+      "relative_path": "Bring an LLM provider to the Foundation Models framework/Code Examples.swift",
+      "session_path": "Bring an LLM provider to the Foundation Models framework",
+      "session_title": "Bring an LLM provider to the Foundation Models framework"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "resources.md",
+      "original_name": "resources.md",
+      "path": "Bring an LLM provider to the Foundation Models framework/resources.md",
+      "relative_path": "Bring an LLM provider to the Foundation Models framework/resources.md",
+      "session_path": "Bring an LLM provider to the Foundation Models framework",
+      "session_title": "Bring an LLM provider to the Foundation Models framework"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Build agentic app experiences with the Foundation Models framework.md",
+      "original_name": "Build agentic app experiences with the Foundation Models framework.md",
+      "path": "Build agentic app experiences with the Foundation Models framework/Build agentic app experiences with the Foundation Models framework.md",
+      "relative_path": "Build agentic app experiences with the Foundation Models framework/Build agentic app experiences with the Foundation Models framework.md",
+      "session_path": "Build agentic app experiences with the Foundation Models framework",
+      "session_title": "Build agentic app experiences with the Foundation Models framework"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "Build agentic app experiences with the Foundation Models framework/Code Examples.swift",
+      "relative_path": "Build agentic app experiences with the Foundation Models framework/Code Examples.swift",
+      "session_path": "Build agentic app experiences with the Foundation Models framework",
+      "session_title": "Build agentic app experiences with the Foundation Models framework"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Build agentic app experiences with the Foundation Models framework/Resources.md",
+      "relative_path": "Build agentic app experiences with the Foundation Models framework/Resources.md",
+      "session_path": "Build agentic app experiences with the Foundation Models framework",
+      "session_title": "Build agentic app experiences with the Foundation Models framework"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Build AI-powered scripts with the fm CLI and Python SDK.md",
+      "original_name": "Build AI-powered scripts with the fm CLI and Python SDK.md",
+      "path": "Build AI-powered scripts with the fm CLI and Python SDK/Build AI-powered scripts with the fm CLI and Python SDK.md",
+      "relative_path": "Build AI-powered scripts with the fm CLI and Python SDK/Build AI-powered scripts with the fm CLI and Python SDK.md",
+      "session_path": "Build AI-powered scripts with the fm CLI and Python SDK",
+      "session_title": "Build AI-powered scripts with the fm CLI and Python SDK"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Exmaples.swift",
+      "path": "Build AI-powered scripts with the fm CLI and Python SDK/Code Exmaples.swift",
+      "relative_path": "Build AI-powered scripts with the fm CLI and Python SDK/Code Exmaples.swift",
+      "session_path": "Build AI-powered scripts with the fm CLI and Python SDK",
+      "session_title": "Build AI-powered scripts with the fm CLI and Python SDK"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "resources.md",
+      "original_name": "resources.md",
+      "path": "Build AI-powered scripts with the fm CLI and Python SDK/resources.md",
+      "relative_path": "Build AI-powered scripts with the fm CLI and Python SDK/resources.md",
+      "session_path": "Build AI-powered scripts with the fm CLI and Python SDK",
+      "session_title": "Build AI-powered scripts with the fm CLI and Python SDK"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Build intelligent Siri experiences with App Schemas.md",
+      "original_name": "Build intelligent Siri experiences with App Schemas.md",
+      "path": "Build intelligent Siri experiences with App Schemas/Build intelligent Siri experiences with App Schemas.md",
+      "relative_path": "Build intelligent Siri experiences with App Schemas/Build intelligent Siri experiences with App Schemas.md",
+      "session_path": "Build intelligent Siri experiences with App Schemas",
+      "session_title": "Build intelligent Siri experiences with App Schemas"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "Build intelligent Siri experiences with App Schemas/Code Examples.swift",
+      "relative_path": "Build intelligent Siri experiences with App Schemas/Code Examples.swift",
+      "session_path": "Build intelligent Siri experiences with App Schemas",
+      "session_title": "Build intelligent Siri experiences with App Schemas"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "resources.md",
+      "original_name": "resources.md",
+      "path": "Build intelligent Siri experiences with App Schemas/resources.md",
+      "relative_path": "Build intelligent Siri experiences with App Schemas/resources.md",
+      "session_path": "Build intelligent Siri experiences with App Schemas",
+      "session_title": "Build intelligent Siri experiences with App Schemas"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Build with the new Apple Foundation Model on Private Cloud Compute.md",
+      "original_name": "Build with the new Apple Foundation Model on Private Cloud Compute.md",
+      "path": "Build with the new Apple Foundation Model on Private Cloud Compute/Build with the new Apple Foundation Model on Private Cloud Compute.md",
+      "relative_path": "Build with the new Apple Foundation Model on Private Cloud Compute/Build with the new Apple Foundation Model on Private Cloud Compute.md",
+      "session_path": "Build with the new Apple Foundation Model on Private Cloud Compute",
+      "session_title": "Build with the new Apple Foundation Model on Private Cloud Compute"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "Build with the new Apple Foundation Model on Private Cloud Compute/Code Examples.swift",
+      "relative_path": "Build with the new Apple Foundation Model on Private Cloud Compute/Code Examples.swift",
+      "session_path": "Build with the new Apple Foundation Model on Private Cloud Compute",
+      "session_title": "Build with the new Apple Foundation Model on Private Cloud Compute"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Build with the new Apple Foundation Model on Private Cloud Compute/Resources.md",
+      "relative_path": "Build with the new Apple Foundation Model on Private Cloud Compute/Resources.md",
+      "session_path": "Build with the new Apple Foundation Model on Private Cloud Compute",
+      "session_title": "Build with the new Apple Foundation Model on Private Cloud Compute"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Code Along - Make your app available to Siri.md",
+      "original_name": "Code Along - Make your app availabe to Siri.md",
+      "path": "Code Along - Make your app available to Siri/Code Along - Make your app availabe to Siri.md",
+      "relative_path": "Code Along - Make your app available to Siri/Code Along - Make your app availabe to Siri.md",
+      "session_path": "Code Along - Make your app available to Siri",
+      "session_title": "Code Along - Make your app available to Siri"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Code Along - Make your app available to Siri/Resources.md",
+      "relative_path": "Code Along - Make your app available to Siri/Resources.md",
+      "session_path": "Code Along - Make your app available to Siri",
+      "session_title": "Code Along - Make your app available to Siri"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Coding Intelligence, Machine Learning & AI Group Lab.md",
+      "original_name": "Coding Intelligence, Machine Learning & AI Group Lab.md",
+      "path": "Coding Intelligence, Machine Learning & AI Group Lab.md",
+      "relative_path": "Coding Intelligence, Machine Learning & AI Group Lab.md",
+      "session_path": "Coding Intelligence, Machine Learning & AI Group Lab.md",
+      "session_title": "Coding Intelligence, Machine Learning & AI Group Lab"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "Create high-quality images using Image Playground/Code Examples.swift",
+      "relative_path": "Create high-quality images using Image Playground/Code Examples.swift",
+      "session_path": "Create high-quality images using Image Playground",
+      "session_title": "Create high-quality images using Image Playground"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Create high-quality images using Image Playground.md",
+      "original_name": "Create high-quality images using Image Playground.md",
+      "path": "Create high-quality images using Image Playground/Create high-quality images using Image Playground.md",
+      "relative_path": "Create high-quality images using Image Playground/Create high-quality images using Image Playground.md",
+      "session_path": "Create high-quality images using Image Playground",
+      "session_title": "Create high-quality images using Image Playground"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Exmaples.swift",
+      "path": "Create robust evaluations for agentic apps/Code Exmaples.swift",
+      "relative_path": "Create robust evaluations for agentic apps/Code Exmaples.swift",
+      "session_path": "Create robust evaluations for agentic apps",
+      "session_title": "Create robust evaluations for agentic apps"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Create robust evaluations for agentic apps.md",
+      "original_name": "Create robust evaluations for agentic apps.md",
+      "path": "Create robust evaluations for agentic apps/Create robust evaluations for agentic apps.md",
+      "relative_path": "Create robust evaluations for agentic apps/Create robust evaluations for agentic apps.md",
+      "session_path": "Create robust evaluations for agentic apps",
+      "session_title": "Create robust evaluations for agentic apps"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Create robust evaluations for agentic apps/Resources.md",
+      "relative_path": "Create robust evaluations for agentic apps/Resources.md",
+      "session_path": "Create robust evaluations for agentic apps",
+      "session_title": "Create robust evaluations for agentic apps"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Create UI prototypes using agents in Xcode.md",
+      "original_name": "Create UI prototypes using agents in Xcode.md",
+      "path": "Create UI prototypes using agents in Xcode/Create UI prototypes using agents in Xcode.md",
+      "relative_path": "Create UI prototypes using agents in Xcode/Create UI prototypes using agents in Xcode.md",
+      "session_path": "Create UI prototypes using agents in Xcode",
+      "session_title": "Create UI prototypes using agents in Xcode"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Debug and profile agentic app experiences with Instruments.md",
+      "original_name": "Debug and profile agentic app experiences with Instruments.md",
+      "path": "Debug and profile agentic app experiences with Instruments/Debug and profile agentic app experiences with Instruments.md",
+      "relative_path": "Debug and profile agentic app experiences with Instruments/Debug and profile agentic app experiences with Instruments.md",
+      "session_path": "Debug and profile agentic app experiences with Instruments",
+      "session_title": "Debug and profile agentic app experiences with Instruments"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Debug and profile agentic app experiences with Instruments/Resources.md",
+      "relative_path": "Debug and profile agentic app experiences with Instruments/Resources.md",
+      "session_path": "Debug and profile agentic app experiences with Instruments",
+      "session_title": "Debug and profile agentic app experiences with Instruments"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Discover new capabilities in the App Intents framework.md",
+      "original_name": "Discover new capabilities in the App Intents framework.md",
+      "path": "Discover new capabilities in the App Intents framework/Discover new capabilities in the App Intents framework.md",
+      "relative_path": "Discover new capabilities in the App Intents framework/Discover new capabilities in the App Intents framework.md",
+      "session_path": "Discover new capabilities in the App Intents framework",
+      "session_title": "Discover new capabilities in the App Intents framework"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Discover new capabilities in the App Intents framework/Resources.md",
+      "relative_path": "Discover new capabilities in the App Intents framework/Resources.md",
+      "session_path": "Discover new capabilities in the App Intents framework",
+      "session_title": "Discover new capabilities in the App Intents framework"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "Dive into Core AI model authoring and optimization/Code Examples.swift",
+      "relative_path": "Dive into Core AI model authoring and optimization/Code Examples.swift",
+      "session_path": "Dive into Core AI model authoring and optimization",
+      "session_title": "Dive into Core AI model authoring and optimization"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Dive into Core AI model authoring and optimization.md",
+      "original_name": "Dive into Core AI model authoring and optimization.md",
+      "path": "Dive into Core AI model authoring and optimization/Dive into Core AI model authoring and optimization.md",
+      "relative_path": "Dive into Core AI model authoring and optimization/Dive into Core AI model authoring and optimization.md",
+      "session_path": "Dive into Core AI model authoring and optimization",
+      "session_title": "Dive into Core AI model authoring and optimization"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Dive into Core AI model authoring and optimization/Resources.md",
+      "relative_path": "Dive into Core AI model authoring and optimization/Resources.md",
+      "session_path": "Dive into Core AI model authoring and optimization",
+      "session_title": "Dive into Core AI model authoring and optimization"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "Explore advanced App Intents features for Siri and Apple Intelligence/Code Examples.swift",
+      "relative_path": "Explore advanced App Intents features for Siri and Apple Intelligence/Code Examples.swift",
+      "session_path": "Explore advanced App Intents features for Siri and Apple Intelligence",
+      "session_title": "Explore advanced App Intents features for Siri and Apple Intelligence"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Explore advanced App Intents features for Siri and Apple Intelligence.md",
+      "original_name": "Explore advanced App Intents features for Siri and Apple Intelligence.md",
+      "path": "Explore advanced App Intents features for Siri and Apple Intelligence/Explore advanced App Intents features for Siri and Apple Intelligence.md",
+      "relative_path": "Explore advanced App Intents features for Siri and Apple Intelligence/Explore advanced App Intents features for Siri and Apple Intelligence.md",
+      "session_path": "Explore advanced App Intents features for Siri and Apple Intelligence",
+      "session_title": "Explore advanced App Intents features for Siri and Apple Intelligence"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Explore advanced App Intents features for Siri and Apple Intelligence/Resources.md",
+      "relative_path": "Explore advanced App Intents features for Siri and Apple Intelligence/Resources.md",
+      "session_path": "Explore advanced App Intents features for Siri and Apple Intelligence",
+      "session_title": "Explore advanced App Intents features for Siri and Apple Intelligence"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "Improve your prompts by hill-climbing with Evaluations/Code Examples.swift",
+      "relative_path": "Improve your prompts by hill-climbing with Evaluations/Code Examples.swift",
+      "session_path": "Improve your prompts by hill-climbing with Evaluations",
+      "session_title": "Improve your prompts by hill-climbing with Evaluations"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Improve your prompts by hill-climbing with Evaluations.md",
+      "original_name": "Improve your prompts by hill-climbing with Evaluations.md",
+      "path": "Improve your prompts by hill-climbing with Evaluations/Improve your prompts by hill-climbing with Evaluations.md",
+      "relative_path": "Improve your prompts by hill-climbing with Evaluations/Improve your prompts by hill-climbing with Evaluations.md",
+      "session_path": "Improve your prompts by hill-climbing with Evaluations",
+      "session_title": "Improve your prompts by hill-climbing with Evaluations"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Improve your prompts by hill-climbing with Evaluations/Resources.md",
+      "relative_path": "Improve your prompts by hill-climbing with Evaluations/Resources.md",
+      "session_path": "Improve your prompts by hill-climbing with Evaluations",
+      "session_title": "Improve your prompts by hill-climbing with Evaluations"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "Integrate on-device AI models into your app using Core AI/Code Examples.swift",
+      "relative_path": "Integrate on-device AI models into your app using Core AI/Code Examples.swift",
+      "session_path": "Integrate on-device AI models into your app using Core AI",
+      "session_title": "Integrate on-device AI models into your app using Core AI"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Integrate on-device AI models into your app using Core AI.md",
+      "original_name": "Integrate on-device AI models into your app using Core AI.md",
+      "path": "Integrate on-device AI models into your app using Core AI/Integrate on-device AI models into your app using Core AI.md",
+      "relative_path": "Integrate on-device AI models into your app using Core AI/Integrate on-device AI models into your app using Core AI.md",
+      "session_path": "Integrate on-device AI models into your app using Core AI",
+      "session_title": "Integrate on-device AI models into your app using Core AI"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Integrate on-device AI models into your app using Core AI/Resources.md",
+      "relative_path": "Integrate on-device AI models into your app using Core AI/Resources.md",
+      "session_path": "Integrate on-device AI models into your app using Core AI",
+      "session_title": "Integrate on-device AI models into your app using Core AI"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "LLM search using Core Spotlight/Code Examples.swift",
+      "relative_path": "LLM search using Core Spotlight/Code Examples.swift",
+      "session_path": "LLM search using Core Spotlight",
+      "session_title": "LLM search using Core Spotlight"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "LLM search using Core Spotlight.md",
+      "original_name": "LLM search using Core Spotlight.md",
+      "path": "LLM search using Core Spotlight/LLM search using Core Spotlight.md",
+      "relative_path": "LLM search using Core Spotlight/LLM search using Core Spotlight.md",
+      "session_path": "LLM search using Core Spotlight",
+      "session_title": "LLM search using Core Spotlight"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "LLM search using Core Spotlight/Resources.md",
+      "relative_path": "LLM search using Core Spotlight/Resources.md",
+      "session_path": "LLM search using Core Spotlight",
+      "session_title": "LLM search using Core Spotlight"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Machine Learning & AI Group Lab.md",
+      "original_name": "Machine Learning & AI Group Lab.md",
+      "path": "Machine Learning & AI Group Lab.md",
+      "relative_path": "Machine Learning & AI Group Lab.md",
+      "session_path": "Machine Learning & AI Group Lab.md",
+      "session_title": "Machine Learning & AI Group Lab"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Meet Core AI.md",
+      "original_name": "Meet Core AI.md",
+      "path": "Meet Core AI/Meet Core AI.md",
+      "relative_path": "Meet Core AI/Meet Core AI.md",
+      "session_path": "Meet Core AI",
+      "session_title": "Meet Core AI"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Meet Core AI/Resources.md",
+      "relative_path": "Meet Core AI/Resources.md",
+      "session_path": "Meet Core AI",
+      "session_title": "Meet Core AI"
+    },
+    {
+      "kind": "sample-code",
+      "language": "swift",
+      "normalized_name": "Sample Code.swift",
+      "original_name": "Sample Code.swift",
+      "path": "Meet Core AI/Sample Code.swift",
+      "relative_path": "Meet Core AI/Sample Code.swift",
+      "session_path": "Meet Core AI",
+      "session_title": "Meet Core AI"
+    },
+    {
+      "kind": "sample-code",
+      "language": "swift",
+      "normalized_name": "Code Samples.swift",
+      "original_name": "Code Samples.swift",
+      "path": "Meet the Evaluations framework/Code Samples.swift",
+      "relative_path": "Meet the Evaluations framework/Code Samples.swift",
+      "session_path": "Meet the Evaluations framework",
+      "session_title": "Meet the Evaluations framework"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Meet the Evaluations framework.md",
+      "original_name": "Meet the Evaluations framework.md",
+      "path": "Meet the Evaluations framework/Meet the Evaluations framework.md",
+      "relative_path": "Meet the Evaluations framework/Meet the Evaluations framework.md",
+      "session_path": "Meet the Evaluations framework",
+      "session_title": "Meet the Evaluations framework"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Meet the Evaluations framework/Resources.md",
+      "relative_path": "Meet the Evaluations framework/Resources.md",
+      "session_path": "Meet the Evaluations framework",
+      "session_title": "Meet the Evaluations framework"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Exmaples.swift",
+      "path": "Meet the Music Understanding framework/Code Exmaples.swift",
+      "relative_path": "Meet the Music Understanding framework/Code Exmaples.swift",
+      "session_path": "Meet the Music Understanding framework",
+      "session_title": "Meet the Music Understanding framework"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Meet the Music Understanding framework.md",
+      "original_name": "Meet the Music Understanding framework.md",
+      "path": "Meet the Music Understanding framework/Meet the Music Understanding framework.md",
+      "relative_path": "Meet the Music Understanding framework/Meet the Music Understanding framework.md",
+      "session_path": "Meet the Music Understanding framework",
+      "session_title": "Meet the Music Understanding framework"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Meet the Music Understanding framework/Resources.md",
+      "relative_path": "Meet the Music Understanding framework/Resources.md",
+      "session_path": "Meet the Music Understanding framework",
+      "session_title": "Meet the Music Understanding framework"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "Secure your app - mitigate risks to agentic features/Code Examples.swift",
+      "relative_path": "Secure your app - mitigate risks to agentic features/Code Examples.swift",
+      "session_path": "Secure your app - mitigate risks to agentic features",
+      "session_title": "Secure your app - mitigate risks to agentic features"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Secure your app - mitigate risks to agentic features/Resources.md",
+      "relative_path": "Secure your app - mitigate risks to agentic features/Resources.md",
+      "session_path": "Secure your app - mitigate risks to agentic features",
+      "session_title": "Secure your app - mitigate risks to agentic features"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Secure your app - mitigate risks to agentic features.md",
+      "original_name": "Secure your app - mitigate risks to agentic features.md",
+      "path": "Secure your app - mitigate risks to agentic features/Secure your app - mitigate risks to agentic features.md",
+      "relative_path": "Secure your app - mitigate risks to agentic features/Secure your app - mitigate risks to agentic features.md",
+      "session_path": "Secure your app - mitigate risks to agentic features",
+      "session_title": "Secure your app - mitigate risks to agentic features"
+    },
+    {
+      "kind": "sample-code",
+      "language": "swift",
+      "normalized_name": "Code Samples.swift",
+      "original_name": "Code Samples.swift",
+      "path": "Validate your App Intents adoption with AppIntentsTesting/Code Samples.swift",
+      "relative_path": "Validate your App Intents adoption with AppIntentsTesting/Code Samples.swift",
+      "session_path": "Validate your App Intents adoption with AppIntentsTesting",
+      "session_title": "Validate your App Intents adoption with AppIntentsTesting"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "Validate your App Intents adoption with AppIntentsTesting/Resources.md",
+      "relative_path": "Validate your App Intents adoption with AppIntentsTesting/Resources.md",
+      "session_path": "Validate your App Intents adoption with AppIntentsTesting",
+      "session_title": "Validate your App Intents adoption with AppIntentsTesting"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "Validate your App Intents adoption with AppIntentsTesting.md",
+      "original_name": "Validate your App Intents adoption with AppIntentsTesting.md",
+      "path": "Validate your App Intents adoption with AppIntentsTesting/Validate your App Intents adoption with AppIntentsTesting.md",
+      "relative_path": "Validate your App Intents adoption with AppIntentsTesting/Validate your App Intents adoption with AppIntentsTesting.md",
+      "session_path": "Validate your App Intents adoption with AppIntentsTesting",
+      "session_title": "Validate your App Intents adoption with AppIntentsTesting"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "What\u2019s new in image understanding/Code Examples.swift",
+      "relative_path": "What\u2019s new in image understanding/Code Examples.swift",
+      "session_path": "What\u2019s new in image understanding",
+      "session_title": "What\u2019s new in image understanding"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "What\u2019s new in image understanding/Resources.md",
+      "relative_path": "What\u2019s new in image understanding/Resources.md",
+      "session_path": "What\u2019s new in image understanding",
+      "session_title": "What\u2019s new in image understanding"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "What\u2019s new in image understanding.md",
+      "original_name": "What\u2019s new in image understanding.md",
+      "path": "What\u2019s new in image understanding/What\u2019s new in image understanding.md",
+      "relative_path": "What\u2019s new in image understanding/What\u2019s new in image understanding.md",
+      "session_path": "What\u2019s new in image understanding",
+      "session_title": "What\u2019s new in image understanding"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "What\u2019s new in Shortcuts/Code Examples.swift",
+      "relative_path": "What\u2019s new in Shortcuts/Code Examples.swift",
+      "session_path": "What\u2019s new in Shortcuts",
+      "session_title": "What\u2019s new in Shortcuts"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "What\u2019s new in Shortcuts/Resources.md",
+      "relative_path": "What\u2019s new in Shortcuts/Resources.md",
+      "session_path": "What\u2019s new in Shortcuts",
+      "session_title": "What\u2019s new in Shortcuts"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "What\u2019s new in Shortcuts.md",
+      "original_name": "What\u2019s new in Shortcuts.md",
+      "path": "What\u2019s new in Shortcuts/What\u2019s new in Shortcuts.md",
+      "relative_path": "What\u2019s new in Shortcuts/What\u2019s new in Shortcuts.md",
+      "session_path": "What\u2019s new in Shortcuts",
+      "session_title": "What\u2019s new in Shortcuts"
+    },
+    {
+      "kind": "code",
+      "language": "swift",
+      "normalized_name": "Code Examples.swift",
+      "original_name": "Code Examples.swift",
+      "path": "What\u2019s new in the Foundation Models framework/Code Examples.swift",
+      "relative_path": "What\u2019s new in the Foundation Models framework/Code Examples.swift",
+      "session_path": "What\u2019s new in the Foundation Models framework",
+      "session_title": "What\u2019s new in the Foundation Models framework"
+    },
+    {
+      "kind": "resources",
+      "language": "markdown",
+      "normalized_name": "Resources.md",
+      "original_name": "Resources.md",
+      "path": "What\u2019s new in the Foundation Models framework/Resources.md",
+      "relative_path": "What\u2019s new in the Foundation Models framework/Resources.md",
+      "session_path": "What\u2019s new in the Foundation Models framework",
+      "session_title": "What\u2019s new in the Foundation Models framework"
+    },
+    {
+      "kind": "transcript-summary",
+      "language": "markdown",
+      "normalized_name": "What\u2019s new in the Foundation Models framework.md",
+      "original_name": "What\u2019s new in the Foundation Models framework.md",
+      "path": "What\u2019s new in the Foundation Models framework/What\u2019s new in the Foundation Models framework.md",
+      "relative_path": "What\u2019s new in the Foundation Models framework/What\u2019s new in the Foundation Models framework.md",
+      "session_path": "What\u2019s new in the Foundation Models framework",
+      "session_title": "What\u2019s new in the Foundation Models framework"
+    }
+  ],
+  "schema_version": 1,
+  "sessions": [
+    {
+      "example_files": [],
+      "example_language": "none",
+      "file_count": 1,
+      "original_title": "Apple Intelligence Group Lab",
+      "owning_skill": "foundation-models",
+      "path": "Apple Intelligence Group Lab.md",
+      "resource_urls": [],
+      "secondary_skills": [],
+      "tags": [
+        "foundation-models",
+        "apple-intelligence"
+      ],
+      "title": "Apple Intelligence Group Lab",
+      "transcript_summary": "Distilled local WWDC corpus note for Apple Intelligence Group Lab; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Best practices for integrating visual intelligence in your app/code examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 2,
+      "original_title": "Best practices for integrating visual intelligence in your app",
+      "owning_skill": "visual-intelligence",
+      "path": "Best practices for integrating visual intelligence in your app",
+      "resource_urls": [],
+      "secondary_skills": [],
+      "tags": [
+        "visual-intelligence",
+        "semantic-content"
+      ],
+      "title": "Best practices for integrating visual intelligence in your app",
+      "transcript_summary": "Distilled local WWDC corpus note for Best practices for integrating visual intelligence in your app; use it for visual-intelligence, semantic-content implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Bring an LLM provider to the Foundation Models framework/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Bring an LLM provider to the Foundation Models framework",
+      "owning_skill": "foundation-models",
+      "path": "Bring an LLM provider to the Foundation Models framework",
+      "resource_urls": [
+        "https://github.com/apple/coreai-models",
+        "https://github.com/ml-explore/mlx-swift-lm"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "foundation-models",
+        "apple-intelligence"
+      ],
+      "title": "Bring an LLM provider to the Foundation Models framework",
+      "transcript_summary": "Distilled local WWDC corpus note for Bring an LLM provider to the Foundation Models framework; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Build agentic app experiences with the Foundation Models framework/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Build agentic app experiences with the Foundation Models framework",
+      "owning_skill": "foundation-models",
+      "path": "Build agentic app experiences with the Foundation Models framework",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/FoundationModels/composing-dynamic-sessions-with-instructions-and-profiles"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "foundation-models",
+        "apple-intelligence"
+      ],
+      "title": "Build agentic app experiences with the Foundation Models framework",
+      "transcript_summary": "Distilled local WWDC corpus note for Build agentic app experiences with the Foundation Models framework; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Build AI-powered scripts with the fm CLI and Python SDK/Code Exmaples.swift"
+      ],
+      "example_language": "swift+python",
+      "file_count": 3,
+      "original_title": "Build AI-powered scripts with the fm CLI and Python SDK",
+      "owning_skill": "python-apple-fm-sdk",
+      "path": "Build AI-powered scripts with the fm CLI and Python SDK",
+      "resource_urls": [
+        "https://github.com/apple/python-apple-fm-sdk",
+        "https://apple.github.io/python-apple-fm-sdk/"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "python",
+        "fm-cli"
+      ],
+      "title": "Build AI-powered scripts with the fm CLI and Python SDK",
+      "transcript_summary": "Distilled local WWDC corpus note for Build AI-powered scripts with the fm CLI and Python SDK; use it for python, fm-cli implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Build intelligent Siri experiences with App Schemas/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Build intelligent Siri experiences with App Schemas",
+      "owning_skill": "app-intents-apple-intelligence",
+      "path": "Build intelligent Siri experiences with App Schemas",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/AppIntents/integrating-your-messaging-app-with-apple-intelligence",
+        "https://developer.apple.com/documentation/AppIntents/donating-your-apps-data-and-actions-to-the-system",
+        "https://developer.apple.com/documentation/AppIntents/making-app-entities-available-in-spotlight",
+        "https://developer.apple.com/documentation/AppIntents/making-actions-and-content-discoverable-by-apple-intelligence",
+        "https://developer.apple.com/documentation/AppIntents/providing-contextual-cues-to-apple-intelligence-and-siri",
+        "https://developer.apple.com/documentation/AppIntents/apple-intelligence-and-siri-ai",
+        "https://developer.apple.com/documentation/AppIntents/app-schema-domain-messages",
+        "https://developer.apple.com/documentation/AppIntents/app-schema-domains"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "app-intents",
+        "siri",
+        "shortcuts"
+      ],
+      "title": "Build intelligent Siri experiences with App Schemas",
+      "transcript_summary": "Distilled local WWDC corpus note for Build intelligent Siri experiences with App Schemas; use it for app-intents, siri, shortcuts implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Build with the new Apple Foundation Model on Private Cloud Compute/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Build with the new Apple Foundation Model on Private Cloud Compute",
+      "owning_skill": "apple-ai-safety-security",
+      "path": "Build with the new Apple Foundation Model on Private Cloud Compute",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/FoundationModels/adding-server-side-intelligence-with-private-cloud-compute"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "safety",
+        "privacy"
+      ],
+      "title": "Build with the new Apple Foundation Model on Private Cloud Compute",
+      "transcript_summary": "Distilled local WWDC corpus note for Build with the new Apple Foundation Model on Private Cloud Compute; use it for safety, privacy implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [],
+      "example_language": "none",
+      "file_count": 2,
+      "original_title": "Code Along - Make your app available to Siri",
+      "owning_skill": "app-intents-apple-intelligence",
+      "path": "Code Along - Make your app available to Siri",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/AppIntents/integrating-your-calendar-app-with-apple-intelligence",
+        "https://developer.apple.com/documentation/AppIntents/donating-your-apps-data-and-actions-to-the-system",
+        "https://developer.apple.com/documentation/AppIntents/donations-and-discovery",
+        "https://developer.apple.com/documentation/AppIntents/making-app-entities-available-in-spotlight",
+        "https://developer.apple.com/documentation/AppIntents/making-actions-and-content-discoverable-by-apple-intelligence",
+        "https://developer.apple.com/documentation/AppIntents/providing-contextual-cues-to-apple-intelligence-and-siri",
+        "https://developer.apple.com/documentation/AppIntents/apple-intelligence-and-siri-ai",
+        "https://developer.apple.com/documentation/AppIntents/app-schema-domain-calendar"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "app-intents",
+        "siri",
+        "shortcuts"
+      ],
+      "title": "Code Along - Make your app available to Siri",
+      "transcript_summary": "Distilled local WWDC corpus note for Code Along - Make your app available to Siri; use it for app-intents, siri, shortcuts implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [],
+      "example_language": "none",
+      "file_count": 1,
+      "original_title": "Coding Intelligence, Machine Learning & AI Group Lab",
+      "owning_skill": "foundation-models",
+      "path": "Coding Intelligence, Machine Learning & AI Group Lab.md",
+      "resource_urls": [],
+      "secondary_skills": [],
+      "tags": [
+        "foundation-models",
+        "apple-intelligence"
+      ],
+      "title": "Coding Intelligence, Machine Learning & AI Group Lab",
+      "transcript_summary": "Distilled local WWDC corpus note for Coding Intelligence, Machine Learning & AI Group Lab; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Create high-quality images using Image Playground/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 2,
+      "original_title": "Create high-quality images using Image Playground",
+      "owning_skill": "apple-ai-media-vision",
+      "path": "Create high-quality images using Image Playground",
+      "resource_urls": [],
+      "secondary_skills": [],
+      "tags": [
+        "vision",
+        "media"
+      ],
+      "title": "Create high-quality images using Image Playground",
+      "transcript_summary": "Distilled local WWDC corpus note for Create high-quality images using Image Playground; use it for vision, media implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Create robust evaluations for agentic apps/Code Exmaples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Create robust evaluations for agentic apps",
+      "owning_skill": "evaluations",
+      "path": "Create robust evaluations for agentic apps",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/Evaluations/book-tracker-using-evaluations-to-evaluate-an-intelligent-feature",
+        "https://developer.apple.com/documentation/Evaluations/generating-synthetic-evaluation-datasets",
+        "https://developer.apple.com/documentation/Evaluations/evaluating-tool-calling-behavior",
+        "https://developer.apple.com/documentation/Evaluations/scoring-with-model-as-judge-evaluators"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "evaluations",
+        "metrics"
+      ],
+      "title": "Create robust evaluations for agentic apps",
+      "transcript_summary": "Distilled local WWDC corpus note for Create robust evaluations for agentic apps; use it for evaluations, metrics implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [],
+      "example_language": "none",
+      "file_count": 1,
+      "original_title": "Create UI prototypes using agents in Xcode",
+      "owning_skill": "foundation-models",
+      "path": "Create UI prototypes using agents in Xcode",
+      "resource_urls": [],
+      "secondary_skills": [],
+      "tags": [
+        "foundation-models",
+        "apple-intelligence"
+      ],
+      "title": "Create UI prototypes using agents in Xcode",
+      "transcript_summary": "Distilled local WWDC corpus note for Create UI prototypes using agents in Xcode; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [],
+      "example_language": "none",
+      "file_count": 2,
+      "original_title": "Debug and profile agentic app experiences with Instruments",
+      "owning_skill": "apple-ai-performance-debugging",
+      "path": "Debug and profile agentic app experiences with Instruments",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/FoundationModels/analyzing-the-runtime-performance-of-your-foundation-models-app"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "performance",
+        "debugging"
+      ],
+      "title": "Debug and profile agentic app experiences with Instruments",
+      "transcript_summary": "Distilled local WWDC corpus note for Debug and profile agentic app experiences with Instruments; use it for performance, debugging implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [],
+      "example_language": "none",
+      "file_count": 2,
+      "original_title": "Discover new capabilities in the App Intents framework",
+      "owning_skill": "app-intents-apple-intelligence",
+      "path": "Discover new capabilities in the App Intents framework",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/AppIntents/adopting-app-intents-to-support-system-experiences",
+        "https://developer.apple.com/documentation/AppIntents"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "app-intents",
+        "siri",
+        "shortcuts"
+      ],
+      "title": "Discover new capabilities in the App Intents framework",
+      "transcript_summary": "Distilled local WWDC corpus note for Discover new capabilities in the App Intents framework; use it for app-intents, siri, shortcuts implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Dive into Core AI model authoring and optimization/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Dive into Core AI model authoring and optimization",
+      "owning_skill": "core-ai",
+      "path": "Dive into Core AI model authoring and optimization",
+      "resource_urls": [
+        "https://apple.github.io/coreai-torch/main/",
+        "https://apple.github.io/coreai-torch/main/coreai-core/",
+        "https://apple.github.io/coreai-optimization/",
+        "https://developer.apple.com/documentation/CoreAI/inspecting-debugging-and-profiling-core-ai-models",
+        "https://developer.apple.com/documentation/CoreAI"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "core-ai",
+        "runtime"
+      ],
+      "title": "Dive into Core AI model authoring and optimization",
+      "transcript_summary": "Distilled local WWDC corpus note for Dive into Core AI model authoring and optimization; use it for core-ai, runtime implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Explore advanced App Intents features for Siri and Apple Intelligence/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Explore advanced App Intents features for Siri and Apple Intelligence",
+      "owning_skill": "app-intents-apple-intelligence",
+      "path": "Explore advanced App Intents features for Siri and Apple Intelligence",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/AppIntentsTesting",
+        "https://developer.apple.com/documentation/AppIntents/donating-your-apps-data-and-actions-to-the-system",
+        "https://developer.apple.com/documentation/AppIntents/donations-and-discovery",
+        "https://developer.apple.com/documentation/AppIntents/making-app-entities-available-in-spotlight",
+        "https://developer.apple.com/documentation/AppIntents/making-actions-and-content-discoverable-by-apple-intelligence",
+        "https://developer.apple.com/documentation/AppIntents/providing-contextual-cues-to-apple-intelligence-and-siri",
+        "https://developer.apple.com/documentation/AppIntents/apple-intelligence-and-siri-ai"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "app-intents",
+        "siri",
+        "shortcuts"
+      ],
+      "title": "Explore advanced App Intents features for Siri and Apple Intelligence",
+      "transcript_summary": "Distilled local WWDC corpus note for Explore advanced App Intents features for Siri and Apple Intelligence; use it for app-intents, siri, shortcuts implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Improve your prompts by hill-climbing with Evaluations/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Improve your prompts by hill-climbing with Evaluations",
+      "owning_skill": "evaluations",
+      "path": "Improve your prompts by hill-climbing with Evaluations",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/Evaluations/book-tracker-using-evaluations-to-evaluate-an-intelligent-feature",
+        "https://developer.apple.com/documentation/Evaluations/designing-effective-model-judges",
+        "https://developer.apple.com/documentation/Evaluations/designing-evaluation-criteria"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "evaluations",
+        "metrics"
+      ],
+      "title": "Improve your prompts by hill-climbing with Evaluations",
+      "transcript_summary": "Distilled local WWDC corpus note for Improve your prompts by hill-climbing with Evaluations; use it for evaluations, metrics implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Integrate on-device AI models into your app using Core AI/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Integrate on-device AI models into your app using Core AI",
+      "owning_skill": "core-ai",
+      "path": "Integrate on-device AI models into your app using Core AI",
+      "resource_urls": [
+        "https://apple.github.io/coreai-torch/main/",
+        "https://apple.github.io/coreai-torch/main/coreai-core/",
+        "https://apple.github.io/coreai-optimization/",
+        "https://developer.apple.com/documentation/CoreAI",
+        "https://developer.apple.com/documentation/CoreAI/compiling-core-ai-models-ahead-of-time"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "core-ai",
+        "runtime"
+      ],
+      "title": "Integrate on-device AI models into your app using Core AI",
+      "transcript_summary": "Distilled local WWDC corpus note for Integrate on-device AI models into your app using Core AI; use it for core-ai, runtime implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "LLM search using Core Spotlight/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "LLM search using Core Spotlight",
+      "owning_skill": "core-spotlight-llm-search",
+      "path": "LLM search using Core Spotlight",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool",
+        "https://developer.apple.com/documentation/CoreSpotlight/making-your-indexed-content-available-to-foundation-models"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "core-spotlight",
+        "search"
+      ],
+      "title": "LLM search using Core Spotlight",
+      "transcript_summary": "Distilled local WWDC corpus note for LLM search using Core Spotlight; use it for core-spotlight, search implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [],
+      "example_language": "none",
+      "file_count": 1,
+      "original_title": "Machine Learning & AI Group Lab",
+      "owning_skill": "foundation-models",
+      "path": "Machine Learning & AI Group Lab.md",
+      "resource_urls": [],
+      "secondary_skills": [],
+      "tags": [
+        "foundation-models",
+        "apple-intelligence"
+      ],
+      "title": "Machine Learning & AI Group Lab",
+      "transcript_summary": "Distilled local WWDC corpus note for Machine Learning & AI Group Lab; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Meet Core AI/Sample Code.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Meet Core AI",
+      "owning_skill": "core-ai",
+      "path": "Meet Core AI",
+      "resource_urls": [
+        "https://apple.github.io/coreai-torch/main/",
+        "https://apple.github.io/coreai-torch/main/coreai-core/",
+        "https://apple.github.io/coreai-optimization/",
+        "https://developer.apple.com/documentation/CoreAI",
+        "https://developer.apple.com/documentation/CoreAI/compiling-core-ai-models-ahead-of-time",
+        "https://developer.apple.com/documentation/CoreAI/managing-model-specialization-and-caching"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "core-ai",
+        "runtime"
+      ],
+      "title": "Meet Core AI",
+      "transcript_summary": "Distilled local WWDC corpus note for Meet Core AI; use it for core-ai, runtime implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Meet the Evaluations framework/Code Samples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Meet the Evaluations framework",
+      "owning_skill": "evaluations",
+      "path": "Meet the Evaluations framework",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/Evaluations/book-tracker-using-evaluations-to-evaluate-an-intelligent-feature",
+        "https://developer.apple.com/documentation/Evaluations/designing-evaluation-datasets",
+        "https://developer.apple.com/documentation/Evaluations/designing-effective-evaluations",
+        "https://developer.apple.com/documentation/Evaluations/evaluating-language-model-responses"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "evaluations",
+        "metrics"
+      ],
+      "title": "Meet the Evaluations framework",
+      "transcript_summary": "Distilled local WWDC corpus note for Meet the Evaluations framework; use it for evaluations, metrics implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Meet the Music Understanding framework/Code Exmaples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Meet the Music Understanding framework",
+      "owning_skill": "music-understanding",
+      "path": "Meet the Music Understanding framework",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/MusicUnderstanding/create-visuals-using-musicunderstanding-analysis-results",
+        "https://developer.apple.com/documentation/MusicUnderstanding"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "audio",
+        "music"
+      ],
+      "title": "Meet the Music Understanding framework",
+      "transcript_summary": "Distilled local WWDC corpus note for Meet the Music Understanding framework; use it for audio, music implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Secure your app - mitigate risks to agentic features/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Secure your app - mitigate risks to agentic features",
+      "owning_skill": "apple-ai-safety-security",
+      "path": "Secure your app - mitigate risks to agentic features",
+      "resource_urls": [
+        "https://developer.apple.com/security/"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "safety",
+        "privacy"
+      ],
+      "title": "Secure your app - mitigate risks to agentic features",
+      "transcript_summary": "Distilled local WWDC corpus note for Secure your app - mitigate risks to agentic features; use it for safety, privacy implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "Validate your App Intents adoption with AppIntentsTesting/Code Samples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "Validate your App Intents adoption with AppIntentsTesting",
+      "owning_skill": "app-intents-testing",
+      "path": "Validate your App Intents adoption with AppIntentsTesting",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/AppIntentsTesting/testing-your-app-intents-code",
+        "https://developer.apple.com/documentation/AppIntentsTesting"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "app-intents",
+        "testing"
+      ],
+      "title": "Validate your App Intents adoption with AppIntentsTesting",
+      "transcript_summary": "Distilled local WWDC corpus note for Validate your App Intents adoption with AppIntentsTesting; use it for app-intents, testing implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "What\u2019s new in image understanding/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "What\u2019s new in image understanding",
+      "owning_skill": "apple-ai-media-vision",
+      "path": "What\u2019s new in image understanding",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/Vision/segmenting-objects-using-taps-scribbles-or-rectangles",
+        "https://developer.apple.com/documentation/Vision/implementing-saliency-based-image-cropping-in-iOS-and-watchOS"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "vision",
+        "media"
+      ],
+      "title": "What\u2019s new in image understanding",
+      "transcript_summary": "Distilled local WWDC corpus note for What\u2019s new in image understanding; use it for vision, media implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "What\u2019s new in Shortcuts/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "What\u2019s new in Shortcuts",
+      "owning_skill": "app-intents-apple-intelligence",
+      "path": "What\u2019s new in Shortcuts",
+      "resource_urls": [
+        "https://developer.apple.com/design/human-interface-guidelines/notifications",
+        "https://developer.apple.com/documentation/technologyoverviews/ai-machine-learning/"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "app-intents",
+        "siri",
+        "shortcuts"
+      ],
+      "title": "What\u2019s new in Shortcuts",
+      "transcript_summary": "Distilled local WWDC corpus note for What\u2019s new in Shortcuts; use it for app-intents, siri, shortcuts implementation context without copying transcript prose."
+    },
+    {
+      "example_files": [
+        "What\u2019s new in the Foundation Models framework/Code Examples.swift"
+      ],
+      "example_language": "swift",
+      "file_count": 3,
+      "original_title": "What\u2019s new in the Foundation Models framework",
+      "owning_skill": "foundation-models",
+      "path": "What\u2019s new in the Foundation Models framework",
+      "resource_urls": [
+        "https://developer.apple.com/documentation/FoundationModels/expanding-generation-with-tool-calling",
+        "https://developer.apple.com/documentation/FoundationModels/analyzing-images-with-multimodal-prompting",
+        "https://developer.apple.com/documentation/FoundationModels/composing-dynamic-sessions-with-instructions-and-profiles",
+        "https://developer.apple.com/documentation/FoundationModels/adding-server-side-intelligence-with-private-cloud-compute"
+      ],
+      "secondary_skills": [],
+      "tags": [
+        "foundation-models",
+        "apple-intelligence"
+      ],
+      "title": "What\u2019s new in the Foundation Models framework",
+      "transcript_summary": "Distilled local WWDC corpus note for What\u2019s new in the Foundation Models framework; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+    }
+  ],
+  "source_path_env": "APPLE_WWDC_CORPUS"
+}

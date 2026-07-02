@@ -1,0 +1,10 @@
+interface:
+  display_name: "App Intents + Apple Intelligence"
+  short_description: "Expose app actions and entities to system AI"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#B45309"
+  default_prompt: "Use $app-intents-apple-intelligence to produce source-backed implementation guidance."
+
+policy:
+  allow_implicit_invocation: true

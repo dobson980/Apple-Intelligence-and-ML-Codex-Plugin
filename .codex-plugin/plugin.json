@@ -1,0 +1,41 @@
+{
+  "name": "apple-intelligence-ml",
+  "version": "0.1.0",
+  "description": "Codex skills for public-safe Apple Intelligence, Foundation Models, Core AI, Core ML, App Intents, evaluations, media, and refresh workflows.",
+  "author": {
+    "name": "Tom Dobson"
+  },
+  "license": "MIT",
+  "keywords": [
+    "apple-intelligence",
+    "foundation-models",
+    "core-ai",
+    "core-ml",
+    "app-intents",
+    "evaluations",
+    "visual-intelligence"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Apple Intelligence ML",
+    "shortDescription": "Apple AI and ML implementation workflows for Codex.",
+    "longDescription": "Source-backed Codex skills for building with Apple Intelligence, Foundation Models, Core AI, Core ML, App Intents, Visual Intelligence, Evaluations, Music Understanding, safety, performance, and documentation refresh workflows. This plugin is not affiliated with Apple.",
+    "developerName": "Tom Dobson",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use Apple Intelligence ML to plan a Foundation Models integration.",
+      "Use Apple Intelligence ML to review App Intents for Siri.",
+      "Use Apple Intelligence ML to design Core ML deployment steps."
+    ],
+    "brandColor": "#1F7A8C",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png",
+    "screenshots": [
+      "./assets/plugin-card.png"
+    ]
+  }
+}

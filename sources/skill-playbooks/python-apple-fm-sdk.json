@@ -1,0 +1,83 @@
+{
+  "slug": "python-apple-fm-sdk",
+  "use_when": [
+    "Set up a local Python environment for the fm CLI and apple_fm_sdk package without assuming app runtime entitlements.",
+    "Build Python session or streaming scripts that automate Foundation Models prompts, transcripts, and repeatable outputs.",
+    "Create guided generation, tool, or attachment examples that should remain behaviorally aligned with a Swift implementation.",
+    "Run evaluation workflows from Python so prompt changes, tool behavior, and output schemas can be compared across versions."
+  ],
+  "required_source_reading": [
+    "Python Apple FM SDK Getting Started and GitHub topics: verify install steps, supported platforms, fm CLI usage, and package naming.",
+    "Basic Usage, Session API, and SystemModel topics: verify session creation, generation options, errors, and model selection.",
+    "Streaming and Transcript API topics: verify event handling, partial output, cancellation, replay, and transcript boundaries.",
+    "Guided Generation and Generable topics: verify structured output definitions, schema limits, parsing behavior, and failure handling.",
+    "Tools, Attachment, and Evaluation topics: verify tool signatures, file attachment handling, dataset execution, and result formats."
+  ],
+  "workflow": [
+    "Create a project-local virtual environment, install the SDK as documented, and record Python, package, OS, and fm CLI versions.",
+    "Smoke test the fm CLI before writing code, then decide which tasks belong in shell automation and which need apple_fm_sdk APIs.",
+    "Build a minimal Python session around one prompt fixture, explicit generation options, deterministic inputs, and clear error handling.",
+    "Add streaming only after the non-streaming path works, with an event collector, timeout, cancellation, and final-output reconciliation.",
+    "Model guided generation with Python types or schemas that match the Swift contract, including optional fields and validation errors.",
+    "Wrap tools as small Python callables with typed inputs, bounded side effects, structured errors, and audit records for each invocation.",
+    "Handle attachments with file existence checks, media type checks, size limits, redaction policy, and fallback prompts for missing files.",
+    "Add an evaluation workflow that loads fixtures, runs prompts or tools, records metrics, and emits machine-readable results.",
+    "Compare Swift and Python behavior for prompts, schemas, tool names, attachments, error handling, and streaming completion semantics."
+  ],
+  "implementation_patterns": [
+    {
+      "title": "Environment and fm CLI bootstrap flow",
+      "guidance": "Keep setup local to the repository or scratch project. Pin or record package versions, verify the fm command on the same machine that will run scripts, and avoid global installs that make results hard to reproduce."
+    },
+    {
+      "title": "apple_fm_sdk session construction pattern",
+      "guidance": "Construct sessions with explicit model selection, prompt inputs, and generation options. Keep session setup near the script entry point so evaluations can report exactly which runtime configuration produced each result."
+    },
+    {
+      "title": "Streaming event collection discipline",
+      "guidance": "Treat streaming as a sequence of events, not as a final answer until completion is observed. Store partial text separately from committed output, and test cancellation, retry, and timeout paths."
+    },
+    {
+      "title": "Guided generation parity with Swift",
+      "guidance": "Name Python structured outputs and fields to match Swift expectations where practical. Keep schemas small, validate parsed objects after generation, and record schema-version changes in evaluation outputs."
+    },
+    {
+      "title": "Tool wrappers with explicit contracts",
+      "guidance": "Expose tools as narrow functions with typed parameters, predictable return objects, and bounded side effects. Validate inputs before touching files, network, user data, or external services."
+    },
+    {
+      "title": "Attachment handling and redaction checks",
+      "guidance": "Resolve attachment paths explicitly, reject oversized or unsupported files, and keep raw local files out of durable logs. Use synthetic or redacted fixtures for public examples and evaluation datasets."
+    },
+    {
+      "title": "Evaluation workflow integration plan",
+      "guidance": "Use Python for repeatable prompt and tool experiments: load fixtures, run sessions, compare outputs to expected values, aggregate metrics, and write compact JSON or CSV artifacts for review."
+    },
+    {
+      "title": "Swift and Python parity checkpoints",
+      "guidance": "Maintain a parity table for prompt versions, schema fields, tool names, attachment semantics, and expected failures. Run the same fixture set in both languages before changing production prompts."
+    },
+    {
+      "title": "Errors and retry handling boundaries",
+      "guidance": "Classify setup errors, model availability errors, generation failures, parsing failures, and tool exceptions separately. Retry only idempotent work, and preserve enough metadata to diagnose failures without storing private content."
+    }
+  ],
+  "verification": [
+    "Run documented fm CLI smoke commands and capture the installed command path, version output when available, and any platform prerequisites.",
+    "Run a Python import check for apple_fm_sdk and execute one minimal non-streaming session against a stable fixture prompt.",
+    "Compare streaming and non-streaming results for the same fixture, including cancellation, timeout, and final-output reconciliation behavior.",
+    "Validate guided-generation outputs against expected schema fields, missing-field cases, invalid values, and Swift parity fixtures.",
+    "Exercise each tool wrapper with valid input, invalid input, raised exceptions, and denied side-effect scenarios.",
+    "Run attachment fixtures for missing files, unsupported formats, oversized inputs, redacted public examples, and successful multimodal prompts.",
+    "Run the evaluation workflow and confirm result artifacts include prompt version, SDK version, metric values, failures, and no private payloads."
+  ],
+  "anti_patterns": [
+    "Installing the SDK globally and then treating local machine state as a reproducible project setup.",
+    "Assuming Python scripts have the same entitlements, app lifecycle, or privacy prompts as an iOS or macOS app.",
+    "Treating streaming chunks as final output before the completion event and validation path have both finished.",
+    "Letting Python schemas diverge from Swift @Generable or generated-content contracts without a parity review.",
+    "Passing raw local files as attachments without size checks, type checks, redaction, or public-safe fixture substitutes.",
+    "Writing evaluation artifacts that contain full prompts, transcripts, tool payloads, secrets, or copied Apple source material.",
+    "Hiding setup, model availability, parsing, and tool failures behind one generic exception that makes regressions hard to triage."
+  ]
+}

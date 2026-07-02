@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "public_repo_safe": true,
+    "commit_raw_docc": false,
+    "commit_raw_markdown": false,
+    "commit_apple_images": false,
+    "summary_strategy": "original summaries, metadata, source links, hashes, availability, and API signatures only"
+  },
+  "roots": [
+    {
+      "title": "Core ML",
+      "url": "https://developer.apple.com/documentation/coreml/",
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/coreml.json",
+      "skills": ["core-ml"],
+      "tags": ["model-integration", "compute-devices", "deployment"]
+    },
+    {
+      "title": "Foundation Models",
+      "url": "https://developer.apple.com/documentation/foundationmodels",
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/foundationmodels.json",
+      "skills": ["foundation-models", "apple-ai-safety-security", "apple-ai-performance-debugging"],
+      "tags": ["sessions", "guided-generation", "tools", "pcc", "providers"]
+    },
+    {
+      "title": "Visual Intelligence",
+      "url": "https://developer.apple.com/documentation/visualintelligence",
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/visualintelligence.json",
+      "skills": ["visual-intelligence", "apple-ai-media-vision"],
+      "tags": ["semantic-content", "image-search", "intent-value-query"]
+    },
+    {
+      "title": "Core AI",
+      "url": "https://developer.apple.com/documentation/CoreAI",
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/coreai.json",
+      "skills": ["core-ai", "core-ml", "apple-ai-performance-debugging"],
+      "tags": ["aimodel", "runtime", "optimization", "specialization"]
+    },
+    {
+      "title": "Python Apple FM SDK",
+      "url": "https://apple.github.io/python-apple-fm-sdk/",
+      "endpoint": "https://apple.github.io/python-apple-fm-sdk/",
+      "skills": ["python-apple-fm-sdk", "foundation-models", "evaluations"],
+      "tags": ["fm-cli", "python-sdk", "streaming", "evaluation"]
+    },
+    {
+      "title": "Python Apple FM SDK GitHub",
+      "url": "https://github.com/apple/python-apple-fm-sdk",
+      "endpoint": "https://github.com/apple/python-apple-fm-sdk",
+      "skills": ["python-apple-fm-sdk", "foundation-models"],
+      "tags": ["sample-repo", "python", "fm-sdk"]
+    },
+    {
+      "title": "Foundation Models Utilities",
+      "url": "https://github.com/apple/foundation-models-utilities",
+      "endpoint": "https://github.com/apple/foundation-models-utilities",
+      "skills": ["foundation-models", "python-apple-fm-sdk"],
+      "tags": ["sample-repo", "swiftpm", "utilities"]
+    },
+    {
+      "title": "App Intents",
+      "url": "https://developer.apple.com/documentation/appintents",
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/appintents.json",
+      "skills": ["app-intents-apple-intelligence", "visual-intelligence"],
+      "tags": ["siri", "shortcuts", "spotlight", "app-entities"]
+    },
+    {
+      "title": "Evaluations",
+      "url": "https://developer.apple.com/documentation/evaluations",
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/evaluations.json",
+      "skills": ["evaluations"],
+      "tags": ["datasets", "metrics", "model-as-judge", "prompt-optimization"]
+    },
+    {
+      "title": "AppIntentsTesting",
+      "url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/appintentstesting.json",
+      "skills": ["app-intents-testing", "app-intents-apple-intelligence"],
+      "tags": ["intent-tests", "entity-query-tests", "annotations"]
+    },
+    {
+      "title": "MusicUnderstanding",
+      "url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/musicunderstanding.json",
+      "skills": ["music-understanding", "apple-ai-media-vision"],
+      "tags": ["audio-analysis", "tempo", "key", "beats", "instruments"]
+    },
+    {
+      "title": "Vision image understanding",
+      "url": "https://developer.apple.com/documentation/vision/understanding-images-and-video",
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/vision.json",
+      "skills": ["apple-ai-media-vision", "visual-intelligence"],
+      "tags": ["vision", "image-understanding", "feature-prints"]
+    },
+    {
+      "title": "Core Spotlight LLM search tool",
+      "url": "https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool",
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/corespotlight/spotlight-search-tool.json",
+      "skills": ["core-spotlight-llm-search", "foundation-models"],
+      "tags": ["core-spotlight", "llm-grounding", "search-tool"]
+    },
+    {
+      "title": "Core Spotlight Foundation Models grounding",
+      "url": "https://developer.apple.com/documentation/CoreSpotlight/making-your-indexed-content-available-to-foundation-models",
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/corespotlight/making-your-indexed-content-available-to-foundation-models.json",
+      "skills": ["core-spotlight-llm-search", "foundation-models"],
+      "tags": ["core-spotlight", "indexed-content", "foundation-models"]
+    },
+    {
+      "title": "Image Playground",
+      "url": "https://developer.apple.com/documentation/imageplayground",
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/imageplayground.json",
+      "skills": ["apple-ai-media-vision"],
+      "tags": ["image-generation", "media-workflows"]
+    },
+    {
+      "title": "Core AI Torch",
+      "url": "https://apple.github.io/coreai-torch/main/",
+      "endpoint": "https://apple.github.io/coreai-torch/main/",
+      "skills": ["core-ai"],
+      "tags": ["torch", "model-authoring", "optimization"]
+    },
+    {
+      "title": "Core AI Optimization",
+      "url": "https://apple.github.io/coreai-optimization/",
+      "endpoint": "https://apple.github.io/coreai-optimization/",
+      "skills": ["core-ai", "apple-ai-performance-debugging"],
+      "tags": ["optimization", "aot-compile", "caching", "debugging"]
+    },
+    {
+      "title": "Core AI Models",
+      "url": "https://github.com/apple/coreai-models",
+      "endpoint": "https://github.com/apple/coreai-models",
+      "skills": ["core-ai"],
+      "tags": ["sample-repo", "models", "recipes"]
+    },
+    {
+      "title": "MLX Swift LM",
+      "url": "https://github.com/ml-explore/mlx-swift-lm",
+      "endpoint": "https://github.com/ml-explore/mlx-swift-lm",
+      "skills": ["foundation-models", "core-ai"],
+      "tags": ["sample-repo", "provider", "mlx"]
+    }
+  ]
+}

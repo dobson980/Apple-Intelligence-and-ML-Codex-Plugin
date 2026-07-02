@@ -1,0 +1,10 @@
+interface:
+  display_name: "Apple Doc Refresh"
+  short_description: "Refresh public-safe Apple doc indexes"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#334155"
+  default_prompt: "Use $apple-doc-refresh to produce source-backed implementation guidance."
+
+policy:
+  allow_implicit_invocation: true

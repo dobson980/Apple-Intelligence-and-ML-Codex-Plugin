@@ -1,0 +1,10 @@
+interface:
+  display_name: "Visual Intelligence"
+  short_description: "Integrate Visual Intelligence and semantic search"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#BE123C"
+  default_prompt: "Use $visual-intelligence to produce source-backed implementation guidance."
+
+policy:
+  allow_implicit_invocation: true

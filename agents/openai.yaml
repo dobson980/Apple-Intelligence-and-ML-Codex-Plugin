@@ -1,0 +1,10 @@
+interface:
+  display_name: "Apple Intelligence ML"
+  short_description: "Apple AI and ML implementation workflows"
+  icon_small: "../assets/logo.png"
+  icon_large: "../assets/plugin-card.png"
+  brand_color: "#1F7A8C"
+  default_prompt: "Use @apple-intelligence-ml to plan an Apple Intelligence or ML implementation with source-backed guidance."
+
+policy:
+  allow_implicit_invocation: true

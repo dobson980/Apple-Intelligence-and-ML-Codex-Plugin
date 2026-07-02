@@ -1,0 +1,92 @@
+{
+  "slug": "foundation-models",
+  "use_when": [
+    "Design a Swift feature that uses LanguageModelSession with explicit prompts, transcript policy, and a context-window budget.",
+    "Review guided generation that uses @Generable, schemas, or generated content before structured output drives app state.",
+    "Choose among on-device Foundation Models, Private Cloud Compute, or a custom provider for a privacy-sensitive workflow.",
+    "Add multimodal image inputs, dynamic profiles, feedback logging, or Instruments profiling to an Apple Intelligence experience."
+  ],
+  "required_source_reading": [
+    "Foundation Models collection topics: verify LanguageModelSession, Instructions, transcripts, context-window management, and availability notes.",
+    "Guided-generation topics: verify @Generable, ConvertibleToGeneratedContent, generated content schemas, constraints, and output safety.",
+    "Tool and agentic app topics: verify tool-call lifecycle, LanguageModelExecutor, generation channels, and side-effect boundaries.",
+    "WWDC Foundation Models topics: verify dynamic instructions, profiles, multimodal image attachments, custom providers, and profiling themes.",
+    "Privacy and safety topics: verify Private Cloud Compute positioning, user-data handling, feedback logging limits, and fallback behavior."
+  ],
+  "workflow": [
+    "Identify the target OS, SDK, device class, entitlement assumptions, privacy boundary, latency budget, and test surface before choosing APIs.",
+    "Define the LanguageModelSession boundary around one user task, with stable instructions, prompt inputs, transcript retention, and reset rules.",
+    "Budget the context window by accounting for user input, prior turns, retrieved facts, tool results, image attachments, and schema overhead.",
+    "Choose free-form generation, guided generation, or tool use based on the downstream consumer and the cost of malformed output.",
+    "Model guided generation with small @Generable types or schemas, explicit optional fields, and app-side validation before state changes.",
+    "Define tools as narrow capabilities with typed inputs, authorization checks, dry-run behavior where useful, and auditable failure paths.",
+    "Select dynamic profiles and instructions only from observable app context, then document fallback behavior when capabilities are absent.",
+    "Decide whether work stays on device, uses Private Cloud Compute, or routes through a custom provider, and expose privacy tradeoffs clearly.",
+    "Capture feedback with opt-in, redaction, stable run identifiers, and minimal retention rather than storing raw prompts or images by default.",
+    "Profile latency, memory, context growth, streaming behavior, and tool-call stalls with Instruments before treating the feature as production-ready."
+  ],
+  "implementation_patterns": [
+    {
+      "title": "LanguageModelSession lifecycle boundaries",
+      "guidance": "Create sessions around a coherent task rather than a whole app. Keep instructions stable, isolate unrelated user intents in separate sessions, and reset or summarize transcripts when old turns stop improving the answer."
+    },
+    {
+      "title": "Prompt and transcript hygiene pattern",
+      "guidance": "Treat prompts as structured app inputs with a clear role, allowed facts, and disallowed behavior. Log transcript metadata and test identifiers, but redact user content unless explicit consent and retention policy allow it."
+    },
+    {
+      "title": "Context-window budget management plan",
+      "guidance": "Track estimated context usage for conversation history, retrieved records, tool outputs, and attachments. Prefer summaries, IDs, and compact facts over replaying large documents or raw previous responses."
+    },
+    {
+      "title": "Guided generation with schemas and @Generable",
+      "guidance": "Use guided generation when UI, storage, or tools need predictable fields. Keep generated types small, validate required values app-side, and treat schema conformance as necessary but not sufficient for correctness."
+    },
+    {
+      "title": "Tool execution safety and observability",
+      "guidance": "Make each tool explicit about inputs, permissions, side effects, and failure semantics. Validate arguments before execution, require confirmation for sensitive actions, and record tool results separately from final prose."
+    },
+    {
+      "title": "Dynamic profiles and instructions control",
+      "guidance": "Use dynamic profiles to adapt tone, capability, or task framing from trusted app state. Avoid letting user text select privileged profiles directly, and keep profile choice visible in diagnostics."
+    },
+    {
+      "title": "Multimodal image input handling design",
+      "guidance": "Attach images only when the task needs visual evidence. Check format, size, orientation, privacy sensitivity, and fallback text paths, then avoid persisting raw images in feedback or debug bundles."
+    },
+    {
+      "title": "Private Cloud Compute boundary decision",
+      "guidance": "Separate on-device and Private Cloud Compute flows in design notes, availability checks, and user-facing privacy language. Add a fallback when connectivity, policy, or capability blocks cloud execution."
+    },
+    {
+      "title": "Custom provider integration boundary",
+      "guidance": "Use custom providers behind a narrow adapter that normalizes capabilities, streaming, errors, and transcript handling. Document where provider privacy, latency, and schema behavior differ from system models."
+    },
+    {
+      "title": "Feedback logging with public-safe data",
+      "guidance": "Record prompt version, model or provider family, capability profile, outcome label, and redacted error details. Keep raw transcripts, images, and private records out of public artifacts and issue templates."
+    },
+    {
+      "title": "Instruments profiling readiness pattern",
+      "guidance": "Profile realistic prompts, context sizes, image inputs, streaming paths, and tool loops. Capture time to first token, total latency, memory growth, cancellation behavior, and repeated-session performance."
+    }
+  ],
+  "verification": [
+    "Build with the target SDK and verify all Foundation Models symbols, availability checks, and fallback paths compile for the supported OS range.",
+    "Run prompt fixtures for happy path, refusal or safety path, long transcript, missing capability, and malformed guided-generation output.",
+    "Unit test @Generable or schema decoding with missing fields, extra fields, boundary values, and app-side validation failures.",
+    "Exercise tool calls with invalid arguments, denied authorization, cancellation, repeated invocation, and side-effect confirmation flows.",
+    "Test context-window behavior by replaying long sessions, summarization boundaries, large tool outputs, and multimodal image attachments.",
+    "Profile with Instruments for latency, memory, context growth, and tool-call stalls using realistic device and simulator scenarios.",
+    "Audit logs and feedback exports to confirm they omit raw Apple source material, raw transcripts, personal records, and image payloads."
+  ],
+  "anti_patterns": [
+    "Letting a LanguageModelSession accumulate unbounded transcripts until old context silently degrades quality or leaks unrelated user intent.",
+    "Treating guided generation schema conformance as proof that the generated value is true, authorized, or safe to store.",
+    "Executing tool calls directly from model output without argument validation, user authorization, rate limits, or recovery paths.",
+    "Hiding the difference between on-device execution, Private Cloud Compute, and custom providers behind one undocumented code path.",
+    "Using dynamic profiles as privilege switches that can be selected by untrusted prompt text instead of trusted application state.",
+    "Saving raw prompts, transcripts, images, Apple documentation prose, or WWDC transcript text in public feedback artifacts.",
+    "Skipping Instruments because a single local run felt fast, then discovering latency or memory issues only after integration."
+  ]
+}

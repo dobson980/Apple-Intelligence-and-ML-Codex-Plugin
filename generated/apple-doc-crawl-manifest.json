@@ -1,0 +1,12 @@
+{
+  "crawl_url_count": 233,
+  "error_count": 0,
+  "errors": [],
+  "fetched_count": 233,
+  "generated_at": "2026-07-01T05:56:28Z",
+  "raw_cache_committed": false,
+  "raw_cache_path": ".cache/apple-docs/raw",
+  "seed_count": 19,
+  "skipped_count": 0,
+  "status": "generated"
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "apple-ai-performance-debugging",
+  "use_when": [
+    "Use when an Apple AI feature has latency, memory, energy, model size, or responsiveness problems that need measured diagnosis.",
+    "Use when profiling Foundation Models, Core AI, or Core ML execution with Instruments, the FoundationModels instrument, or the Core AI debug gauge.",
+    "Use when deciding whether caching, AOT compilation, model compression, background execution, or runtime device placement will improve user-visible behavior.",
+    "Use when reviewing iOS and macOS resource behavior for model loading, generation, tool calls, inference, or long-running AI work."
+  ],
+  "required_source_reading": [
+    "Foundation Models performance and Instruments topics, especially the FoundationModels instrument, session timing, prompt handling, tool-call timing, and generation phases.",
+    "Core AI inspecting, debugging, and profiling topics, including Core AI Debugger, Core AI debug gauge, specialization state, cache state, and runtime device placement.",
+    "Core AI Optimization topics for model size, precision, caching, ahead-of-time compilation, and latency versus quality tradeoffs.",
+    "Core ML compute-plan and compute-device topics for CPU, GPU, Neural Engine, memory, thermal, and fallback behavior when Core ML participates in the feature.",
+    "Platform resource topics for iOS background execution, macOS energy behavior, memory pressure, app lifecycle, and work scheduling constraints."
+  ],
+  "workflow": [
+    "Define the user-visible budget first, including launch delay, first response, per-token or per-output latency, tool-call delay, peak memory, and acceptable background behavior.",
+    "Break the feature into phases before measuring: asset lookup, model load, prompt or input preparation, specialization, cache lookup, inference, generation, tool calls, and post-processing.",
+    "Capture a baseline on representative hardware with Instruments and framework-specific diagnostics, keeping simulator traces separate from device evidence.",
+    "Use the FoundationModels instrument, Core AI debug gauge, Core AI Debugger, MLComputePlan, or signposts to assign time and memory to a specific framework phase.",
+    "Compare cold-start, warm-cache, foreground, background, low-power, and memory-pressure scenarios before choosing caching, compression, AOT compile, or scheduling changes.",
+    "Apply one optimization at a time, record the trace and model-size delta, and keep quality, correctness, and privacy validation in the same review loop.",
+    "Write the final diagnosis as evidence: hardware, OS build, app build, model identity, trace type, before and after numbers, and remaining resource risks."
+  ],
+  "implementation_patterns": [
+    {
+      "title": "Latency Budget",
+      "guidance": "Set separate budgets for launch, model load, first useful output, steady-state output, and tool calls. A single average hides the phase that users actually feel."
+    },
+    {
+      "title": "Trace Markers",
+      "guidance": "Add lightweight signposts or equivalent timing markers around app-owned work so Instruments data can separate framework runtime from prompt building, decoding, I/O, and UI updates."
+    },
+    {
+      "title": "FoundationModels Instrument",
+      "guidance": "Use the FoundationModels instrument when diagnosing session, prompt, generation, and tool-call behavior. Compare trace phases with app signposts before changing prompt or tool design."
+    },
+    {
+      "title": "Core AI Gauge",
+      "guidance": "Use the Core AI debug gauge and Core AI Debugger to inspect specialization, cache use, device placement, and memory behavior before changing .aimodel packaging or optimization settings."
+    },
+    {
+      "title": "Model Size Budget",
+      "guidance": "Track model size as a runtime variable, not just a download concern. Record compressed size, installed size, compiled size, cache growth, and memory residency after first use."
+    },
+    {
+      "title": "Background Work",
+      "guidance": "For iOS, design background execution around declared system allowances and short resumable work. For macOS, still measure energy, memory pressure, and user-visible responsiveness."
+    },
+    {
+      "title": "Regression Ledger",
+      "guidance": "Keep a small table of hardware, OS build, app build, model identity, trace date, latency, peak memory, and model size so future optimization claims can be checked."
+    }
+  ],
+  "verification": [
+    "Run python3 -m json.tool on the playbook and any source manifest edits that mention performance debugging before relying on generated references.",
+    "Capture an Instruments baseline on target hardware with enough duration to include model load, first result, steady-state work, and cleanup.",
+    "Capture a framework-specific trace with the FoundationModels instrument, Core AI debug gauge, Core AI Debugger, or MLComputePlan data when that framework is in the path.",
+    "Measure cold-start and warm-cache latency separately, including asset lookup, specialization, AOT compiled artifact use, first inference, and steady-state inference.",
+    "Measure peak and retained memory, cache size, installed model size, and post-cleanup footprint under representative input sizes.",
+    "Validate iOS background behavior and macOS resource behavior separately, including cancellation, suspension, low-power mode, memory pressure, and app lifecycle transitions."
+  ],
+  "anti_patterns": [
+    "Do not optimize prompt text, model format, or compute placement before a trace identifies the phase that owns the delay.",
+    "Do not treat simulator traces, desktop-only traces, or one high-end device as proof of iOS and macOS production behavior.",
+    "Do not merge model load, specialization, generation, tool calls, and UI rendering into one timer and call it inference latency.",
+    "Do not move heavy AI work into background execution without checking platform lifecycle limits, cancellation, energy, and user expectations.",
+    "Do not shrink or quantize a model without rechecking accuracy, safety behavior, cache effects, installed size, and rollback options."
+  ]
+}

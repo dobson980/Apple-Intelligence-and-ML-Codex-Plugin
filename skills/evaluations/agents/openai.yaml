@@ -1,0 +1,10 @@
+interface:
+  display_name: "Evaluations"
+  short_description: "Evaluate prompts, tools, and agentic apps"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#4D7C0F"
+  default_prompt: "Use $evaluations to produce source-backed implementation guidance."
+
+policy:
+  allow_implicit_invocation: true

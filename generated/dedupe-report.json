@@ -1,0 +1,112 @@
+{
+  "duplicate_canonical_ids": [],
+  "generated_at": "2026-07-01T05:56:28Z",
+  "suppressed_duplicate_source_urls": [
+    {
+      "kept_skill": "foundation-models",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "suppressed_skill": "foundation-models"
+    },
+    {
+      "kept_skill": "visual-intelligence",
+      "source_url": "https://developer.apple.com/documentation/visualintelligence",
+      "suppressed_skill": "visual-intelligence"
+    },
+    {
+      "kept_skill": "app-intents-apple-intelligence",
+      "source_url": "https://developer.apple.com/documentation/appintents",
+      "suppressed_skill": "app-intents-apple-intelligence"
+    },
+    {
+      "kept_skill": "evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "suppressed_skill": "evaluations"
+    },
+    {
+      "kept_skill": "apple-ai-media-vision",
+      "source_url": "https://developer.apple.com/documentation/imageplayground",
+      "suppressed_skill": "apple-ai-media-vision"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/getting_started.html",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/basic_usage.html",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/streaming.html",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/guided_generation.html",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/tools.html",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/evaluation.html",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/api/systemmodel.html",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/api/session.html",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/api/attachment.html",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "app-intents-testing",
+      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "suppressed_skill": "app-intents-apple-intelligence"
+    },
+    {
+      "kept_skill": "evaluations",
+      "source_url": "https://developer.apple.com/documentation/Evaluations/book-tracker-using-evaluations-to-evaluate-an-intelligent-feature",
+      "suppressed_skill": "evaluations"
+    },
+    {
+      "kept_skill": "core-ai",
+      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "suppressed_skill": "core-ai"
+    },
+    {
+      "kept_skill": "core-spotlight-llm-search",
+      "source_url": "https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool",
+      "suppressed_skill": "core-spotlight-llm-search"
+    },
+    {
+      "kept_skill": "core-ai",
+      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "suppressed_skill": "core-ai"
+    },
+    {
+      "kept_skill": "evaluations",
+      "source_url": "https://developer.apple.com/documentation/Evaluations/book-tracker-using-evaluations-to-evaluate-an-intelligent-feature",
+      "suppressed_skill": "evaluations"
+    }
+  ],
+  "topic_count": 265
+}

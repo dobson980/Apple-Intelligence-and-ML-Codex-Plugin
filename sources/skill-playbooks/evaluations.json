@@ -1,0 +1,83 @@
+{
+  "slug": "evaluations",
+  "use_when": [
+    "Design datasets, metrics, and evaluators for an Apple Intelligence feature before changing prompts or model configuration.",
+    "Add model-as-judge checks with rubrics, calibration examples, and human-review fallbacks for language model responses.",
+    "Evaluate tool-calling behavior separately from final-answer prose, including tool names, arguments, order, and side effects.",
+    "Integrate evaluation results with Swift Testing, CI regression gates, and release decisions for prompt-sensitive workflows."
+  ],
+  "required_source_reading": [
+    "Evaluations collection and effective-evaluation topics: verify core concepts, availability, dataset shape, metrics, and pass thresholds.",
+    "Dataset design, synthetic dataset, and Loader topics: verify sample coverage, fixture loading, generated data limits, and holdout rules.",
+    "Language response evaluation topics: verify ScoreDimension, MetricsAggregator, EvaluationResult, expected columns, and response columns.",
+    "Tool-call evaluation topics: verify ToolCallEvaluator, TrajectoryExpectation, expected tool arguments, order, and failure reporting.",
+    "WWDC evaluations topics: verify prompt hill-climbing workflow, Swift Testing integration, model-as-judge calibration, and regression gates."
+  ],
+  "workflow": [
+    "Write the behavior contract first: user task, acceptable answer, unacceptable answer, tool expectations, privacy limits, and release threshold.",
+    "Build datasets with representative, edge, adversarial, locale, accessibility, and privacy-redacted cases, then separate development and holdout sets.",
+    "Select metrics that match failure modes, such as exact fields, semantic quality, refusal behavior, latency, tool-call accuracy, and safety outcomes.",
+    "Create evaluators with deterministic checks where possible and model-as-judge rubrics only where deterministic assertions are insufficient.",
+    "Calibrate model-as-judge prompts with labeled examples, disagreement review, and a human fallback for ambiguous or high-risk failures.",
+    "Run a baseline before prompt changes, store prompt version, model or provider family, tool version, dataset version, and aggregate metrics.",
+    "Hill-climb prompts one change at a time on the development set, then run the untouched holdout set before accepting the candidate.",
+    "Evaluate tool calls as trajectories with expected tool names, arguments, order, retries, and side-effect eligibility separate from final prose.",
+    "Wire the evaluation suite into Swift Testing or CI with clear thresholds, trend reporting, artifacts, and an override process for known flakes."
+  ],
+  "implementation_patterns": [
+    {
+      "title": "Dataset contract before prompt changes",
+      "guidance": "Define the behavior under test and dataset columns before editing prompts. Include inputs, expected outputs, allowed uncertainty, privacy labels, and source provenance so future changes can be reviewed consistently."
+    },
+    {
+      "title": "Metrics mapped to concrete failures",
+      "guidance": "Use separate metrics for schema validity, factual match, rubric score, refusal behavior, latency, and tool trajectory. Aggregating everything into one score hides the failure class that developers need to fix."
+    },
+    {
+      "title": "Evaluator composition by risk level",
+      "guidance": "Prefer deterministic evaluators for exact values, schemas, safety flags, and tool arguments. Add semantic or model-as-judge evaluators for subjective quality, and keep their rubrics versioned."
+    },
+    {
+      "title": "Model-as-judge calibration workflow",
+      "guidance": "Give the judge a narrow rubric, labeled calibration examples, and explicit tie or uncertainty behavior. Periodically compare judge outcomes with human review, especially after prompt or model changes."
+    },
+    {
+      "title": "Prompt hill-climbing change control",
+      "guidance": "Change one prompt variable at a time, run the development set, inspect regressions by slice, and only then run holdout. Keep rejected prompt variants and scores for future diagnosis."
+    },
+    {
+      "title": "Tool-call trajectory evaluation design",
+      "guidance": "Evaluate tool behavior before final text: selected tool, argument values, call order, retry behavior, denied actions, and expected no-call cases. Record final answer quality as a separate dimension."
+    },
+    {
+      "title": "Swift Testing integration boundaries",
+      "guidance": "Put small deterministic evals in Swift Testing for fast local feedback, and run larger stochastic or model-backed suites in CI or nightly jobs with explicit thresholds and artifact retention."
+    },
+    {
+      "title": "Regression gates and release policy",
+      "guidance": "Set pass thresholds before running candidates. Gate releases on critical slices, not only overall averages, and require an issue or waiver when accepting a regression for product reasons."
+    },
+    {
+      "title": "Result analysis and dataset maintenance",
+      "guidance": "Review failures by dataset slice, prompt version, model family, and tool path. Add new cases for real regressions, but do not edit holdout expected values just to make a candidate pass."
+    }
+  ],
+  "verification": [
+    "Validate dataset schema, required columns, privacy labels, duplicate cases, missing expected values, and deterministic fixture ordering.",
+    "Run baseline and candidate evaluations on the same dataset version, then compare aggregate metrics and per-slice regressions.",
+    "Calibrate model-as-judge output against labeled examples and manually review disagreements, ties, and high-impact failures.",
+    "Verify tool-call evaluators catch wrong tool name, wrong argument, missing call, extra call, bad order, and denied side-effect cases.",
+    "Run Swift Testing integration locally and confirm CI or nightly gates fail when a seeded regression drops below threshold.",
+    "Audit result artifacts to confirm they include prompt, dataset, model, metric, and evaluator versions without raw private payloads.",
+    "Test prompt hill-climbing discipline by confirming holdout data remains untouched until the candidate prompt is selected."
+  ],
+  "anti_patterns": [
+    "Editing prompts by intuition without a behavior contract, baseline score, dataset version, and predeclared pass threshold.",
+    "Using model-as-judge as an uncalibrated oracle with no rubric, labeled examples, disagreement review, or human fallback.",
+    "Collapsing tool-call correctness and final-answer quality into one score that cannot identify argument or trajectory regressions.",
+    "Training decisions against the holdout set by repeatedly inspecting it during prompt hill-climbing.",
+    "Using only synthetic or easy examples, then claiming the evaluation covers real user behavior and edge cases.",
+    "Lowering regression gates after seeing a poor candidate result without recording a product rationale and owner.",
+    "Publishing datasets or artifacts that contain personal data, secrets, raw transcripts, copied Apple prose, or sample-code blocks."
+  ]
+}

@@ -1,0 +1,10 @@
+interface:
+  display_name: "Music Understanding"
+  short_description: "Analyze music and audio signals"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#9333EA"
+  default_prompt: "Use $music-understanding to produce source-backed implementation guidance."
+
+policy:
+  allow_implicit_invocation: true

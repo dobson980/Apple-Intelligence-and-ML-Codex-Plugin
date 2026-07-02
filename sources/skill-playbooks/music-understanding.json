@@ -1,0 +1,64 @@
+{
+  "slug": "music-understanding",
+  "use_when": [
+    "Build an app feature that analyzes an AVAsset or audio provider with MusicUnderstandingSession before presenting tempo, key, beat, loudness, or instrument cues.",
+    "Review a media workflow that needs targeted analysis for only the signals the UI, search index, export pipeline, or accessibility feature actually consumes.",
+    "Design streaming or progressive loudness displays where analysis updates should arrive without blocking playback, scrubbing, timeline editing, or export controls.",
+    "Map beat, key, tempo, structure, loudness, and instrument activity into typed app models for music creation, media browsing, visualization, or sync features."
+  ],
+  "required_source_reading": [
+    "MusicUnderstanding DocC collection and MusicUnderstandingSession symbol topics for current availability, session lifecycle, cancellation, and result sequence behavior.",
+    "AVFoundation AVAsset and audio provider setup topics for asset loading, file lifetimes, permissions, timing, background execution, and unsupported media formats.",
+    "MusicUnderstanding result topics for RhythmResult, KeyResult, PaceResult, LoudnessResult, InstrumentActivityResult, StructureResult, TimedValue, and RangedValue.",
+    "Music Understanding WWDC session summary and media visualization article topics for app-facing analysis patterns, using only distilled notes and original wording."
+  ],
+  "workflow": [
+    "Define the product question first: decide whether the feature needs tempo, key, beat grid, loudness envelope, instrument activity, structure, or a smaller targeted subset.",
+    "Prepare the AVAsset or audio provider behind a narrow adapter that validates duration, sample access, permissions, background eligibility, and stable source identity.",
+    "Create a MusicUnderstandingSession with the smallest useful analysis type set, then keep session ownership outside transient view state so cancellation is deliberate.",
+    "Collect beat, key, tempo, loudness, instrument, and structure results into domain models that preserve timestamps, ranges, confidence, and source asset metadata.",
+    "For loudness-driven UI, consume streaming loudness updates progressively and coalesce them for display so playback controls remain responsive under long assets.",
+    "Handle cancellation, MusicUnderstanding errors, unsupported assets, and partial results as first-class states that the media app can retry, cache, or explain.",
+    "Cache completed analysis by asset identity and relevant analysis options, then invalidate when the source file, analysis target, or OS availability changes."
+  ],
+  "implementation_patterns": [
+    {
+      "title": "Scope MusicUnderstandingSession to feature intent",
+      "guidance": "Start from the specific media behavior, not the framework menu. A clip browser may need tempo and loudness, while a notation aid may need beat timing and key. Targeted analysis reduces work and makes result review easier."
+    },
+    {
+      "title": "Wrap AVAsset and provider setup behind adapters",
+      "guidance": "Keep asset loading, URL lifetime checks, security-scoped access, duration reads, and audio-provider construction in a small service. UI code should request analysis by asset identity rather than opening media files directly."
+    },
+    {
+      "title": "Represent timed and ranged music signals explicitly",
+      "guidance": "Store timed values and ranged values with their timebase, confidence, and originating analysis type. Avoid flattening beat, key, loudness, and instrument activity into plain labels that cannot drive timelines."
+    },
+    {
+      "title": "Stream loudness without blocking the playback path",
+      "guidance": "Treat streaming loudness as a producer feeding a bounded UI model. Throttle display updates, preserve cancellation, and keep analysis work separate from the audio engine or player that users are controlling."
+    },
+    {
+      "title": "Separate analysis cache from live media state",
+      "guidance": "Persist completed results by stable asset fingerprint and analysis options, not by the current player item. Playback position, trim ranges, and edits can reference the cache without forcing reanalysis on every interaction."
+    },
+    {
+      "title": "Gate results by availability and confidence",
+      "guidance": "Expose result confidence, platform availability, and partial-result status to downstream features. For user-facing claims such as key or instrument activity, design review states and fallback language for uncertain output."
+    }
+  ],
+  "verification": [
+    "Run unit tests for the AVAsset or provider adapter with local files, unavailable files, short clips, long tracks, unsupported formats, and permission-denied inputs.",
+    "Run integration analysis on controlled audio fixtures with known tempo, key, beat spacing, loudness changes, and instrument activity, then compare tolerances rather than exact perfection.",
+    "Exercise streaming loudness while playing, pausing, scrubbing, and dismissing the view to confirm cancellation, throttling, and UI responsiveness under long audio.",
+    "Profile representative tracks with Instruments or XCTest metrics to catch CPU, memory, and main-thread work before analysis runs in a user-facing media workflow.",
+    "Validate cache invalidation by changing the source asset, requested analysis set, trim range assumptions, and OS availability gates, then confirm stale results are not reused."
+  ],
+  "anti_patterns": [
+    "Running every MusicUnderstanding analysis type by default when the feature needs only one or two signals.",
+    "Blocking playback, scrubbing, timeline scrolling, or export progress until full-track analysis has completed.",
+    "Treating beat, key, tempo, loudness, or instrument results as absolute truth without confidence handling or user correction paths.",
+    "Starting analysis directly from SwiftUI view lifecycle events without stable ownership, cancellation, or duplicate-work protection.",
+    "Copying Apple documentation prose, raw WWDC transcript text, Apple images, or large Apple sample code blocks into public repo playbooks or examples."
+  ]
+}

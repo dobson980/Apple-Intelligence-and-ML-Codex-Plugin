@@ -1,0 +1,70 @@
+{
+  "slug": "core-spotlight-llm-search",
+  "use_when": [
+    "Making searchable app indexes available to Foundation Models so generated answers can be grounded in app-owned Core Spotlight content.",
+    "Designing a privacy-safe SpotlightSearchTool or retrieval tool that searches app content without exposing private data beyond the user's authorization.",
+    "Reviewing ranking, fallback, freshness, deletion, and explanation behavior for LLM-backed search answers before exposing them to users.",
+    "Auditing Core Spotlight indexing schemas, stable identifiers, SearchPipelineData, and result tables that feed model tool calls."
+  ],
+  "required_source_reading": [
+    "Apple DocC Core Spotlight collection and searchable item, attribute set, domain identifier, deletion, and indexing source topics.",
+    "Spotlight search tool collection group, SpotlightSearchTool, SpotlightSearchTool.Configuration, CoreSpotlightSource, and SearchSource topics.",
+    "Making your indexed content available to Foundation Models and related Foundation Models tool-calling and safety source topics.",
+    "SearchPipelineData, SearchPipelineDataType, SearchResultsTable, SearchTextResult, ScoredSearchableItem, SearchCount, and FileSource topics.",
+    "WWDC corpus note for LLM search using Core Spotlight and Core Spotlight privacy, ranking, and grounding source families."
+  ],
+  "workflow": [
+    "Inventory app-owned content, user permissions, privacy domains, freshness requirements, deletion rules, and which indexed fields may be used for grounding.",
+    "Design Core Spotlight identifiers, domain boundaries, attribute sets, display metadata, and reindexing triggers before connecting the index to any model workflow.",
+    "Build a retrieval tool with query normalization, domain filtering, result limits, timeout behavior, and explicit handling for empty, stale, or low-confidence results.",
+    "Connect Foundation Models to the retrieval tool with instructions that require grounded answers, cited app entities, and fallback behavior when search evidence is insufficient.",
+    "Define ranking behavior using scored searchable items, source types, freshness, and app-specific signals, then document how ties and conflicts are resolved.",
+    "Implement deletion, permission revocation, and reindexing paths so model grounding cannot retrieve content the user removed or can no longer access.",
+    "Validate answer quality, privacy, latency, and fallback behavior with synthetic fixtures before enabling the feature on real user indexes."
+  ],
+  "implementation_patterns": [
+    {
+      "title": "Use stable index identifiers always",
+      "guidance": "Every searchable item needs a durable identifier and domain policy that match app navigation, deletion, and permission revocation. Index churn makes grounding unreliable and hard to audit."
+    },
+    {
+      "title": "Index fields for retrieval purpose safely",
+      "guidance": "Choose attribute fields that support ranking, filtering, summaries, and safe citations. Do not index private full text just because it improves recall if a smaller metadata set is enough."
+    },
+    {
+      "title": "Keep retrieval tools permission aware",
+      "guidance": "A SpotlightSearchTool wrapper should enforce app permissions, user scope, result limits, and timeouts before results reach a model session. The model should not be the access-control layer."
+    },
+    {
+      "title": "Ground answers with visible evidence",
+      "guidance": "Model responses should point back to returned app entities, snippets, or result rows and decline or ask for refinement when search evidence is missing. Avoid unsupported synthesis from memory."
+    },
+    {
+      "title": "Define fallback before model launch",
+      "guidance": "Specify what happens for zero results, stale results, conflicting results, denied permissions, tool timeout, and model uncertainty. Fallbacks should protect trust more than they maximize answer volume."
+    },
+    {
+      "title": "Make freshness and deletion testable",
+      "guidance": "Treat reindexing, updates, and deletes as first-class workflows with observable checkpoints. A stale Core Spotlight index can become a privacy and correctness bug once it grounds model output."
+    },
+    {
+      "title": "Expose pipeline diagnostics safely without content",
+      "guidance": "Log query class, source, counts, latency, and fallback reason without storing raw private content. These diagnostics are enough to debug ranking and grounding while staying public-repo-safe."
+    }
+  ],
+  "verification": [
+    "Run index lifecycle tests for create, update, delete, permission revocation, domain filtering, and app navigation from indexed identifiers.",
+    "Run retrieval integration tests with synthetic Core Spotlight fixtures covering exact match, semantic match, no match, stale data, and conflicting results.",
+    "Evaluate Foundation Models answers against returned search evidence and confirm the model declines, asks for clarification, or falls back when evidence is insufficient.",
+    "Profile query latency, result count limits, memory use, and timeout behavior for cold indexes, large indexes, and filtered permission scopes.",
+    "Audit logs, fixtures, generated reports, and repository artifacts to ensure no private content, raw Apple docs, WWDC transcript text, or Apple sample code is stored."
+  ],
+  "anti_patterns": [
+    "Indexing secrets, raw private documents, or full content fields when a smaller metadata and identifier set would support safe retrieval.",
+    "Letting the language model decide whether the user is allowed to see a result instead of enforcing permissions before tool results are returned.",
+    "Answering from model prior knowledge when Core Spotlight returns no evidence, stale evidence, or evidence outside the user's authorized scope.",
+    "Treating ranking as whatever order the index returns and never defining freshness, source priority, tie-breaking, or fallback behavior.",
+    "Forgetting to delete or reindex items after user data changes, which can ground answers in removed, stale, or unauthorized content.",
+    "Copying Apple documentation, WWDC transcript prose, or sample code into public playbooks instead of citing source families and writing original guidance."
+  ]
+}

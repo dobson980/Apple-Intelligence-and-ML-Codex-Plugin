@@ -1,0 +1,10 @@
+interface:
+  display_name: "Python Apple FM SDK"
+  short_description: "Automate Foundation Models with Python and fm"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#7C3AED"
+  default_prompt: "Use $python-apple-fm-sdk to produce source-backed implementation guidance."
+
+policy:
+  allow_implicit_invocation: true

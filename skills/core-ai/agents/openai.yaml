@@ -1,0 +1,10 @@
+interface:
+  display_name: "Core AI"
+  short_description: "Use Core AI runtime and authoring workflows"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#2563EB"
+  default_prompt: "Use $core-ai to produce source-backed implementation guidance."
+
+policy:
+  allow_implicit_invocation: true

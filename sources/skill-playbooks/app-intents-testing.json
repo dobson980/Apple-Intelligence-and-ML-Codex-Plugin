@@ -1,0 +1,70 @@
+{
+  "slug": "app-intents-testing",
+  "use_when": [
+    "Adding AppIntentsTesting coverage for new or changed App Intents before exposing them through Siri, Shortcuts, Spotlight, or Visual Intelligence.",
+    "Validating IntentDefinitions, entity queries, resolved values, resolved results, annotations, and parameter metadata in repeatable tests.",
+    "Creating fixture-backed test-only intents or intermediate types that let intent behavior be verified without hitting production stores.",
+    "Building regression coverage for Siri and Spotlight discovery after changing App Entities, App Schemas, donations, or result display contracts."
+  ],
+  "required_source_reading": [
+    "Apple DocC AppIntentsTesting collection and Testing your App Intents code topics for supported test APIs and availability.",
+    "IntentDefinitions, AnyAppIntent, AppIntentTypeDefinition, AnyAppEnum, and IntentValuePropertiesCallable symbol topics.",
+    "ResolvedValueQueryResult, ResolvedIntentResult, AnyEntityQuery, AnyAppEntity, and AnyTransientAppEntity symbol topics.",
+    "ViewAnnotation, DynamicPropertyPath, DynamicPropertyPathCollection, and annotation-related intermediate type topics.",
+    "WWDC corpus note for Validate your App Intents adoption with AppIntentsTesting and related App Intents framework source topics."
+  ],
+  "workflow": [
+    "Load the app or intent module definitions and enumerate public intents, schemas, entities, enums, parameters, annotations, and result types that form the system contract.",
+    "Build a test matrix that covers happy paths, ambiguous input, missing entities, permission failure, deleted data, unavailable surfaces, and localized display values.",
+    "Create fixture stores and test-only intents or intermediate types so tests use realistic app nouns without depending on production databases or live services.",
+    "Validate entity queries by identifier, search text, synonyms, suggested results, and empty result behavior before testing intent execution.",
+    "Assert resolved values, ResolvedValueQueryResult, ResolvedIntentResult, annotations, and result displays at the same boundary Siri or Shortcuts will consume.",
+    "Add regression checks for Siri phrases, Shortcuts metadata, Spotlight entity exposure, donations, and Visual Intelligence handoffs when those surfaces use the intent.",
+    "Keep tests public-repo-safe by using synthetic fixtures, original examples, and source topic names instead of copied Apple samples or transcript text."
+  ],
+  "implementation_patterns": [
+    {
+      "title": "Use IntentDefinitions as contract inventory",
+      "guidance": "Treat IntentDefinitions output as the inspectable contract for intents, entities, enums, parameters, summaries, and annotations. Tests should fail when a public contract changes without review."
+    },
+    {
+      "title": "Fixture stores isolate entity queries",
+      "guidance": "Back AnyEntityQuery tests with deterministic in-memory or temporary fixture stores. Cover lookup by id, search by display text, ambiguity, and deletion without depending on user data."
+    },
+    {
+      "title": "Assert resolved values and result payloads",
+      "guidance": "Verify both the resolved parameter value and the final resolved intent result. This catches mismatches where the query finds an entity but the intent returns a display or confirmation Siri cannot use."
+    },
+    {
+      "title": "Validate annotations before exposure",
+      "guidance": "Check ViewAnnotation, DynamicPropertyPath, summaries, labels, and display metadata before enabling a surface. Annotation regressions often appear as broken system UI rather than Swift failures."
+    },
+    {
+      "title": "Use test-only intermediate types safely",
+      "guidance": "Introduce small test-only intents, entities, or intermediate value types when they make edge cases observable. Keep them separate from production discovery so tests do not create new system actions."
+    },
+    {
+      "title": "Cover cross-surface regressions together",
+      "guidance": "When the same intent powers Siri, Shortcuts, Spotlight, or Visual Intelligence, test shared identifiers, display strings, and result behavior in one matrix so surface-specific fixes do not diverge."
+    },
+    {
+      "title": "Test ambiguity as a first-class path",
+      "guidance": "Write negative tests for duplicate names, stale identifiers, hidden entities, denied permissions, and empty queries. Good App Intents fail by asking for clarification or explaining the fallback."
+    }
+  ],
+  "verification": [
+    "Run the relevant XCTest or Swift test target that imports AppIntentsTesting and confirm the intent definitions are discovered in the expected app or extension bundle.",
+    "Validate entity and query fixtures for identifier lookup, text search, suggested entities, deleted entities, ambiguous entities, and permission-denied cases.",
+    "Assert ResolvedValueQueryResult, ResolvedIntentResult, annotations, summaries, and result display values for each public intent path.",
+    "Run Siri, Shortcuts, Spotlight, and Visual Intelligence regression smoke tests for intents whose metadata or entities changed.",
+    "Check that test-only intents, fixtures, and intermediate types are excluded from production discovery, donations, and user-visible shortcut suggestions."
+  ],
+  "anti_patterns": [
+    "Only testing perform() while leaving parameter resolution, entity queries, annotations, and result contracts unverified.",
+    "Pointing AppIntentsTesting at production stores or live services, making tests flaky and risking private data in public repo fixtures.",
+    "Using copied Apple sample payloads or transcript wording as fixtures instead of small original synthetic examples.",
+    "Adding test-only intents to production discovery, which can leak fake actions into Siri, Shortcuts, or Spotlight surfaces.",
+    "Ignoring Spotlight and Siri regression coverage after changing entity identifiers, display names, shortcut phrases, or donation behavior.",
+    "Treating annotations as cosmetic and allowing broken summaries, labels, or dynamic property paths to reach system UI unchecked."
+  ]
+}

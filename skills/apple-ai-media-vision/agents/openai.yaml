@@ -1,0 +1,10 @@
+interface:
+  display_name: "Apple AI Media Vision"
+  short_description: "Build media, image, and vision AI workflows"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#0891B2"
+  default_prompt: "Use $apple-ai-media-vision to produce source-backed implementation guidance."
+
+policy:
+  allow_implicit_invocation: true

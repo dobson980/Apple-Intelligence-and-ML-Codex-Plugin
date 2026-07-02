@@ -1,0 +1,10 @@
+interface:
+  display_name: "Apple AI Performance Debugging"
+  short_description: "Profile and debug Apple AI runtime behavior"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#5B21B6"
+  default_prompt: "Use $apple-ai-performance-debugging to produce source-backed implementation guidance."
+
+policy:
+  allow_implicit_invocation: true

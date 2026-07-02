@@ -1,0 +1,10 @@
+interface:
+  display_name: "AppIntentsTesting"
+  short_description: "Validate App Intents adoption"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#C2410C"
+  default_prompt: "Use $app-intents-testing to produce source-backed implementation guidance."
+
+policy:
+  allow_implicit_invocation: true

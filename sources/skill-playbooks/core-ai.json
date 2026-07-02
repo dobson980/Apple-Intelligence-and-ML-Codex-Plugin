@@ -1,0 +1,70 @@
+{
+  "slug": "core-ai",
+  "use_when": [
+    "Use when adopting Core AI for an OS27 beta app path that targets .aimodel assets instead of an existing Core ML model package.",
+    "Use when wiring AIModel, AIModelAsset, InferenceFunction, InferenceFunctionDescriptor, or NDArray data flow into Swift app code.",
+    "Use when reviewing specialization, cache strategy, ahead-of-time compilation, or coreai-build output before deployment.",
+    "Use when comparing Core AI Torch or Core AI Optimization authoring work with Core ML migration boundaries."
+  ],
+  "required_source_reading": [
+    "Apple DocC Core AI collection topics for AIModel, AIModelAsset, InferenceFunction, InferenceFunctionDescriptor, NDArray, NDArrayDescriptor, ComputeStream, and ComputeUnitKind.",
+    "Apple DocC Core AI articles on integrating on-device AI models, managing model specialization and caching, and compiling Core AI models ahead of time.",
+    "Core AI Debugger and Core AI profiling topics for runtime inspection, debug gauge behavior, artifact validation, and failure triage.",
+    "Core AI Torch documentation for model authoring and export assumptions, plus Core AI Optimization documentation for optimization, caching, and AOT compile flow.",
+    "Generated topic-index availability notes and source-family metadata for OS27 beta constraints before naming APIs in committed code."
+  ],
+  "workflow": [
+    "Classify the request as new .aimodel runtime work, model-authoring work, or migration from .mlmodel/.mlpackage, then state the user-visible capability and platform target.",
+    "Verify OS27 beta availability, framework names, entitlement or deployment assumptions, and generated source hashes before proposing concrete API names.",
+    "Choose the asset path first: define how the .aimodel reaches the app bundle or cache, how AIModelAsset is located, and what errors are visible to callers.",
+    "Define the inference contract before UI work: select the InferenceFunction, record input and output names, shapes, element types, and NDArray ownership expectations.",
+    "Plan specialization and cache strategy as separate phases, including cold-start behavior, warm-cache behavior, eviction, invalidation, and app-version changes.",
+    "Run coreai-build or the documented AOT compile flow for deployable artifacts, then keep generated output review separate from app logic changes.",
+    "Use Core AI Debugger, Core AI debug gauge, and Instruments to validate runtime behavior before changing model format, precision, or compute placement."
+  ],
+  "implementation_patterns": [
+    {
+      "title": "Asset Boundary",
+      "guidance": "Treat AIModelAsset as the boundary between delivery and execution. Resolve the .aimodel location, validate version and presence, surface AssetError cases, and only then construct AIModel or model-facing wrappers."
+    },
+    {
+      "title": "Inference Contract",
+      "guidance": "Model every InferenceFunction call as a typed contract. Keep function selection, input names, output names, shape checks, and descriptor validation together so UI code never guesses model layout."
+    },
+    {
+      "title": "NDArray Hygiene",
+      "guidance": "Create NDArray values from explicit shape, data type, and memory-lifetime decisions. Avoid implicit image, tensor, or buffer conversions unless the descriptor and ownership rules are verified."
+    },
+    {
+      "title": "Specialization Cache",
+      "guidance": "Decide whether specialization happens at install, first launch, first inference, or a prewarming phase. Pair that decision with an AIModelCache policy, invalidation key, disk budget, and telemetry."
+    },
+    {
+      "title": "AOT Build Artifact",
+      "guidance": "Make coreai-build or the documented ahead-of-time compile step a reproducible build artifact. Record tool version, source model identity, warnings, and the app target that consumes the result."
+    },
+    {
+      "title": "Authoring Pipeline",
+      "guidance": "Use Core AI Torch for authoring and export assumptions, then use Core AI Optimization for size, precision, caching, and compile decisions. Keep these Python-side choices separate from app runtime code."
+    },
+    {
+      "title": "Beta Guardrails",
+      "guidance": "For OS27 beta APIs, isolate Core AI usage behind narrow adapters, keep availability checks near call sites, and re-check source metadata before renaming symbols or promising migration stability."
+    }
+  ],
+  "verification": [
+    "Run python3 -m json.tool on the playbook and any source manifest edits that mention Core AI before relying on generated references.",
+    "Run coreai-build or the documented compile command for each .aimodel target, capture warnings, and confirm the app consumes the compiled artifact expected for that platform.",
+    "Exercise cold and warm inference paths with fixed NDArray or image fixtures, verifying input shapes, output shapes, error propagation, and cache reuse behavior.",
+    "Inspect the model in Core AI Debugger and the Core AI debug gauge to confirm function selection, specialization state, memory footprint, and runtime device placement.",
+    "Profile at least one cold-start and one warm-cache path with Instruments, separating asset load, specialization, compile, first inference, and steady-state inference time.",
+    "Review OS27 beta availability notes and generated semantic hashes immediately before finalizing code or guidance that names Core AI symbols."
+  ],
+  "anti_patterns": [
+    "Do not rename a stable Core ML path to Core AI without a concrete .aimodel delivery, runtime, and migration reason.",
+    "Do not let UI code guess InferenceFunction names, NDArray shapes, or output semantics from a notebook or screenshot.",
+    "Do not hide specialization or compilation cost inside the first user action unless the latency budget explicitly allows it.",
+    "Do not treat Core AI Torch, Core AI Optimization, coreai-build, and app runtime APIs as one interchangeable toolchain layer.",
+    "Do not commit raw Apple DocC JSON, copied WWDC transcript prose, Apple sample code blocks, Apple images, or private model artifacts."
+  ]
+}
