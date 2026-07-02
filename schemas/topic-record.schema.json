@@ -17,6 +17,12 @@
     "secondary_skills",
     "tags",
     "availability",
+    "availability_status",
+    "platforms",
+    "introduced",
+    "deprecated",
+    "beta",
+    "source_limitations",
     "api_signatures",
     "symbols",
     "summary",
@@ -103,6 +109,21 @@
       }
     },
     "availability": { "type": "string", "minLength": 1 },
+    "availability_status": {
+      "type": "string",
+      "enum": ["metadata-present", "not-published-in-source", "beta-mentioned", "deprecated"]
+    },
+    "platforms": { "$ref": "#/$defs/stringListMaybeEmpty" },
+    "introduced": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "deprecated": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "beta": { "type": "boolean" },
+    "source_limitations": { "$ref": "#/$defs/stringListMaybeEmpty" },
     "api_signatures": {
       "type": "array",
       "items": {
@@ -132,6 +153,10 @@
   },
   "$defs": {
     "stringList": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "stringListMaybeEmpty": {
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
     },

@@ -14,32 +14,32 @@
     "Tools, Attachment, and Evaluation topics: verify tool signatures, file attachment handling, dataset execution, and result formats."
   ],
   "workflow": [
-    "Create a project-local virtual environment, install the SDK as documented, and record Python, package, OS, and fm CLI versions.",
-    "Smoke test the fm CLI before writing code, then decide which tasks belong in shell automation and which need apple_fm_sdk APIs.",
-    "Build a minimal Python session around one prompt fixture, explicit generation options, deterministic inputs, and clear error handling.",
-    "Add streaming only after the non-streaming path works, with an event collector, timeout, cancellation, and final-output reconciliation.",
-    "Model guided generation with Python types or schemas that match the Swift contract, including optional fields and validation errors.",
+    "Create a project-local virtual environment, run `pip install apple-fm-sdk`, then record Python, macOS, Xcode, Apple Intelligence, and package versions.",
+    "Smoke test imports with `python -c \"import apple_fm_sdk as fm; print(fm.SystemLanguageModel().is_available())\"` before writing longer scripts.",
+    "Build a minimal async Python session using `import apple_fm_sdk as fm`, `fm.SystemLanguageModel().is_available()`, `fm.LanguageModelSession()`, and `await session.respond(prompt)`.",
+    "Add streaming only after the non-streaming path works: collect `async for chunk in session.stream_response(prompt)`, enforce a timeout, then reconcile chunks with the final expected output.",
+    "Model guided generation with `@fm.generable`, `fm.guide(...)`, and `await session.respond(prompt, generating=Type)` or with an exported Swift JSON schema passed as `json_schema`.",
     "Wrap tools as small Python callables with typed inputs, bounded side effects, structured errors, and audit records for each invocation.",
     "Handle attachments with file existence checks, media type checks, size limits, redaction policy, and fallback prompts for missing files.",
-    "Add an evaluation workflow that loads fixtures, runs prompts or tools, records metrics, and emits machine-readable results.",
+    "Add an evaluation workflow that loads JSON fixtures with `id`, `prompt`, optional `schema`, and `expected_contains`, then emits JSON results with success, result or error, and runtime metadata.",
     "Compare Swift and Python behavior for prompts, schemas, tool names, attachments, error handling, and streaming completion semantics."
   ],
   "implementation_patterns": [
     {
       "title": "Environment and fm CLI bootstrap flow",
-      "guidance": "Keep setup local to the repository or scratch project. Pin or record package versions, verify the fm command on the same machine that will run scripts, and avoid global installs that make results hard to reproduce."
+      "guidance": "Keep setup local to the repository or scratch project. Start with `python -m venv .venv`, activate it, run `pip install apple-fm-sdk`, then verify `import apple_fm_sdk as fm` and model availability on the same Mac that will run scripts."
     },
     {
       "title": "apple_fm_sdk session construction pattern",
-      "guidance": "Construct sessions with explicit model selection, prompt inputs, and generation options. Keep session setup near the script entry point so evaluations can report exactly which runtime configuration produced each result."
+      "guidance": "Construct sessions with `fm.SystemLanguageModel().is_available()` and `fm.LanguageModelSession()` before calling `await session.respond(prompt)`. Keep prompt, options, and availability reason in the result metadata."
     },
     {
       "title": "Streaming event collection discipline",
-      "guidance": "Treat streaming as a sequence of events, not as a final answer until completion is observed. Store partial text separately from committed output, and test cancellation, retry, and timeout paths."
+      "guidance": "Treat `session.stream_response(prompt)` as an async iterator. Append chunks to a buffer, stream them to the caller only as partial output, and mark the answer committed only after the iterator completes or a timeout/cancel path records failure."
     },
     {
       "title": "Guided generation parity with Swift",
-      "guidance": "Name Python structured outputs and fields to match Swift expectations where practical. Keep schemas small, validate parsed objects after generation, and record schema-version changes in evaluation outputs."
+      "guidance": "Use `@fm.generable` classes and `fm.guide` constraints for Python-owned schemas; use `json_schema` when validating an exported Swift schema. Record schema version, missing fields, and parsing errors in evaluation outputs."
     },
     {
       "title": "Tool wrappers with explicit contracts",
@@ -51,7 +51,7 @@
     },
     {
       "title": "Evaluation workflow integration plan",
-      "guidance": "Use Python for repeatable prompt and tool experiments: load fixtures, run sessions, compare outputs to expected values, aggregate metrics, and write compact JSON or CSV artifacts for review."
+      "guidance": "Use JSON fixtures shaped like `{\"id\":\"case-1\",\"prompt\":\"...\",\"schema\":null,\"expected_contains\":\"...\"}`. For each case, create a fresh session, call `respond`, compare expected text or schema fields, and write `evaluation_results.json` with `test_id`, `success`, `result` or `error`, SDK version, and prompt version."
     },
     {
       "title": "Swift and Python parity checkpoints",
@@ -63,13 +63,13 @@
     }
   ],
   "verification": [
-    "Run documented fm CLI smoke commands and capture the installed command path, version output when available, and any platform prerequisites.",
-    "Run a Python import check for apple_fm_sdk and execute one minimal non-streaming session against a stable fixture prompt.",
-    "Compare streaming and non-streaming results for the same fixture, including cancellation, timeout, and final-output reconciliation behavior.",
-    "Validate guided-generation outputs against expected schema fields, missing-field cases, invalid values, and Swift parity fixtures.",
+    "Run `pip install apple-fm-sdk`, then `python -c \"import apple_fm_sdk as fm; print(fm.SystemLanguageModel().is_available())\"` and capture command output plus platform prerequisites.",
+    "Run a minimal async script that creates `fm.LanguageModelSession()` and calls `await session.respond(prompt)` against a stable fixture prompt.",
+    "Compare `await session.respond(prompt)` with `async for chunk in session.stream_response(prompt)` for the same fixture, including cancellation, timeout, and final-output reconciliation behavior.",
+    "Validate guided-generation outputs from `@fm.generable` or `json_schema` against expected schema fields, missing-field cases, invalid values, and Swift parity fixtures.",
     "Exercise each tool wrapper with valid input, invalid input, raised exceptions, and denied side-effect scenarios.",
     "Run attachment fixtures for missing files, unsupported formats, oversized inputs, redacted public examples, and successful multimodal prompts.",
-    "Run the evaluation workflow and confirm result artifacts include prompt version, SDK version, metric values, failures, and no private payloads."
+    "Run the evaluation workflow over JSON fixtures and confirm result artifacts include case id, prompt version, SDK version, success flag, result or error, metric values, and no private payloads."
   ],
   "anti_patterns": [
     "Installing the SDK globally and then treating local machine state as a reproducible project setup.",

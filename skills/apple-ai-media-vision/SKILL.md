@@ -12,8 +12,8 @@ Read `references/index.md` before implementation for the detailed playbook, sour
 
 - Build image understanding, tap-to-segment, object selection, feature-print matching, or visual media features that use Vision or adjacent Apple AI frameworks.
 - Choose between Vision, Visual Intelligence, Image Playground, and Foundation Models image inputs for a media task with different perception, reasoning, and generation goals.
-- Review an image or media-generation workflow for user consent, source-image handling, generated-output labeling, platform availability, and boundaries around automated creation.
-- Adapt a Vision-backed feature to watchOS or another constrained platform where input size, interaction style, runtime budget, and API availability must be verified.
+- Review an image or media-generation workflow for user consent, source-image handling, generated-output labeling, captured availability metadata, and boundaries around automated creation.
+- Adapt a Vision-backed feature to watchOS or another constrained platform where input size, interaction style, runtime budget, and missing availability metadata must be handled explicitly.
 
 ## Required Source Reading
 
@@ -25,7 +25,7 @@ Read `references/index.md` before implementation for the detailed playbook, sour
 ## Workflow
 
 1. Classify the feature as perception, segmentation, generation, multimodal reasoning, or system-surface handoff before selecting a framework or API family.
-2. Verify OS and device availability for the chosen Vision, Image Playground, Foundation Models, or Visual Intelligence path before committing UI or data contracts.
+2. Read generated availability rows for the chosen Vision, Image Playground, Foundation Models, or Visual Intelligence path; when metadata is absent, record that limitation and design runtime fallback checks before committing UI or data contracts.
 3. Prepare the media pipeline by normalizing orientation, color assumptions, scale, privacy consent, source-image lifetime, and any user-selected crop or mask.
 4. For tap-to-segment features, translate taps, scribbles, or rectangles into stable image-space coordinates and preserve the user gesture as reviewable context.
 5. For image understanding, choose focused Vision requests and result models that match the UI decision instead of passing broad image descriptions downstream.
@@ -44,7 +44,7 @@ Read `references/index.md` before implementation for the detailed playbook, sour
 
 - Using Image Playground as an unattended bulk generator or a generic remote media API rather than a user-facing system media creation flow.
 - Mixing generated images, imported photos, segmentation masks, and analysis thumbnails without provenance, labels, review states, or export rules.
-- Assuming Vision request behavior, coordinate systems, model latency, or availability are identical across iOS, macOS, visionOS, and watchOS.
+- Assuming Vision request behavior, coordinate systems, model latency, or availability are identical across iOS, macOS, visionOS, and watchOS when generated availability rows say metadata is absent.
 - Passing photos, screenshots, or generated media to model providers without an explicit feature need, user expectation, and documented data boundary.
 - Letting text visible inside an image become trusted tool instructions or App Intent parameters without prompt-injection controls.
 

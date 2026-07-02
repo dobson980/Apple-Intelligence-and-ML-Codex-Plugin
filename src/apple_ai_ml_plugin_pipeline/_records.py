@@ -87,7 +87,7 @@ def summarize(title: str, kind: str, text: str = "") -> str:
     if len(summary) < 30:
         summary = f"{summary} Source context: {title} ({kind})."
     if len(summary) < 30:
-        summary = f"{summary} Verify current API details."
+        summary = f"{summary} Captured source metadata is limited."
     return summary
 
 
@@ -143,12 +143,18 @@ def record_for_source(
         "primary_skill": primary_skill_slug,
         "secondary_skills": sorted(set(secondary_skills or [])),
         "tags": list(tags or []),
-        "availability": "Verify platform and OS availability in the linked source before implementation.",
+        "availability": "Availability absent in metadata.",
+        "availability_status": "not-published-in-source",
+        "platforms": [],
+        "introduced": {},
+        "deprecated": {},
+        "beta": False,
+        "source_limitations": ["availability absent"],
         "api_signatures": [],
         "symbols": [],
         "summary": safe_summary,
-        "implementation_guidance": [],
-        "pitfalls": [],
+        "implementation_guidance": [f"Use for {primary_skill_slug} work when this source URL is relevant."],
+        "pitfalls": ["Do not infer missing availability or copy source prose."],
         "examples": [],
         "relationships": {},
         "semantic_hash": semantic_hash,

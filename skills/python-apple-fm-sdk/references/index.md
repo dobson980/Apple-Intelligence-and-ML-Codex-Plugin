@@ -11,19 +11,19 @@ This reference is generated from public metadata, source links, hashes, and orig
 
 ### Environment and fm CLI bootstrap flow
 
-Keep setup local to the repository or scratch project. Pin or record package versions, verify the fm command on the same machine that will run scripts, and avoid global installs that make results hard to reproduce.
+Keep setup local to the repository or scratch project. Start with `python -m venv .venv`, activate it, run `pip install apple-fm-sdk`, then verify `import apple_fm_sdk as fm` and model availability on the same Mac that will run scripts.
 
 ### apple_fm_sdk session construction pattern
 
-Construct sessions with explicit model selection, prompt inputs, and generation options. Keep session setup near the script entry point so evaluations can report exactly which runtime configuration produced each result.
+Construct sessions with `fm.SystemLanguageModel().is_available()` and `fm.LanguageModelSession()` before calling `await session.respond(prompt)`. Keep prompt, options, and availability reason in the result metadata.
 
 ### Streaming event collection discipline
 
-Treat streaming as a sequence of events, not as a final answer until completion is observed. Store partial text separately from committed output, and test cancellation, retry, and timeout paths.
+Treat `session.stream_response(prompt)` as an async iterator. Append chunks to a buffer, stream them to the caller only as partial output, and mark the answer committed only after the iterator completes or a timeout/cancel path records failure.
 
 ### Guided generation parity with Swift
 
-Name Python structured outputs and fields to match Swift expectations where practical. Keep schemas small, validate parsed objects after generation, and record schema-version changes in evaluation outputs.
+Use `@fm.generable` classes and `fm.guide` constraints for Python-owned schemas; use `json_schema` when validating an exported Swift schema. Record schema version, missing fields, and parsing errors in evaluation outputs.
 
 ### Tool wrappers with explicit contracts
 
@@ -35,7 +35,7 @@ Resolve attachment paths explicitly, reject oversized or unsupported files, and 
 
 ### Evaluation workflow integration plan
 
-Use Python for repeatable prompt and tool experiments: load fixtures, run sessions, compare outputs to expected values, aggregate metrics, and write compact JSON or CSV artifacts for review.
+Use JSON fixtures shaped like `{"id":"case-1","prompt":"...","schema":null,"expected_contains":"..."}`. For each case, create a fresh session, call `respond`, compare expected text or schema fields, and write `evaluation_results.json` with `test_id`, `success`, `result` or `error`, SDK version, and prompt version.
 
 ### Swift and Python parity checkpoints
 
@@ -47,25 +47,25 @@ Classify setup errors, model availability errors, generation failures, parsing f
 
 ## Workflow
 
-1. Create a project-local virtual environment, install the SDK as documented, and record Python, package, OS, and fm CLI versions.
-2. Smoke test the fm CLI before writing code, then decide which tasks belong in shell automation and which need apple_fm_sdk APIs.
-3. Build a minimal Python session around one prompt fixture, explicit generation options, deterministic inputs, and clear error handling.
-4. Add streaming only after the non-streaming path works, with an event collector, timeout, cancellation, and final-output reconciliation.
-5. Model guided generation with Python types or schemas that match the Swift contract, including optional fields and validation errors.
+1. Create a project-local virtual environment, run `pip install apple-fm-sdk`, then record Python, macOS, Xcode, Apple Intelligence, and package versions.
+2. Smoke test imports with `python -c "import apple_fm_sdk as fm; print(fm.SystemLanguageModel().is_available())"` before writing longer scripts.
+3. Build a minimal async Python session using `import apple_fm_sdk as fm`, `fm.SystemLanguageModel().is_available()`, `fm.LanguageModelSession()`, and `await session.respond(prompt)`.
+4. Add streaming only after the non-streaming path works: collect `async for chunk in session.stream_response(prompt)`, enforce a timeout, then reconcile chunks with the final expected output.
+5. Model guided generation with `@fm.generable`, `fm.guide(...)`, and `await session.respond(prompt, generating=Type)` or with an exported Swift JSON schema passed as `json_schema`.
 6. Wrap tools as small Python callables with typed inputs, bounded side effects, structured errors, and audit records for each invocation.
 7. Handle attachments with file existence checks, media type checks, size limits, redaction policy, and fallback prompts for missing files.
-8. Add an evaluation workflow that loads fixtures, runs prompts or tools, records metrics, and emits machine-readable results.
+8. Add an evaluation workflow that loads JSON fixtures with `id`, `prompt`, optional `schema`, and `expected_contains`, then emits JSON results with success, result or error, and runtime metadata.
 9. Compare Swift and Python behavior for prompts, schemas, tool names, attachments, error handling, and streaming completion semantics.
 
 ## Verification Matrix
 
-- Run documented fm CLI smoke commands and capture the installed command path, version output when available, and any platform prerequisites.
-- Run a Python import check for apple_fm_sdk and execute one minimal non-streaming session against a stable fixture prompt.
-- Compare streaming and non-streaming results for the same fixture, including cancellation, timeout, and final-output reconciliation behavior.
-- Validate guided-generation outputs against expected schema fields, missing-field cases, invalid values, and Swift parity fixtures.
+- Run `pip install apple-fm-sdk`, then `python -c "import apple_fm_sdk as fm; print(fm.SystemLanguageModel().is_available())"` and capture command output plus platform prerequisites.
+- Run a minimal async script that creates `fm.LanguageModelSession()` and calls `await session.respond(prompt)` against a stable fixture prompt.
+- Compare `await session.respond(prompt)` with `async for chunk in session.stream_response(prompt)` for the same fixture, including cancellation, timeout, and final-output reconciliation behavior.
+- Validate guided-generation outputs from `@fm.generable` or `json_schema` against expected schema fields, missing-field cases, invalid values, and Swift parity fixtures.
 - Exercise each tool wrapper with valid input, invalid input, raised exceptions, and denied side-effect scenarios.
 - Run attachment fixtures for missing files, unsupported formats, oversized inputs, redacted public examples, and successful multimodal prompts.
-- Run the evaluation workflow and confirm result artifacts include prompt version, SDK version, metric values, failures, and no private payloads.
+- Run the evaluation workflow over JSON fixtures and confirm result artifacts include case id, prompt version, SDK version, success flag, result or error, metric values, and no private payloads.
 
 ## Anti-Patterns
 
@@ -89,27 +89,27 @@ Classify setup errors, model availability errors, generation failures, parsing f
 
 - Full topic index: `generated/apple-ai-ml-topic-index.jsonl`; full availability surface: `generated/apple-ai-ml-availability.jsonl`.
 
-- [Python Apple FM SDK](https://apple.github.io/python-apple-fm-sdk/) - Python Apple FM SDK is tracked as a root source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `1ed3131575c3`.
-- [Python Apple FM SDK GitHub](https://github.com/apple/python-apple-fm-sdk) - Python Apple FM SDK GitHub is tracked as a root source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and sample-repo, python, fm-sdk before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `db7780cfa25c`.
-- [Foundation Models Utilities](https://github.com/apple/foundation-models-utilities) - Foundation Models Utilities is tracked as a root source for Foundation Models. Use the linked source to verify availability, API shape, and sample-repo, swiftpm, utilities before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `7ddf62b5a6bf`.
-- [Getting Started](https://apple.github.io/python-apple-fm-sdk/getting_started.html) - Getting Started is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `52ae214040fc`.
-- [Basic Usage](https://apple.github.io/python-apple-fm-sdk/basic_usage.html) - Basic Usage is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `32a540886934`.
-- [Streaming](https://apple.github.io/python-apple-fm-sdk/streaming.html) - Streaming is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `1d7cc29b5c4f`.
-- [Guided Generation](https://apple.github.io/python-apple-fm-sdk/guided_generation.html) - Guided Generation is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `417334efaa48`.
-- [Tools](https://apple.github.io/python-apple-fm-sdk/tools.html) - Tools is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `e22ff6e270eb`.
-- [Evaluation](https://apple.github.io/python-apple-fm-sdk/evaluation.html) - Evaluation is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `f0a86c790b3e`.
-- [Systemmodel](https://apple.github.io/python-apple-fm-sdk/api/systemmodel.html) - Systemmodel is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `e35bfc144a45`.
-- [Session](https://apple.github.io/python-apple-fm-sdk/api/session.html) - Session is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `1e852e1d4a6c`.
-- [Attachment](https://apple.github.io/python-apple-fm-sdk/api/attachment.html) - Attachment is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `e713d5e04c8c`.
-- [Generation Options](https://apple.github.io/python-apple-fm-sdk/api/generation_options.html) - Generation Options is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `dacbdb1a1815`.
-- [Generable](https://apple.github.io/python-apple-fm-sdk/api/generable.html) - Generable is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `2f4605d52a3f`.
-- [Tools](https://apple.github.io/python-apple-fm-sdk/api/tools.html) - Tools is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `821fe9f558dc`.
-- [Transcript](https://apple.github.io/python-apple-fm-sdk/api/transcript.html) - Transcript is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `580ca910b291`.
-- [Errors](https://apple.github.io/python-apple-fm-sdk/api/errors.html) - Errors is tracked as a sphinx-page source for Python Apple FM SDK. Use the linked source to verify availability, API shape, and fm-cli, python-sdk, streaming, evaluation before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `7797af68adf8`.
+- [Python Apple FM SDK](https://apple.github.io/python-apple-fm-sdk/) - Python Apple FM SDK: root metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `390a8473e705`.
+- [Python Apple FM SDK GitHub](https://github.com/apple/python-apple-fm-sdk) - Python Apple FM SDK GitHub: root metadata for Python Apple FM SDK; tags sample-repo, python. Availability: Availability absent in metadata. Hash: `f180f573855a`.
+- [Foundation Models Utilities](https://github.com/apple/foundation-models-utilities) - Foundation Models Utilities: root metadata for Foundation Models; tags sample-repo, swiftpm. Availability: Availability absent in metadata. Hash: `1759e882e39c`.
+- [Getting Started](https://apple.github.io/python-apple-fm-sdk/getting_started.html) - Getting Started: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `b5b09d3f9c3b`.
+- [Basic Usage](https://apple.github.io/python-apple-fm-sdk/basic_usage.html) - Basic Usage: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `b83a1736b527`.
+- [Streaming](https://apple.github.io/python-apple-fm-sdk/streaming.html) - Streaming: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `4bcae429bf67`.
+- [Guided Generation](https://apple.github.io/python-apple-fm-sdk/guided_generation.html) - Guided Generation: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `d96e64228417`.
+- [Tools](https://apple.github.io/python-apple-fm-sdk/tools.html) - Tools: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `120541819b0c`.
+- [Evaluation](https://apple.github.io/python-apple-fm-sdk/evaluation.html) - Evaluation: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `6d9bf67ab7ed`.
+- [Systemmodel](https://apple.github.io/python-apple-fm-sdk/api/systemmodel.html) - Systemmodel: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `a26769a40670`.
+- [Session](https://apple.github.io/python-apple-fm-sdk/api/session.html) - Session: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `fa2dfce7c78b`.
+- [Attachment](https://apple.github.io/python-apple-fm-sdk/api/attachment.html) - Attachment: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `170f340641e8`.
+- [Generation Options](https://apple.github.io/python-apple-fm-sdk/api/generation_options.html) - Generation Options: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `7c7d87c6e3cd`.
+- [Generable](https://apple.github.io/python-apple-fm-sdk/api/generable.html) - Generable: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `fa49b155a811`.
+- [Tools](https://apple.github.io/python-apple-fm-sdk/api/tools.html) - Tools: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `3490f37d93cc`.
+- [Transcript](https://apple.github.io/python-apple-fm-sdk/api/transcript.html) - Transcript: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `4147b246fd5e`.
+- [Errors](https://apple.github.io/python-apple-fm-sdk/api/errors.html) - Errors: sphinx-page metadata for Python Apple FM SDK; tags fm-cli, python-sdk. Availability: Availability absent in metadata. Hash: `17067b82e9f0`.
 
 ## WWDC Corpus Notes
 
-- [Build AI-powered scripts with the fm CLI and Python SDK](https://github.com/apple/python-apple-fm-sdk) - Distilled local WWDC corpus note for Build AI-powered scripts with the fm CLI and Python SDK; use it for python, fm-cli implementation context without copying transcript prose. Source family: `wwdc`. Digest: `1e3734c5653f`. Example language: `swift+python`. Files indexed: 3.
+- [Build AI-powered scripts with the fm CLI and Python SDK](https://github.com/apple/python-apple-fm-sdk) - Content-derived cues for Build AI-powered scripts with the fm CLI and Python SDK: eric gourlaouen; engineer foundation models framework; introduce new ways leverage; introduced foundation models framework; prompt on-device apple foundation. Use Build AI-powered scripts with the fm CLI and Python SDK to plan python, fm-cli work around eric gourlaouen, engineer foundation models framework. Source family: `wwdc`. Digest: `c0bea08321fd`. Example language: `swift+python`. Files indexed: 3.
 
 ## Public-Safe Use
 

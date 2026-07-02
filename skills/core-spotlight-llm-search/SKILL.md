@@ -11,16 +11,16 @@ Read `references/index.md` before implementation for the detailed playbook, sour
 ## When To Use
 
 - Making searchable app indexes available to Foundation Models so generated answers can be grounded in app-owned Core Spotlight content.
-- Designing a privacy-safe SpotlightSearchTool or retrieval tool that searches app content without exposing private data beyond the user's authorization.
+- Designing a privacy-safe Core Spotlight retrieval tool that searches app content without exposing private data beyond the user's authorization.
 - Reviewing ranking, fallback, freshness, deletion, and explanation behavior for LLM-backed search answers before exposing them to users.
-- Auditing Core Spotlight indexing schemas, stable identifiers, SearchPipelineData, and result tables that feed model tool calls.
+- Auditing Core Spotlight indexing schemas, stable identifiers, result metadata, and retrieval summaries that feed model tool calls.
 
 ## Required Source Reading
 
 - Apple DocC Core Spotlight collection and searchable item, attribute set, domain identifier, deletion, and indexing source topics.
-- Spotlight search tool collection group, SpotlightSearchTool, SpotlightSearchTool.Configuration, CoreSpotlightSource, and SearchSource topics.
+- Spotlight search tool collection group and generated Core Spotlight LLM-search aggregate rows for source-backed retrieval boundaries.
 - Making your indexed content available to Foundation Models and related Foundation Models tool-calling and safety source topics.
-- SearchPipelineData, SearchPipelineDataType, SearchResultsTable, SearchTextResult, ScoredSearchableItem, SearchCount, and FileSource topics.
+- Generated source graph, topic index, and availability rows for the Core Spotlight LLM-search source root, including any documented missing metadata.
 
 ## Workflow
 

@@ -1,23 +1,23 @@
 # Coverage Report
 
-Generated: 2026-07-02T02:57:26Z
+Generated: 2026-07-02T03:53:44Z
 
 ## Topic Counts By Skill
 
 - `foundation-models`: 367 topics
 - `core-ai`: 136 topics
-- `core-ml`: 573 topics
+- `core-ml`: 571 topics
 - `python-apple-fm-sdk`: 17 topics
 - `app-intents-apple-intelligence`: 346 topics
 - `visual-intelligence`: 266 topics
 - `evaluations`: 188 topics
-- `app-intents-testing`: 87 topics
-- `music-understanding`: 67 topics
-- `apple-ai-media-vision`: 129 topics
+- `app-intents-testing`: 86 topics
+- `music-understanding`: 66 topics
+- `apple-ai-media-vision`: 128 topics
 - `image-playground`: 52 topics
-- `core-spotlight-llm-search`: 2 topics
+- `core-spotlight-llm-search`: 3 topics
 - `apple-ai-safety-security`: 347 topics
-- `apple-ai-performance-debugging`: 478 topics
+- `apple-ai-performance-debugging`: 477 topics
 - `apple-doc-refresh`: 0 topics
 
 ## Source Roots

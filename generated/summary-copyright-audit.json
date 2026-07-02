@@ -1,7 +1,7 @@
 {
   "apple_images_committed": false,
   "forbidden_findings": [],
-  "generated_at": "2026-07-02T02:57:26Z",
+  "generated_at": "2026-07-02T03:53:44Z",
   "large_copied_sample_blocks": false,
   "method": "Scans committable files for forbidden raw paths, raw DocC-like JSON, raw WWDC transcript-like files, suspicious Apple asset names, large copied code blocks, oversized files, and secret-like patterns.",
   "raw_apple_docs_committed": false,

@@ -716,6 +716,16 @@
   "schema_version": 1,
   "sessions": [
     {
+      "content_cues": [
+        "good morning",
+        "welcome apple intelligence group",
+        "glad here",
+        "name ernie sabella",
+        "machine learning evangelist here",
+        "there been some awesome",
+        "private cloud compute",
+        "visual intelligence"
+      ],
       "example_files": [],
       "example_language": "none",
       "file_count": 1,
@@ -728,10 +738,24 @@
         "foundation-models",
         "apple-intelligence"
       ],
+      "takeaways": [
+        "Use Apple Intelligence Group Lab to plan foundation-models, apple-intelligence work around good morning, welcome apple intelligence group.",
+        "Ground implementation notes in the indexed local source files and available session notes, keeping guidance concise and original."
+      ],
       "title": "Apple Intelligence Group Lab",
-      "transcript_summary": "Distilled local WWDC corpus note for Apple Intelligence Group Lab; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Apple Intelligence Group Lab: good morning; welcome apple intelligence group; glad here; name ernie sabella; machine learning evangelist here. Use Apple Intelligence Group Lab to plan foundation-models, apple-intelligence work around good morning, welcome apple intelligence group."
     },
     {
+      "content_cues": [
+        "engineer system experience",
+        "let build something visual",
+        "take step step through",
+        "since visual intelligence was",
+        "people been quickly learn",
+        "adding new capabilities adding",
+        "saving multiple calendar events",
+        "medical device logging"
+      ],
       "example_files": [
         "Best practices for integrating visual intelligence in your app/code examples.swift"
       ],
@@ -746,10 +770,24 @@
         "visual-intelligence",
         "semantic-content"
       ],
+      "takeaways": [
+        "Use Best practices for integrating visual intelligence in... to plan visual-intelligence, semantic-content work around engineer system experience, let build something visual.",
+        "Ground implementation notes in the indexed local source files and swift examples, keeping guidance concise and original."
+      ],
       "title": "Best practices for integrating visual intelligence in your app",
-      "transcript_summary": "Distilled local WWDC corpus note for Best practices for integrating visual intelligence in your app; use it for visual-intelligence, semantic-content implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Best practices for integrating visual intelligence in your app: engineer system experience; let build something visual; take step step through; since visual intelligence was; people been quickly learn. Use Best practices for integrating visual intelligence in... to plan visual-intelligence, semantic-content work around engineer system experience, let build something visual."
     },
     {
+      "content_cues": [
+        "christopher webb",
+        "engineer machine learning research",
+        "excited talk new way",
+        "previously introduced foundation models",
+        "opening framework work nearly",
+        "local serverbased",
+        "allows anyone",
+        "large companies individual developers"
+      ],
       "example_files": [
         "Bring an LLM provider to the Foundation Models framework/Code Examples.swift"
       ],
@@ -767,10 +805,24 @@
         "foundation-models",
         "apple-intelligence"
       ],
+      "takeaways": [
+        "Use Bring an LLM provider to the Foundation Models framework to plan foundation-models, apple-intelligence work around christopher webb, engineer machine learning research.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Bring an LLM provider to the Foundation Models framework",
-      "transcript_summary": "Distilled local WWDC corpus note for Bring an LLM provider to the Foundation Models framework; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Bring an LLM provider to the Foundation Models framework: christopher webb; engineer machine learning research; excited talk new way; previously introduced foundation models; opening framework work nearly. Use Bring an LLM provider to the Foundation Models framework to plan foundation-models, apple-intelligence work around christopher webb, engineer machine learning research."
     },
     {
+      "content_cues": [
+        "hello everyone thank joining",
+        "going dig new set",
+        "dynamic profiles before dive",
+        "want lay groundwork identifying",
+        "philosophy behind design",
+        "first challenge these apis",
+        "long running sessions",
+        "dynamic profiles let trim"
+      ],
       "example_files": [
         "Build agentic app experiences with the Foundation Models framework/Code Examples.swift"
       ],
@@ -787,10 +839,24 @@
         "foundation-models",
         "apple-intelligence"
       ],
+      "takeaways": [
+        "Use Build agentic app experiences with the Foundation Mod... to plan foundation-models, apple-intelligence work around hello everyone thank joining, going dig new set.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Build agentic app experiences with the Foundation Models framework",
-      "transcript_summary": "Distilled local WWDC corpus note for Build agentic app experiences with the Foundation Models framework; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Build agentic app experiences with the Foundation Models framework: hello everyone thank joining; going dig new set; dynamic profiles before dive; want lay groundwork identifying; philosophy behind design. Use Build agentic app experiences with the Foundation Mod... to plan foundation-models, apple-intelligence work around hello everyone thank joining, going dig new set."
     },
     {
+      "content_cues": [
+        "eric gourlaouen",
+        "engineer foundation models framework",
+        "introduce new ways leverage",
+        "introduced foundation models framework",
+        "prompt on-device apple foundation",
+        "was introduced along features",
+        "generate structured outputs",
+        "tool calling"
+      ],
       "example_files": [
         "Build AI-powered scripts with the fm CLI and Python SDK/Code Exmaples.swift"
       ],
@@ -808,10 +874,24 @@
         "python",
         "fm-cli"
       ],
+      "takeaways": [
+        "Use Build AI-powered scripts with the fm CLI and Python SDK to plan python, fm-cli work around eric gourlaouen, engineer foundation models framework.",
+        "Ground implementation notes in linked resources and swift+python examples, keeping guidance concise and original."
+      ],
       "title": "Build AI-powered scripts with the fm CLI and Python SDK",
-      "transcript_summary": "Distilled local WWDC corpus note for Build AI-powered scripts with the fm CLI and Python SDK; use it for python, fm-cli implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Build AI-powered scripts with the fm CLI and Python SDK: eric gourlaouen; engineer foundation models framework; introduce new ways leverage; introduced foundation models framework; prompt on-device apple foundation. Use Build AI-powered scripts with the fm CLI and Python SDK to plan python, fm-cli work around eric gourlaouen, engineer foundation models framework."
     },
     {
+      "content_cues": [
+        "dan niemeyer",
+        "software engineer swift intelligence",
+        "show how bring app",
+        "siri more capable",
+        "more contextual",
+        "more personal",
+        "app intents foundation make",
+        "here what cover today"
+      ],
       "example_files": [
         "Build intelligent Siri experiences with App Schemas/Code Examples.swift"
       ],
@@ -836,10 +916,24 @@
         "siri",
         "shortcuts"
       ],
+      "takeaways": [
+        "Use Build intelligent Siri experiences with App Schemas to plan app-intents, siri work around dan niemeyer, software engineer swift intelligence.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Build intelligent Siri experiences with App Schemas",
-      "transcript_summary": "Distilled local WWDC corpus note for Build intelligent Siri experiences with App Schemas; use it for app-intents, siri, shortcuts implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Build intelligent Siri experiences with App Schemas: dan niemeyer; software engineer swift intelligence; show how bring app; siri more capable; more contextual. Use Build intelligent Siri experiences with App Schemas to plan app-intents, siri work around dan niemeyer, software engineer swift intelligence."
     },
     {
+      "content_cues": [
+        "show how access powerful",
+        "private cloud compute",
+        "last year",
+        "gave access powerful on-device",
+        "made on-device llm even",
+        "now has support image",
+        "better instruction following calling",
+        "know there more complex"
+      ],
       "example_files": [
         "Build with the new Apple Foundation Model on Private Cloud Compute/Code Examples.swift"
       ],
@@ -856,10 +950,24 @@
         "safety",
         "privacy"
       ],
+      "takeaways": [
+        "Use Build with the new Apple Foundation Model on Private... to plan safety, privacy work around show how access powerful, private cloud compute.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Build with the new Apple Foundation Model on Private Cloud Compute",
-      "transcript_summary": "Distilled local WWDC corpus note for Build with the new Apple Foundation Model on Private Cloud Compute; use it for safety, privacy implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Build with the new Apple Foundation Model on Private Cloud Compute: show how access powerful; private cloud compute; last year; gave access powerful on-device; made on-device llm even. Use Build with the new Apple Foundation Model on Private... to plan safety, privacy work around show how access powerful, private cloud compute."
     },
     {
+      "content_cues": [
+        "engineer swift intelligence frameworks",
+        "welcome code-along",
+        "take app make available",
+        "step step",
+        "imagine start conversation siri",
+        "who coming picnic siri",
+        "its attendees",
+        "shows guest list"
+      ],
       "example_files": [],
       "example_language": "none",
       "file_count": 2,
@@ -882,10 +990,24 @@
         "siri",
         "shortcuts"
       ],
+      "takeaways": [
+        "Use Code Along - Make your app available to Siri to plan app-intents, siri work around engineer swift intelligence frameworks, welcome code-along.",
+        "Ground implementation notes in linked resources and available session notes, keeping guidance concise and original."
+      ],
       "title": "Code Along - Make your app available to Siri",
-      "transcript_summary": "Distilled local WWDC corpus note for Code Along - Make your app available to Siri; use it for app-intents, siri, shortcuts implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Code Along - Make your app available to Siri: engineer swift intelligence frameworks; welcome code-along; take app make available; step step; imagine start conversation siri. Use Code Along - Make your app available to Siri to plan app-intents, siri work around engineer swift intelligence frameworks, welcome code-along."
     },
     {
+      "content_cues": [
+        "hey everyone",
+        "welcome coding intelligence machine",
+        "part evangelism team here",
+        "joined today fantastic panel",
+        "start off quick round",
+        "make little more interesting",
+        "there been lot exciting",
+        "agents xcode"
+      ],
       "example_files": [],
       "example_language": "none",
       "file_count": 1,
@@ -898,10 +1020,24 @@
         "foundation-models",
         "apple-intelligence"
       ],
+      "takeaways": [
+        "Use Coding Intelligence, Machine Learning & AI Group Lab to plan foundation-models, apple-intelligence work around hey everyone, welcome coding intelligence machine.",
+        "Ground implementation notes in the indexed local source files and available session notes, keeping guidance concise and original."
+      ],
       "title": "Coding Intelligence, Machine Learning & AI Group Lab",
-      "transcript_summary": "Distilled local WWDC corpus note for Coding Intelligence, Machine Learning & AI Group Lab; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Coding Intelligence, Machine Learning & AI Group Lab: hey everyone; welcome coding intelligence machine; part evangelism team here; joined today fantastic panel; start off quick round. Use Coding Intelligence, Machine Learning & AI Group Lab to plan foundation-models, apple-intelligence work around hey everyone, welcome coding intelligence machine."
     },
     {
+      "content_cues": [
+        "adopt image playground swiftui",
+        "func imageplaygroundsheet",
+        "binding bool",
+        "image nil",
+        "some view",
+        "adopt image playground",
+        "state private var showingplayground",
+        "var body"
+      ],
       "example_files": [
         "Create high-quality images using Image Playground/Code Examples.swift"
       ],
@@ -916,10 +1052,24 @@
         "vision",
         "media"
       ],
+      "takeaways": [
+        "Use Create high-quality images using Image Playground to plan vision, media work around adopt image playground swiftui, func imageplaygroundsheet.",
+        "Ground implementation notes in the indexed local source files and swift examples, keeping guidance concise and original."
+      ],
       "title": "Create high-quality images using Image Playground",
-      "transcript_summary": "Distilled local WWDC corpus note for Create high-quality images using Image Playground; use it for vision, media implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Create high-quality images using Image Playground: adopt image playground swiftui; func imageplaygroundsheet; binding bool; image nil; some view. Use Create high-quality images using Image Playground to plan vision, media work around adopt image playground swiftui, func imageplaygroundsheet."
     },
     {
+      "content_cues": [
+        "generate synthetic data makesamples",
+        "synthetic data",
+        "let prompt prompt",
+        "generate diverse range book",
+        "cover wide range genres",
+        "time periods",
+        "reader personas",
+        "repeat books already dataset"
+      ],
       "example_files": [
         "Create robust evaluations for agentic apps/Code Exmaples.swift"
       ],
@@ -939,10 +1089,24 @@
         "evaluations",
         "metrics"
       ],
+      "takeaways": [
+        "Use Create robust evaluations for agentic apps to plan evaluations, metrics work around generate synthetic data makesamples, synthetic data.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Create robust evaluations for agentic apps",
-      "transcript_summary": "Distilled local WWDC corpus note for Create robust evaluations for agentic apps; use it for evaluations, metrics implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Create robust evaluations for agentic apps: generate synthetic data makesamples; synthetic data; let prompt prompt; generate diverse range book; cover wide range genres. Use Create robust evaluations for agentic apps to plan evaluations, metrics work around generate synthetic data makesamples, synthetic data."
     },
     {
+      "content_cues": [
+        "prototyper apple design team",
+        "many interactions delightful moments",
+        "trial error",
+        "careful tuning",
+        "never been easier produce",
+        "designing intention critical standing",
+        "where prototyping comes",
+        "prototyping process lets quickly"
+      ],
       "example_files": [],
       "example_language": "none",
       "file_count": 1,
@@ -955,10 +1119,24 @@
         "foundation-models",
         "apple-intelligence"
       ],
+      "takeaways": [
+        "Use Create UI prototypes using agents in Xcode to plan foundation-models, apple-intelligence work around prototyper apple design team, many interactions delightful moments.",
+        "Ground implementation notes in the indexed local source files and available session notes, keeping guidance concise and original."
+      ],
       "title": "Create UI prototypes using agents in Xcode",
-      "transcript_summary": "Distilled local WWDC corpus note for Create UI prototypes using agents in Xcode; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Create UI prototypes using agents in Xcode: prototyper apple design team; many interactions delightful moments; trial error; careful tuning; never been easier produce. Use Create UI prototypes using agents in Xcode to plan foundation-models, apple-intelligence work around prototyper apple design team, many interactions delightful moments."
     },
     {
+      "content_cues": [
+        "erik tools engineer",
+        "show how instruments debug",
+        "foundation models apis give",
+        "build features understand natural",
+        "generate content",
+        "respond what person doing",
+        "features create best experiences",
+        "they adapt based context"
+      ],
       "example_files": [],
       "example_language": "none",
       "file_count": 2,
@@ -973,10 +1151,24 @@
         "performance",
         "debugging"
       ],
+      "takeaways": [
+        "Use Debug and profile agentic app experiences with Instru... to plan performance, debugging work around erik tools engineer, show how instruments debug.",
+        "Ground implementation notes in linked resources and available session notes, keeping guidance concise and original."
+      ],
       "title": "Debug and profile agentic app experiences with Instruments",
-      "transcript_summary": "Distilled local WWDC corpus note for Debug and profile agentic app experiences with Instruments; use it for performance, debugging implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Debug and profile agentic app experiences with Instruments: erik tools engineer; show how instruments debug; foundation models apis give; build features understand natural; generate content. Use Debug and profile agentic app experiences with Instru... to plan performance, debugging work around erik tools engineer, show how instruments debug."
     },
     {
+      "content_cues": [
+        "name moe",
+        "engineer app intents team",
+        "excited share",
+        "new app intents capabilities",
+        "app intents framework lets",
+        "siri shortcuts app spotlight",
+        "app intents has been",
+        "now key pillar apple"
+      ],
       "example_files": [],
       "example_language": "none",
       "file_count": 2,
@@ -993,10 +1185,24 @@
         "siri",
         "shortcuts"
       ],
+      "takeaways": [
+        "Use Discover new capabilities in the App Intents framework to plan app-intents, siri work around name moe, engineer app intents team.",
+        "Ground implementation notes in linked resources and available session notes, keeping guidance concise and original."
+      ],
       "title": "Discover new capabilities in the App Intents framework",
-      "transcript_summary": "Distilled local WWDC corpus note for Discover new capabilities in the App Intents framework; use it for app-intents, siri, shortcuts implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Discover new capabilities in the App Intents framework: name moe; engineer app intents team; excited share; new app intents capabilities; app intents framework lets. Use Discover new capabilities in the App Intents framework to plan app-intents, siri work around name moe, engineer app intents team."
     },
     {
+      "content_cues": [
+        "define export pytorch model",
+        "import torch",
+        "define simple model",
+        "class mlp",
+        "def init",
+        "def forward",
+        "return self",
+        "export torch"
+      ],
       "example_files": [
         "Dive into Core AI model authoring and optimization/Code Examples.swift"
       ],
@@ -1017,10 +1223,24 @@
         "core-ai",
         "runtime"
       ],
+      "takeaways": [
+        "Use Dive into Core AI model authoring and optimization to plan core-ai, runtime work around define export pytorch model, import torch.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Dive into Core AI model authoring and optimization",
-      "transcript_summary": "Distilled local WWDC corpus note for Dive into Core AI model authoring and optimization; use it for core-ai, runtime implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Dive into Core AI model authoring and optimization: define export pytorch model; import torch; define simple model; class mlp; def init. Use Dive into Core AI model authoring and optimization to plan core-ai, runtime work around define export pytorch model, import torch."
     },
     {
+      "content_cues": [
+        "custom dialog response",
+        "struct addtoplaylistintent",
+        "func perform",
+        "async throws some intentresult",
+        "adds song playlist responds",
+        "mix tape",
+        "ask clarifying question within",
+        "struct createtimerintent"
+      ],
       "example_files": [
         "Explore advanced App Intents features for Siri and Apple Intelligence/Code Examples.swift"
       ],
@@ -1044,10 +1264,24 @@
         "siri",
         "shortcuts"
       ],
+      "takeaways": [
+        "Use Explore advanced App Intents features for Siri and Ap... to plan app-intents, siri work around custom dialog response, struct addtoplaylistintent.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Explore advanced App Intents features for Siri and Apple Intelligence",
-      "transcript_summary": "Distilled local WWDC corpus note for Explore advanced App Intents features for Siri and Apple Intelligence; use it for app-intents, siri, shortcuts implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Explore advanced App Intents features for Siri and Apple Intelligence: custom dialog response; struct addtoplaylistintent; func perform; async throws some intentresult; adds song playlist responds. Use Explore advanced App Intents features for Siri and Ap... to plan app-intents, siri work around custom dialog response, struct addtoplaylistintent."
     },
     {
+      "content_cues": [
+        "booktagging evaluation",
+        "struct booktaggingevaluation",
+        "func subject",
+        "modelsample booktags",
+        "async throws modelsubject booktags",
+        "let result try await",
+        "return modelsubject",
+        "var dataset arrayloader"
+      ],
       "example_files": [
         "Improve your prompts by hill-climbing with Evaluations/Code Examples.swift"
       ],
@@ -1066,10 +1300,24 @@
         "evaluations",
         "metrics"
       ],
+      "takeaways": [
+        "Use Improve your prompts by hill-climbing with Evaluations to plan evaluations, metrics work around booktagging evaluation, struct booktaggingevaluation.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Improve your prompts by hill-climbing with Evaluations",
-      "transcript_summary": "Distilled local WWDC corpus note for Improve your prompts by hill-climbing with Evaluations; use it for evaluations, metrics implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Improve your prompts by hill-climbing with Evaluations: booktagging evaluation; struct booktaggingevaluation; func subject; modelsample booktags; async throws modelsubject booktags. Use Improve your prompts by hill-climbing with Evaluations to plan evaluations, metrics work around booktagging evaluation, struct booktaggingevaluation."
     },
     {
+      "content_cues": [
+        "load run sam3 image",
+        "import coreaiimagesegmenter",
+        "let segmenter try await",
+        "let response try await",
+        "let mask response",
+        "load language model create",
+        "import foundationmodels",
+        "import coreailanguagemodels"
+      ],
       "example_files": [
         "Integrate on-device AI models into your app using Core AI/Code Examples.swift"
       ],
@@ -1090,10 +1338,24 @@
         "core-ai",
         "runtime"
       ],
+      "takeaways": [
+        "Use Integrate on-device AI models into your app using Cor... to plan core-ai, runtime work around load run sam3 image, import coreaiimagesegmenter.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Integrate on-device AI models into your app using Core AI",
-      "transcript_summary": "Distilled local WWDC corpus note for Integrate on-device AI models into your app using Core AI; use it for core-ai, runtime implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Integrate on-device AI models into your app using Core AI: load run sam3 image; import coreaiimagesegmenter; let segmenter try await; let response try await; let mask response. Use Integrate on-device AI models into your app using Cor... to plan core-ai, runtime work around load run sam3 image, import coreaiimagesegmenter."
     },
     {
+      "content_cues": [
+        "ask model foundation models",
+        "let response try await",
+        "what some nice hikes",
+        "set spotlightsearchtool",
+        "import corespotlight",
+        "import foundationmodels",
+        "one line",
+        "tool ready search app"
+      ],
       "example_files": [
         "LLM search using Core Spotlight/Code Examples.swift"
       ],
@@ -1111,10 +1373,24 @@
         "core-spotlight",
         "search"
       ],
+      "takeaways": [
+        "Use LLM search using Core Spotlight to plan core-spotlight, search work around ask model foundation models, let response try await.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "LLM search using Core Spotlight",
-      "transcript_summary": "Distilled local WWDC corpus note for LLM search using Core Spotlight; use it for core-spotlight, search implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for LLM search using Core Spotlight: ask model foundation models; let response try await; what some nice hikes; set spotlightsearchtool; import corespotlight. Use LLM search using Core Spotlight to plan core-spotlight, search work around ask model foundation models, let response try await."
     },
     {
+      "content_cues": [
+        "hey everybody",
+        "welcome machine learning group",
+        "part evangelism team here",
+        "today joined fantastic panel",
+        "has been amazing wwdc",
+        "lot exciting machine learning",
+        "had new core framework",
+        "new evaluations framework"
+      ],
       "example_files": [],
       "example_language": "none",
       "file_count": 1,
@@ -1127,10 +1403,24 @@
         "foundation-models",
         "apple-intelligence"
       ],
+      "takeaways": [
+        "Use Machine Learning & AI Group Lab to plan foundation-models, apple-intelligence work around hey everybody, welcome machine learning group.",
+        "Ground implementation notes in the indexed local source files and available session notes, keeping guidance concise and original."
+      ],
       "title": "Machine Learning & AI Group Lab",
-      "transcript_summary": "Distilled local WWDC corpus note for Machine Learning & AI Group Lab; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Machine Learning & AI Group Lab: hey everybody; welcome machine learning group; part evangelism team here; today joined fantastic panel; has been amazing wwdc. Use Machine Learning & AI Group Lab to plan foundation-models, apple-intelligence work around hey everybody, welcome machine learning group."
     },
     {
+      "content_cues": [
+        "name ben engineer core",
+        "today giving introduction core",
+        "showing how add intelligent",
+        "advancing faster than ever",
+        "new models capabilities previously",
+        "core built help harness",
+        "core marks next evolution",
+        "built ground modern workloads"
+      ],
       "example_files": [
         "Meet Core AI/Sample Code.swift"
       ],
@@ -1152,10 +1442,24 @@
         "core-ai",
         "runtime"
       ],
+      "takeaways": [
+        "Use Meet Core AI to plan core-ai, runtime work around name ben engineer core, today giving introduction core.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Meet Core AI",
-      "transcript_summary": "Distilled local WWDC corpus note for Meet Core AI; use it for core-ai, runtime implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Meet Core AI: name ben engineer core; today giving introduction core; showing how add intelligent; advancing faster than ever; new models capabilities previously. Use Meet Core AI to plan core-ai, runtime work around name ben engineer core, today giving introduction core."
     },
     {
+      "content_cues": [
+        "define evaluation",
+        "import evaluations",
+        "struct booktaggingevaluation",
+        "run swift testing optimization",
+        "optimization target",
+        "book tag evaluations",
+        "func evaluatebooktagging",
+        "async throws"
+      ],
       "example_files": [
         "Meet the Evaluations framework/Code Samples.swift"
       ],
@@ -1175,10 +1479,24 @@
         "evaluations",
         "metrics"
       ],
+      "takeaways": [
+        "Use Meet the Evaluations framework to plan evaluations, metrics work around define evaluation, import evaluations.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Meet the Evaluations framework",
-      "transcript_summary": "Distilled local WWDC corpus note for Meet the Evaluations framework; use it for evaluations, metrics implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Meet the Evaluations framework: define evaluation; import evaluations; struct booktaggingevaluation; run swift testing optimization; optimization target. Use Meet the Evaluations framework to plan evaluations, metrics work around define evaluation, import evaluations."
     },
     {
+      "content_cues": [
+        "init session",
+        "import musicunderstanding",
+        "switch result",
+        "let url",
+        "let asset avurlasset",
+        "let session try await",
+        "let results try await",
+        "inside session result"
+      ],
       "example_files": [
         "Meet the Music Understanding framework/Code Exmaples.swift"
       ],
@@ -1196,10 +1514,24 @@
         "audio",
         "music"
       ],
+      "takeaways": [
+        "Use Meet the Music Understanding framework to plan audio, music work around init session, import musicunderstanding.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Meet the Music Understanding framework",
-      "transcript_summary": "Distilled local WWDC corpus note for Meet the Music Understanding framework; use it for audio, music implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Meet the Music Understanding framework: init session; import musicunderstanding; switch result; let url; let asset avurlasset. Use Meet the Music Understanding framework to plan audio, music work around init session, import musicunderstanding."
     },
     {
+      "content_cues": [
+        "struct orderteatool",
+        "let name orderteatool",
+        "let description",
+        "string orders particular quantity",
+        "struct postandfetchpublicfeedtool",
+        "let name postandfetchpublicfeedtool",
+        "string posts message public",
+        "class looseleafagent"
+      ],
       "example_files": [
         "Secure your app - mitigate risks to agentic features/Code Examples.swift"
       ],
@@ -1216,10 +1548,24 @@
         "safety",
         "privacy"
       ],
+      "takeaways": [
+        "Use Secure your app - mitigate risks to agentic features to plan safety, privacy work around struct orderteatool, let name orderteatool.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Secure your app - mitigate risks to agentic features",
-      "transcript_summary": "Distilled local WWDC corpus note for Secure your app - mitigate risks to agentic features; use it for safety, privacy implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Secure your app - mitigate risks to agentic features: struct orderteatool; let name orderteatool; let description; string orders particular quantity; struct postandfetchpublicfeedtool. Use Secure your app - mitigate risks to agentic features to plan safety, privacy work around struct orderteatool, let name orderteatool."
     },
     {
+      "content_cues": [
+        "first test",
+        "execute intent",
+        "import appintentstesting",
+        "func testcreatecalendar",
+        "async throws",
+        "let definitions intentdefinitions",
+        "let createcalendar definitions",
+        "intents createcalendarintent"
+      ],
       "example_files": [
         "Validate your App Intents adoption with AppIntentsTesting/Code Samples.swift"
       ],
@@ -1237,10 +1583,24 @@
         "app-intents",
         "testing"
       ],
+      "takeaways": [
+        "Use Validate your App Intents adoption with AppIntentsTes... to plan app-intents, testing work around first test, execute intent.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "Validate your App Intents adoption with AppIntentsTesting",
-      "transcript_summary": "Distilled local WWDC corpus note for Validate your App Intents adoption with AppIntentsTesting; use it for app-intents, testing implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for Validate your App Intents adoption with AppIntentsTesting: first test; execute intent; import appintentstesting; func testcreatecalendar; async throws. Use Validate your App Intents adoption with AppIntentsTes... to plan app-intents, testing work around first test, execute intent."
     },
     {
+      "content_cues": [
+        "segment images",
+        "generate segmentation mask object",
+        "let handler imagerequesthandler",
+        "let request generateiterativesegmentationrequest",
+        "let observation try await",
+        "let mask observation",
+        "refine mask new point",
+        "let refinedobservation try await"
+      ],
       "example_files": [
         "What\u2019s new in image understanding/Code Examples.swift"
       ],
@@ -1258,10 +1618,24 @@
         "vision",
         "media"
       ],
+      "takeaways": [
+        "Use What\u2019s new in image understanding to plan vision, media work around segment images, generate segmentation mask object.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "What\u2019s new in image understanding",
-      "transcript_summary": "Distilled local WWDC corpus note for What\u2019s new in image understanding; use it for vision, media implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for What\u2019s new in image understanding: segment images; generate segmentation mask object; let handler imagerequesthandler; let request generateiterativesegmentationrequest; let observation try await. Use What\u2019s new in image understanding to plan vision, media work around segment images, generate segmentation mask object."
     },
     {
+      "content_cues": [
+        "soup entity",
+        "import appintents",
+        "struct soupentity",
+        "static var typedisplayrepresentation typedisplayrepresentation",
+        "static var defaultquery soupentityquery",
+        "property var name",
+        "available today",
+        "var isavailabletoday"
+      ],
       "example_files": [
         "What\u2019s new in Shortcuts/Code Examples.swift"
       ],
@@ -1280,10 +1654,24 @@
         "siri",
         "shortcuts"
       ],
+      "takeaways": [
+        "Use What\u2019s new in Shortcuts to plan app-intents, siri work around soup entity, import appintents.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "What\u2019s new in Shortcuts",
-      "transcript_summary": "Distilled local WWDC corpus note for What\u2019s new in Shortcuts; use it for app-intents, siri, shortcuts implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for What\u2019s new in Shortcuts: soup entity; import appintents; struct soupentity; static var typedisplayrepresentation typedisplayrepresentation; static var defaultquery soupentityquery. Use What\u2019s new in Shortcuts to plan app-intents, siri work around soup entity, import appintents."
     },
     {
+      "content_cues": [
+        "context size token counting",
+        "let model systemlanguagemodel",
+        "let count try await",
+        "what japanese characters origami",
+        "insert attachable image types",
+        "let response try await",
+        "what animal",
+        "ode snippet"
+      ],
       "example_files": [
         "What\u2019s new in the Foundation Models framework/Code Examples.swift"
       ],
@@ -1303,8 +1691,12 @@
         "foundation-models",
         "apple-intelligence"
       ],
+      "takeaways": [
+        "Use What\u2019s new in the Foundation Models framework to plan foundation-models, apple-intelligence work around context size token counting, let model systemlanguagemodel.",
+        "Ground implementation notes in linked resources and swift examples, keeping guidance concise and original."
+      ],
       "title": "What\u2019s new in the Foundation Models framework",
-      "transcript_summary": "Distilled local WWDC corpus note for What\u2019s new in the Foundation Models framework; use it for foundation-models, apple-intelligence implementation context without copying transcript prose."
+      "transcript_summary": "Content-derived cues for What\u2019s new in the Foundation Models framework: context size token counting; let model systemlanguagemodel; let count try await; what japanese characters origami; insert attachable image types. Use What\u2019s new in the Foundation Models framework to plan foundation-models, apple-intelligence work around context size token counting, let model systemlanguagemodel."
     }
   ],
   "source_path_env": "APPLE_WWDC_CORPUS"

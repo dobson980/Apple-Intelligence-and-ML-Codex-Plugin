@@ -24,20 +24,20 @@ Read `references/index.md` before implementation for the detailed playbook, sour
 
 ## Workflow
 
-1. Create a project-local virtual environment, install the SDK as documented, and record Python, package, OS, and fm CLI versions.
-2. Smoke test the fm CLI before writing code, then decide which tasks belong in shell automation and which need apple_fm_sdk APIs.
-3. Build a minimal Python session around one prompt fixture, explicit generation options, deterministic inputs, and clear error handling.
-4. Add streaming only after the non-streaming path works, with an event collector, timeout, cancellation, and final-output reconciliation.
-5. Model guided generation with Python types or schemas that match the Swift contract, including optional fields and validation errors.
+1. Create a project-local virtual environment, run `pip install apple-fm-sdk`, then record Python, macOS, Xcode, Apple Intelligence, and package versions.
+2. Smoke test imports with `python -c "import apple_fm_sdk as fm; print(fm.SystemLanguageModel().is_available())"` before writing longer scripts.
+3. Build a minimal async Python session using `import apple_fm_sdk as fm`, `fm.SystemLanguageModel().is_available()`, `fm.LanguageModelSession()`, and `await session.respond(prompt)`.
+4. Add streaming only after the non-streaming path works: collect `async for chunk in session.stream_response(prompt)`, enforce a timeout, then reconcile chunks with the final expected output.
+5. Model guided generation with `@fm.generable`, `fm.guide(...)`, and `await session.respond(prompt, generating=Type)` or with an exported Swift JSON schema passed as `json_schema`.
 6. Wrap tools as small Python callables with typed inputs, bounded side effects, structured errors, and audit records for each invocation.
 7. Handle attachments with file existence checks, media type checks, size limits, redaction policy, and fallback prompts for missing files.
 
 ## Verification
 
-- Run documented fm CLI smoke commands and capture the installed command path, version output when available, and any platform prerequisites.
-- Run a Python import check for apple_fm_sdk and execute one minimal non-streaming session against a stable fixture prompt.
-- Compare streaming and non-streaming results for the same fixture, including cancellation, timeout, and final-output reconciliation behavior.
-- Validate guided-generation outputs against expected schema fields, missing-field cases, invalid values, and Swift parity fixtures.
+- Run `pip install apple-fm-sdk`, then `python -c "import apple_fm_sdk as fm; print(fm.SystemLanguageModel().is_available())"` and capture command output plus platform prerequisites.
+- Run a minimal async script that creates `fm.LanguageModelSession()` and calls `await session.respond(prompt)` against a stable fixture prompt.
+- Compare `await session.respond(prompt)` with `async for chunk in session.stream_response(prompt)` for the same fixture, including cancellation, timeout, and final-output reconciliation behavior.
+- Validate guided-generation outputs from `@fm.generable` or `json_schema` against expected schema fields, missing-field cases, invalid values, and Swift parity fixtures.
 - Exercise each tool wrapper with valid input, invalid input, raised exceptions, and denied side-effect scenarios.
 
 ## Anti-Patterns

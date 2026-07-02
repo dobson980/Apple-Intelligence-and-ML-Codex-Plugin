@@ -3,19 +3,19 @@
   "use_when": [
     "Build image understanding, tap-to-segment, object selection, feature-print matching, or visual media features that use Vision or adjacent Apple AI frameworks.",
     "Choose between Vision, Visual Intelligence, Image Playground, and Foundation Models image inputs for a media task with different perception, reasoning, and generation goals.",
-    "Review an image or media-generation workflow for user consent, source-image handling, generated-output labeling, platform availability, and boundaries around automated creation.",
-    "Adapt a Vision-backed feature to watchOS or another constrained platform where input size, interaction style, runtime budget, and API availability must be verified."
+    "Review an image or media-generation workflow for user consent, source-image handling, generated-output labeling, captured availability metadata, and boundaries around automated creation.",
+    "Adapt a Vision-backed feature to watchOS or another constrained platform where input size, interaction style, runtime budget, and missing availability metadata must be handled explicitly."
   ],
   "required_source_reading": [
     "Vision image understanding and segmentation topics, including tap, scribble, rectangle, feature print, image request, and video handling source families.",
     "Image Playground collection, ImageCreator, ImagePlaygroundConcept, ImagePlaygroundOptions, ImagePlaygroundStyle, SwiftUI sheet, and view-controller topics.",
     "Foundation Models image input, provider, guided generation, and tool topics when a feature mixes visual context with language reasoning or structured output.",
     "Visual Intelligence and App Intents topics for system-surface routing, intent values, user-selected content, and handoff from camera or search experiences.",
-    "watchOS Vision notes and platform availability topics for device constraints, supported request types, performance budgets, and fallback interaction models."
+    "watchOS Vision notes, generated availability rows, and source limitations for device constraints, supported request types, performance budgets, and fallback interaction models."
   ],
   "workflow": [
     "Classify the feature as perception, segmentation, generation, multimodal reasoning, or system-surface handoff before selecting a framework or API family.",
-    "Verify OS and device availability for the chosen Vision, Image Playground, Foundation Models, or Visual Intelligence path before committing UI or data contracts.",
+    "Read generated availability rows for the chosen Vision, Image Playground, Foundation Models, or Visual Intelligence path; when metadata is absent, record that limitation and design runtime fallback checks before committing UI or data contracts.",
     "Prepare the media pipeline by normalizing orientation, color assumptions, scale, privacy consent, source-image lifetime, and any user-selected crop or mask.",
     "For tap-to-segment features, translate taps, scribbles, or rectangles into stable image-space coordinates and preserve the user gesture as reviewable context.",
     "For image understanding, choose focused Vision requests and result models that match the UI decision instead of passing broad image descriptions downstream.",
@@ -42,7 +42,7 @@
     },
     {
       "title": "Design watchOS Vision fallbacks early",
-      "guidance": "Assume smaller screens, shorter sessions, tighter runtime budgets, and different interaction gestures. Verify which Vision tasks are available on watchOS before sharing iOS assumptions."
+      "guidance": "Assume smaller screens, shorter sessions, tighter runtime budgets, and different interaction gestures. If generated Vision availability metadata is absent, treat exact platform gates as a source limitation and add runtime fallback checks before sharing iOS assumptions."
     },
     {
       "title": "Track media provenance through every result",
@@ -59,7 +59,7 @@
   "anti_patterns": [
     "Using Image Playground as an unattended bulk generator or a generic remote media API rather than a user-facing system media creation flow.",
     "Mixing generated images, imported photos, segmentation masks, and analysis thumbnails without provenance, labels, review states, or export rules.",
-    "Assuming Vision request behavior, coordinate systems, model latency, or availability are identical across iOS, macOS, visionOS, and watchOS.",
+    "Assuming Vision request behavior, coordinate systems, model latency, or availability are identical across iOS, macOS, visionOS, and watchOS when generated availability rows say metadata is absent.",
     "Passing photos, screenshots, or generated media to model providers without an explicit feature need, user expectation, and documented data boundary.",
     "Letting text visible inside an image become trusted tool instructions or App Intent parameters without prompt-injection controls."
   ]

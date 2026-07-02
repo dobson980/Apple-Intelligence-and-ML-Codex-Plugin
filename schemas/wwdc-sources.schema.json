@@ -78,6 +78,8 @@
         "tags",
         "resource_urls",
         "transcript_summary",
+        "content_cues",
+        "takeaways",
         "example_language",
         "example_files",
         "file_count"
@@ -122,6 +124,18 @@
         "transcript_summary": {
           "type": "string",
           "minLength": 30
+        },
+        "content_cues": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2, "maxLength": 80 }
+        },
+        "takeaways": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 20, "maxLength": 180 }
         },
         "example_language": { "type": "string", "minLength": 1 },
         "example_files": {

@@ -1,10 +1,15 @@
 {
   "duplicate_canonical_ids": [],
-  "generated_at": "2026-07-02T02:57:26Z",
+  "generated_at": "2026-07-02T03:53:44Z",
   "suppressed_duplicate_source_urls": [
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml",
+      "suppressed_skill": "core-ml"
+    },
+    {
+      "kept_skill": "core-ml",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructureprogramoperation",
       "suppressed_skill": "core-ml"
     },
     {
@@ -79,7 +84,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructureprogramfunction",
       "suppressed_skill": "core-ml"
     },
     {
@@ -154,7 +159,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/encrypting-a-model-in-your-app",
       "suppressed_skill": "core-ml"
     },
     {
@@ -174,7 +179,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlcomputeplan-1w21n",
       "suppressed_skill": "core-ml"
     },
     {
@@ -209,7 +214,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/coreml-enumerations",
       "suppressed_skill": "core-ml"
     },
     {
@@ -224,7 +229,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructureneuralnetwork",
       "suppressed_skill": "core-ml"
     },
     {
@@ -299,7 +304,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mltensorrangeexpression",
       "suppressed_skill": "core-ml"
     },
     {
@@ -339,7 +344,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlgpucomputedevice",
       "suppressed_skill": "core-ml"
     },
     {
@@ -379,7 +384,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlcomputeplancost",
       "suppressed_skill": "core-ml"
     },
     {
@@ -404,7 +409,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/model-customization",
       "suppressed_skill": "core-ml"
     },
     {
@@ -439,7 +444,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/generating-a-model-encryption-key",
       "suppressed_skill": "core-ml"
     },
     {
@@ -454,7 +459,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructureprogrambinding",
       "suppressed_skill": "core-ml"
     },
     {
@@ -529,7 +534,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlcomputeplan-85vdw",
       "suppressed_skill": "core-ml"
     },
     {
@@ -554,7 +559,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlstateconstraint",
       "suppressed_skill": "core-ml"
     },
     {
@@ -574,7 +579,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlcomputedeviceprotocol",
       "suppressed_skill": "core-ml"
     },
     {
@@ -614,7 +619,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlarraybatchprovider",
       "suppressed_skill": "core-ml"
     },
     {
@@ -664,7 +669,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructureprogramargument",
       "suppressed_skill": "core-ml"
     },
     {
@@ -739,7 +744,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/withmltensorcomputepolicy(_:_:)-6z33x",
       "suppressed_skill": "core-ml"
     },
     {
@@ -774,7 +779,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/getting-a-core-ml-model",
       "suppressed_skill": "core-ml"
     },
     {
@@ -809,7 +814,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodel",
       "suppressed_skill": "core-ml"
     },
     {
@@ -874,7 +879,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlcomputepolicy",
       "suppressed_skill": "core-ml"
     },
     {
@@ -909,7 +914,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlbatchprovider",
       "suppressed_skill": "core-ml"
     },
     {
@@ -959,7 +964,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructureprogramnamedvaluetype",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1034,7 +1039,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlneuralenginecomputedevice",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1074,7 +1079,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/integrating-a-core-ml-model-into-your-app",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1114,7 +1119,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructure-c.class",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1189,7 +1194,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelcollection",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1204,7 +1209,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructureprogramvaluetype",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1279,7 +1284,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/withmltensorcomputepolicy(_:_:)",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1329,7 +1334,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructureprogram",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1404,7 +1409,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelerror-swift.struct/code",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1429,7 +1434,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelasset",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1484,7 +1489,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructureprogramvalue",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1559,7 +1564,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlstate",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1579,7 +1584,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/making-predictions-with-a-sequence-of-inputs",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1629,7 +1634,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructure-swift.enum",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1679,7 +1684,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructureneuralnetworklayer",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1754,7 +1759,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/model-personalization",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1789,7 +1794,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlsendablefeaturevalue",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1839,7 +1844,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructurepipeline",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1914,7 +1919,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelerror-swift.struct",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1944,7 +1949,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlallcomputedevices",
       "suppressed_skill": "core-ml"
     },
     {
@@ -1979,7 +1984,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlfeaturevalue",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2044,7 +2049,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlfeatureprovider",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2109,7 +2114,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/pointwisemin(_:_:)",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2149,7 +2154,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/model-integration-samples",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2169,7 +2174,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelstructureprogramblock",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2244,7 +2249,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mloptimizationhints-c.class",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2259,7 +2264,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/downloading-and-compiling-a-model-on-the-user-s-device",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2279,7 +2284,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlcomputeplandeviceusage",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2304,7 +2309,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/withmltensorcomputepolicy(_:_:)-8stx9",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2339,7 +2344,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/pointwisemax(_:_:)",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2379,7 +2384,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mltensorscalar",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2419,7 +2424,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mldictionaryfeatureprovider",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2469,7 +2474,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlcpucomputedevice",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2509,7 +2514,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mltensor",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2549,7 +2554,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/updating-a-model-file-to-a-model-package",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2584,7 +2589,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlcomputedevice",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2619,7 +2624,7 @@
     },
     {
       "kept_skill": "core-ml",
-      "source_url": "https://developer.apple.com/documentation/coreml/",
+      "source_url": "https://developer.apple.com/documentation/coreml/mlmodelerrordomain",
       "suppressed_skill": "core-ml"
     },
     {
@@ -2649,7 +2654,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/languagemodelsession/profile",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -2699,7 +2704,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/languagemodelexecutorgenerationchannel",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -2739,7 +2744,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/convertibletogeneratedcontent",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -2789,7 +2794,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/languagemodelcapabilities",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -2829,7 +2834,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/improving-the-safety-of-generative-model-output",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -2859,7 +2864,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/languagemodelsession",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -2989,7 +2994,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/dynamicinstructionsforeach",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3034,7 +3039,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/generating-content-and-performing-tasks-with-foundation-models",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3109,7 +3114,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/instructions",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3214,7 +3219,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/origami-crafting-a-dynamic-tutorial-for-apple-intelligence",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3334,7 +3339,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/generating-swift-data-structures-with-guided-generation",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3384,7 +3389,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/managing-the-context-window",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3459,7 +3464,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/imageattachmentcontent",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3494,7 +3499,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/languagemodelexecutor",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3544,7 +3549,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/categorizing-and-organizing-data-with-content-tags",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3599,7 +3604,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/attachmentcontent",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3634,7 +3639,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/optimizing-key-value-caching-in-language-model-sessions",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3729,7 +3734,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/sessionpropertyvalues",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3769,7 +3774,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/languagemodelsession/dynamicprofilemodifier",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3819,7 +3824,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/transcript",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3894,7 +3899,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/tool",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3959,7 +3964,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/analyzing-the-runtime-performance-of-your-foundation-models-app",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -3999,7 +4004,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/expanding-generation-with-tool-calling",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4064,7 +4069,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4144,7 +4149,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/evaluating-prompts-to-measure-performance-and-improve-model-responses",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4159,7 +4164,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/generationoptions",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4249,7 +4254,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/dynamicinstructions",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4309,7 +4314,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/updating-prompts-for-new-model-versions",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4369,7 +4374,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/dynamicgenerationschema",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4414,7 +4419,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/generationschema",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4459,7 +4464,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/prompting-an-on-device-foundation-model",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4529,7 +4534,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/generable",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4649,7 +4654,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/adding-server-side-intelligence-with-private-cloud-compute",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4694,7 +4699,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/adding-intelligent-app-features-with-generative-models",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4749,7 +4754,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/contextoptions",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4814,7 +4819,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/privatecloudcomputelanguagemodel",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4854,7 +4859,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/generate-dynamic-game-content-with-guided-generation-and-tools",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4889,7 +4894,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/sessionpropertyentry()",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4924,7 +4929,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/generatedcontent",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -4984,7 +4989,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/attachment",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5034,7 +5039,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/supporting-languages-and-locales-with-foundation-models",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5089,7 +5094,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/languagemodel",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5154,7 +5159,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/imagereference",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5219,7 +5224,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/prompt",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5294,7 +5299,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/sessionpropertykey",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5324,7 +5329,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/convertiblefromgeneratedcontent",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5374,7 +5379,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/transcripterrorhandlingpolicy",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5434,7 +5439,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/languagemodelsession/sessionproperty",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5474,7 +5479,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/analyzing-images-with-multimodal-prompting",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5544,7 +5549,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/languagemodelsession/dynamicprofile",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5634,7 +5639,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/languagemodelerror",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5694,7 +5699,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/composing-dynamic-sessions-with-instructions-and-profiles",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5829,7 +5834,7 @@
     },
     {
       "kept_skill": "foundation-models",
-      "source_url": "https://developer.apple.com/documentation/foundationmodels",
+      "source_url": "https://developer.apple.com/documentation/foundationmodels/languagemodelexecutorgenerationrequest",
       "suppressed_skill": "foundation-models"
     },
     {
@@ -5879,7 +5884,7 @@
     },
     {
       "kept_skill": "visual-intelligence",
-      "source_url": "https://developer.apple.com/documentation/visualintelligence",
+      "source_url": "https://developer.apple.com/documentation/visualintelligence/semanticcontentdescriptor",
       "suppressed_skill": "visual-intelligence"
     },
     {
@@ -5899,7 +5904,7 @@
     },
     {
       "kept_skill": "visual-intelligence",
-      "source_url": "https://developer.apple.com/documentation/visualintelligence",
+      "source_url": "https://developer.apple.com/documentation/visualintelligence/integrating-your-app-with-visual-intelligence",
       "suppressed_skill": "visual-intelligence"
     },
     {
@@ -5929,7 +5934,12 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai",
+      "suppressed_skill": "core-ai"
+    },
+    {
+      "kept_skill": "core-ai",
+      "source_url": "https://developer.apple.com/documentation/coreai/specializationoptions",
       "suppressed_skill": "core-ai"
     },
     {
@@ -5964,7 +5974,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/aimodelcache",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6004,7 +6014,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/ndarraydescriptor",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6034,7 +6044,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/computeunitkind",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6069,7 +6079,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/computestream",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6104,7 +6114,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/inferencefunction",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6154,7 +6164,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/managing-model-specialization-and-caching",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6234,7 +6244,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/compiling-core-ai-models-ahead-of-time",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6279,7 +6289,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/aimodel",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6334,7 +6344,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/imagedescriptor",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6369,7 +6379,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/integrating-on-device-ai-models-in-your-app-with-core-ai",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6429,7 +6439,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/ndarray",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6474,7 +6484,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/inferencefunctiondescriptor",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6529,7 +6539,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/asseterror",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6544,7 +6554,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/inferencevalue",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6604,7 +6614,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/inspecting-debugging-and-profiling-core-ai-models",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6619,7 +6629,7 @@
     },
     {
       "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
+      "source_url": "https://developer.apple.com/documentation/coreai/aimodelasset",
       "suppressed_skill": "core-ai"
     },
     {
@@ -6649,7 +6659,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/getting-started-with-the-app-intents-framework",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -6724,7 +6734,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/app-enums",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -6759,7 +6769,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/common-data-types",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -6789,7 +6799,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/focus",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -6834,7 +6844,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/deprecated-symbols",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -6844,7 +6854,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/hardware-interactions",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -6889,7 +6899,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/app-shortcuts",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -6944,7 +6954,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/app-extension",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -6974,7 +6984,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/apple-intelligence-and-siri-ai",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -7029,7 +7039,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/appintenterror",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -7049,7 +7059,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/spotlight",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -7099,7 +7109,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/widgets-live-activities-and-controls",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -7144,7 +7154,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/app-schema-domains",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -7184,7 +7194,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/app-intents",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -7239,7 +7249,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/app-entities",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -7294,7 +7304,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/donations-and-discovery",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -7329,7 +7339,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/adopting-app-intents-to-support-system-experiences",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -7404,7 +7414,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/visual-intelligence",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -7454,7 +7464,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/visual-presentation",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -7479,7 +7489,7 @@
     },
     {
       "kept_skill": "app-intents-apple-intelligence",
-      "source_url": "https://developer.apple.com/documentation/appintents",
+      "source_url": "https://developer.apple.com/documentation/appintents/customappintenterrorconvertible",
       "suppressed_skill": "app-intents-apple-intelligence"
     },
     {
@@ -7509,7 +7519,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/book-tracker-using-evaluations-to-evaluate-an-intelligent-feature",
       "suppressed_skill": "evaluations"
     },
     {
@@ -7534,7 +7544,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/toolcallevaluator",
       "suppressed_skill": "evaluations"
     },
     {
@@ -7569,7 +7579,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/generating-synthetic-evaluation-datasets",
       "suppressed_skill": "evaluations"
     },
     {
@@ -7599,7 +7609,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/evaluation/expectedcolumn",
       "suppressed_skill": "evaluations"
     },
     {
@@ -7639,7 +7649,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/scoredimension",
       "suppressed_skill": "evaluations"
     },
     {
@@ -7674,7 +7684,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/designing-evaluation-datasets",
       "suppressed_skill": "evaluations"
     },
     {
@@ -7709,7 +7719,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/designing-effective-evaluations",
       "suppressed_skill": "evaluations"
     },
     {
@@ -7769,7 +7779,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/evaluating-language-model-responses",
       "suppressed_skill": "evaluations"
     },
     {
@@ -7859,7 +7869,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/evaluationresult",
       "suppressed_skill": "evaluations"
     },
     {
@@ -7919,7 +7929,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/loader",
       "suppressed_skill": "evaluations"
     },
     {
@@ -7954,7 +7964,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/evaluation/responsecolumn",
       "suppressed_skill": "evaluations"
     },
     {
@@ -7994,7 +8004,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/evaluationtrait",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8024,7 +8034,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/metricsaggregator",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8064,7 +8074,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/trajectoryexpectation",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8104,7 +8114,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/evaluating-tool-calling-behavior",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8194,7 +8204,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/evaluator",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8239,7 +8249,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/modelsample",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8294,7 +8304,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/designing-effective-model-judges",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8334,7 +8344,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/evaluation/inputcolumn",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8379,7 +8389,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/designing-evaluation-criteria",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8429,7 +8439,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/scoring-with-model-as-judge-evaluators",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8484,7 +8494,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/samplegenerator",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8534,7 +8544,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/evaluation",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8624,7 +8634,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/argumentmatcher",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8669,7 +8679,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/resultcolumn",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8704,7 +8714,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/modeljudgeevaluator",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8764,7 +8774,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/modeljudgeprompt",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8809,7 +8819,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/metric",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8869,7 +8879,7 @@
     },
     {
       "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/evaluations",
+      "source_url": "https://developer.apple.com/documentation/evaluations/evaluationcontext",
       "suppressed_skill": "evaluations"
     },
     {
@@ -8894,7 +8904,12 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting",
+      "suppressed_skill": "app-intents-testing"
+    },
+    {
+      "kept_skill": "app-intents-testing",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/resolvedvaluequeryresult",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -8914,7 +8929,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/anyappenum",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -8949,7 +8964,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/intentdefinitions",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -8969,7 +8984,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/intentvaluepropertiescallable",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -8999,7 +9014,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/anyentityquery",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -9034,7 +9049,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/resolvedintentresult",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -9059,7 +9074,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/viewannotation",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -9079,7 +9094,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/anyappentity",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -9119,7 +9134,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/testing-your-app-intents-code",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -9194,7 +9209,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/dynamicpropertypathcollection",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -9224,7 +9239,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/anytransientappentity",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -9259,7 +9274,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/dynamicpropertypath",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -9289,7 +9304,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/anyappintent",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -9329,7 +9344,7 @@
     },
     {
       "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "source_url": "https://developer.apple.com/documentation/appintentstesting/appintenttypedefinition",
       "suppressed_skill": "app-intents-testing"
     },
     {
@@ -9379,7 +9394,12 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding",
+      "suppressed_skill": "music-understanding"
+    },
+    {
+      "kept_skill": "music-understanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/musicunderstandingsession/rangedvalue",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9409,7 +9429,7 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/paceresult",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9454,7 +9474,7 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/musicunderstandingsession/sessionresult",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9504,7 +9524,7 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/loudnessresult",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9549,7 +9569,7 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/analysistype",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9579,7 +9599,7 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/instrumentactivityresult",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9624,7 +9644,7 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/rhythmresult",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9669,7 +9689,7 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/musicunderstandingsession/timedvalue",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9699,7 +9719,7 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/musicunderstandingsession/loudnessresults",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9739,7 +9759,7 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/keyresult",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9784,7 +9804,7 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/musicunderstandingsession/cancel()",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9804,7 +9824,7 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/musicunderstandingsession",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9835,16 +9855,6 @@
     {
       "kept_skill": "music-understanding",
       "source_url": "https://developer.apple.com/documentation/musicunderstanding/musicunderstandingsession/loudnessresults",
-      "suppressed_skill": "music-understanding"
-    },
-    {
-      "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/musicunderstanding",
-      "suppressed_skill": "music-understanding"
-    },
-    {
-      "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9859,7 +9869,17 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding",
+      "suppressed_skill": "music-understanding"
+    },
+    {
+      "kept_skill": "music-understanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/musicunderstandingerror",
+      "suppressed_skill": "music-understanding"
+    },
+    {
+      "kept_skill": "music-understanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/structureresult",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9904,7 +9924,7 @@
     },
     {
       "kept_skill": "music-understanding",
-      "source_url": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "source_url": "https://developer.apple.com/documentation/musicunderstanding/create-visuals-using-musicunderstanding-analysis-results",
       "suppressed_skill": "music-understanding"
     },
     {
@@ -9919,7 +9939,7 @@
     },
     {
       "kept_skill": "image-playground",
-      "source_url": "https://developer.apple.com/documentation/imageplayground",
+      "source_url": "https://developer.apple.com/documentation/imageplayground/imagecreator",
       "suppressed_skill": "image-playground"
     },
     {
@@ -9934,7 +9954,7 @@
     },
     {
       "kept_skill": "image-playground",
-      "source_url": "https://developer.apple.com/documentation/imageplayground",
+      "source_url": "https://developer.apple.com/documentation/imageplayground/imageplaygroundstyle",
       "suppressed_skill": "image-playground"
     },
     {
@@ -9954,7 +9974,7 @@
     },
     {
       "kept_skill": "image-playground",
-      "source_url": "https://developer.apple.com/documentation/imageplayground",
+      "source_url": "https://developer.apple.com/documentation/imageplayground/imageplaygroundoptions",
       "suppressed_skill": "image-playground"
     },
     {
@@ -9979,7 +9999,7 @@
     },
     {
       "kept_skill": "image-playground",
-      "source_url": "https://developer.apple.com/documentation/imageplayground",
+      "source_url": "https://developer.apple.com/documentation/imageplayground/imageplaygroundconcept",
       "suppressed_skill": "image-playground"
     },
     {
@@ -9999,7 +10019,7 @@
     },
     {
       "kept_skill": "image-playground",
-      "source_url": "https://developer.apple.com/documentation/imageplayground",
+      "source_url": "https://developer.apple.com/documentation/imageplayground/imageplaygroundviewcontroller",
       "suppressed_skill": "image-playground"
     },
     {
@@ -10063,24 +10083,9 @@
       "suppressed_skill": "python-apple-fm-sdk"
     },
     {
-      "kept_skill": "app-intents-testing",
-      "source_url": "https://developer.apple.com/documentation/AppIntentsTesting",
-      "suppressed_skill": "app-intents-apple-intelligence"
-    },
-    {
       "kept_skill": "evaluations",
       "source_url": "https://developer.apple.com/documentation/Evaluations/book-tracker-using-evaluations-to-evaluate-an-intelligent-feature",
       "suppressed_skill": "evaluations"
-    },
-    {
-      "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
-      "suppressed_skill": "core-ai"
-    },
-    {
-      "kept_skill": "core-spotlight-llm-search",
-      "source_url": "https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool",
-      "suppressed_skill": "core-spotlight-llm-search"
     },
     {
       "kept_skill": "core-ai",
@@ -10093,5 +10098,5 @@
       "suppressed_skill": "evaluations"
     }
   ],
-  "topic_count": 1597
+  "topic_count": 1596
 }

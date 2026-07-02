@@ -25,6 +25,12 @@ SCHEMA_FILES = {
         "secondary_skills",
         "tags",
         "availability",
+        "availability_status",
+        "platforms",
+        "introduced",
+        "deprecated",
+        "beta",
+        "source_limitations",
         "api_signatures",
         "symbols",
         "summary",
@@ -332,3 +338,15 @@ def test_direct_runner_and_pytest_entrypoint_both_work(tmp_path: Path) -> None:
         "pytest smoke stderr:\n"
         f"{pytest_run.stderr}"
     )
+
+
+def test_script_cli_is_thin_wrapper_around_importable_pipeline() -> None:
+    script = repo_root() / "scripts" / "apple_doc_pipeline.py"
+    source = script.read_text(encoding="utf-8")
+
+    assert "from apple_ai_ml_plugin_pipeline.runner import" in source
+    assert "def main(" not in source
+    assert "def normalize(" not in source
+    assert "def topic_row(" not in source
+    assert "def make_summary(" not in source
+    assert len(source.splitlines()) <= 80

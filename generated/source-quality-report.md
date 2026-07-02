@@ -1,15 +1,15 @@
 # Source Quality Report
 
-Generated: 2026-07-02T02:57:27Z
+Generated: 2026-07-02T03:53:44Z
 
 Public-safety status: pass
-Topic rows: 1597
+Topic rows: 1596
 Crawl errors: 0
 Coverage status: pass
 
 ## Missing Availability
 
-- Rows needing source verification: 1588
+- Rows needing source verification: 1587
 - [MLModelStructureProgramOperation](https://developer.apple.com/documentation/coreml/mlmodelstructureprogramoperation) -> `core-ml`
 - [MLModelStructureProgramFunction](https://developer.apple.com/documentation/coreml/mlmodelstructureprogramfunction) -> `core-ml`
 - [Encrypting a Model in Your App](https://developer.apple.com/documentation/coreml/encrypting-a-model-in-your-app) -> `core-ml`

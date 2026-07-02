@@ -89,6 +89,14 @@ def read_jsonl(path: str) -> list[dict[str, object]]:
     ]
 
 
+def schema_required_and_allowed(path: str) -> tuple[set[str], set[str]]:
+    schema = load_json(path)
+    assert isinstance(schema, dict)
+    required = set(schema["required"])
+    allowed = set(schema["properties"])
+    return required, allowed
+
+
 def run_validate() -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         ["python3", "scripts/apple_doc_pipeline.py", "validate"],
@@ -203,7 +211,7 @@ def test_generated_references_include_deep_playbook_sections() -> None:
         assert len(text.splitlines()) >= 65, f"{slug} reference is too shallow"
         assigned_rows = [
             row for row in topic_rows
-            if row["skill"] == slug or slug in row.get("secondary_skills", [])
+            if row["primary_skill"] == slug or slug in row.get("secondary_skills", [])
         ]
         if assigned_rows:
             assert "Availability:" in text, f"{slug} reference should expose availability notes"
@@ -327,6 +335,74 @@ def test_generated_fact_surfaces_are_structured_and_public_safe() -> None:
     assert "Public-safety status: pass" in report
     assert f"Coverage status: {coverage['status']}" in report
     assert "Missing Availability" in report
+
+
+def test_topic_index_rows_match_topic_record_schema_contract() -> None:
+    required, allowed = schema_required_and_allowed("schemas/topic-record.schema.json")
+    rows = read_jsonl("generated/apple-ai-ml-topic-index.jsonl")
+
+    assert rows
+    for row in rows:
+        missing = required - set(row)
+        extra = set(row) - allowed
+        assert not missing, f"{row.get('canonical_id', '<unknown>')} missing schema fields: {sorted(missing)}"
+        assert not extra, f"{row.get('canonical_id', '<unknown>')} has non-schema fields: {sorted(extra)}"
+        assert row["primary_skill"] in REQUIRED_SKILLS
+        assert isinstance(row["source_metadata"], dict) and row["source_metadata"]
+        assert isinstance(row["source_root"], str) and row["source_root"].startswith("https://")
+        assert isinstance(row["content_hash"], str) and re.fullmatch(r"[0-9a-f]{64}", row["content_hash"])
+        assert row["extraction_status"] in {"parsed", "partial", "excluded", "failed"}
+        assert isinstance(row["implementation_guidance"], list) and row["implementation_guidance"]
+        assert isinstance(row["pitfalls"], list) and row["pitfalls"]
+        assert isinstance(row["examples"], list)
+        assert isinstance(row["relationships"], dict)
+
+
+def test_generated_rows_and_references_have_no_placeholder_guidance() -> None:
+    placeholder_patterns = [
+        " is tracked as a ",
+        "Use the linked source to verify",
+        "Verify platform and OS availability in the linked source",
+        "Distilled local WWDC corpus note",
+    ]
+    generated_texts: list[tuple[str, str]] = []
+    for row in read_jsonl("generated/apple-ai-ml-topic-index.jsonl"):
+        generated_texts.append((str(row["canonical_id"]), json.dumps(row, sort_keys=True)))
+    for path in sorted((repo_root() / "skills").glob("*/references/index.md")):
+        generated_texts.append((str(path.relative_to(repo_root())), path.read_text(encoding="utf-8")))
+    generated_texts.append(("references/wwdc-index.md", (repo_root() / "references/wwdc-index.md").read_text(encoding="utf-8")))
+
+    for label, text in generated_texts:
+        for pattern in placeholder_patterns:
+            assert pattern not in text, f"{label} contains placeholder pattern: {pattern}"
+
+
+def test_availability_rows_use_structured_status_and_source_limitations() -> None:
+    rows = read_jsonl("generated/apple-ai-ml-availability.jsonl")
+
+    assert rows
+    for row in rows:
+        assert row["availability_status"] in {"metadata-present", "not-published-in-source", "beta-mentioned", "deprecated"}
+        assert row["availability_status"] != "verify-source"
+        assert "Verify platform and OS availability" not in str(row["availability"])
+        assert "Use the linked source to verify" not in str(row["availability"])
+        assert "platforms" in row and isinstance(row["platforms"], list)
+        assert "source_limitations" in row and isinstance(row["source_limitations"], list)
+        if row["availability_status"] == "not-published-in-source":
+            assert row["source_limitations"], f"{row['canonical_id']} needs a missing-metadata reason"
+
+
+def test_wwdc_manifest_summaries_are_content_derived_and_public_safe() -> None:
+    manifest = load_json("sources/wwdc-sources.json")
+
+    assert manifest["sessions"]
+    for session in manifest["sessions"]:
+        summary = session["transcript_summary"]
+        assert "Distilled local WWDC corpus note" not in summary
+        assert "transcript" not in summary.lower()
+        assert "content_cues" in session and len(session["content_cues"]) >= 3
+        assert "takeaways" in session and len(session["takeaways"]) >= 2
+        assert all(20 <= len(item) <= 180 for item in session["takeaways"])
 
 
 def test_validate_fails_when_availability_surface_is_stale() -> None:
@@ -627,7 +703,7 @@ def test_topic_index_rows_have_provenance_and_assignments() -> None:
         seen_urls.add(row["source_url"])
         assert row["title"]
         assert row["source_url"].startswith(("https://developer.apple.com/", "https://apple.github.io/", "https://github.com/apple/", "https://github.com/ml-explore/"))
-        assert row["skill"] in REQUIRED_SKILLS
+        assert row["primary_skill"] in REQUIRED_SKILLS
         assert re.fullmatch(r"[0-9a-f]{64}", row["semantic_hash"])
         assert 20 <= len(row["summary"]) <= 520
         assert "\n\n" not in row["summary"]
@@ -637,7 +713,7 @@ def test_topic_index_rows_have_provenance_and_assignments() -> None:
     assert not any(row["source_family"] == "python-apple-fm-sdk" and "coreai" in row["source_url"] for row in rows)
     skill_coverage = {slug: 0 for slug in REQUIRED_SKILLS}
     for row in rows:
-        skill_coverage[row["skill"]] += 1
+        skill_coverage[row["primary_skill"]] += 1
         for secondary in row.get("secondary_skills", []):
             skill_coverage[secondary] += 1
     for slug, count in skill_coverage.items():
