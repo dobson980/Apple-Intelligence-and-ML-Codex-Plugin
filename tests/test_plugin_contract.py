@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import tomllib
 from pathlib import Path
 
 
@@ -17,6 +18,7 @@ REQUIRED_SKILLS = [
     "app-intents-testing",
     "music-understanding",
     "apple-ai-media-vision",
+    "image-playground",
     "core-spotlight-llm-search",
     "apple-ai-safety-security",
     "apple-ai-performance-debugging",
@@ -30,6 +32,11 @@ GENERATED_FILES = [
     "generated/coverage-report.md",
     "generated/dedupe-report.json",
     "generated/summary-copyright-audit.json",
+    "generated/source-graph.json",
+    "generated/apple-ai-ml-availability.jsonl",
+    "generated/wwdc-extraction-index.jsonl",
+    "generated/extraction-coverage.json",
+    "generated/source-quality-report.md",
 ]
 
 APPLE_DOC_ROOTS = {
@@ -74,6 +81,24 @@ def load_json(path: str) -> object:
     return json.loads((repo_root() / path).read_text(encoding="utf-8"))
 
 
+def read_jsonl(path: str) -> list[dict[str, object]]:
+    return [
+        json.loads(line)
+        for line in (repo_root() / path).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+
+
+def run_validate() -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["python3", "scripts/apple_doc_pipeline.py", "validate"],
+        cwd=repo_root(),
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+
 def test_plugin_manifest_contract() -> None:
     manifest = load_json(".codex-plugin/plugin.json")
     assert manifest["name"] == "apple-intelligence-ml"
@@ -92,6 +117,23 @@ def test_root_agent_metadata_exists() -> None:
     assert 'display_name: "Apple Intelligence ML"' in text
     assert 'default_prompt: "Use @apple-intelligence-ml' in text
     assert "allow_implicit_invocation: true" in text
+
+
+def test_project_build_metadata_uses_explicit_package_discovery() -> None:
+    pyproject = tomllib.loads((repo_root() / "pyproject.toml").read_text(encoding="utf-8"))
+    assert pyproject["build-system"]["build-backend"] == "setuptools.build_meta"
+    setuptools_config = pyproject["tool"]["setuptools"]
+    packages_config = setuptools_config.get("packages")
+    has_package_list = isinstance(packages_config, list) and bool(packages_config)
+    has_module_list = isinstance(setuptools_config.get("py-modules"), list) and bool(setuptools_config.get("py-modules"))
+    has_src_finder = (
+        isinstance(packages_config, dict)
+        and isinstance(packages_config.get("find"), dict)
+        and packages_config["find"].get("where") == ["src"]
+    )
+    src_package_exists = (repo_root() / "src" / "apple_ai_ml_plugin_pipeline").exists()
+    has_script_only_package_opt_out = isinstance(packages_config, list) and packages_config == [] and not src_package_exists
+    assert has_package_list or has_module_list or has_src_finder or has_script_only_package_opt_out
 
 
 def test_required_skills_are_valid_and_have_metadata() -> None:
@@ -148,6 +190,9 @@ def test_generated_skills_include_playbook_workflow_sections() -> None:
 
 
 def test_generated_references_include_deep_playbook_sections() -> None:
+    topic_rows = read_jsonl("generated/apple-ai-ml-topic-index.jsonl")
+    wwdc = load_json("sources/wwdc-sources.json")
+    wwdc_owner_skills = {session["owning_skill"] for session in wwdc["sessions"]}
     for slug in REQUIRED_SKILLS:
         text = (repo_root() / "skills" / slug / "references" / "index.md").read_text(encoding="utf-8")
         assert "## Implementation Playbook" in text
@@ -156,6 +201,23 @@ def test_generated_references_include_deep_playbook_sections() -> None:
         assert "## Source Families" in text
         assert "## Source Topics" in text
         assert len(text.splitlines()) >= 65, f"{slug} reference is too shallow"
+        assigned_rows = [
+            row for row in topic_rows
+            if row["skill"] == slug or slug in row.get("secondary_skills", [])
+        ]
+        if assigned_rows:
+            assert "Availability:" in text, f"{slug} reference should expose availability notes"
+            assert "generated/apple-ai-ml-availability.jsonl" in text, f"{slug} reference should route to full availability surface"
+        if len(assigned_rows) > 18:
+            assert f"Showing 18 of {len(assigned_rows)} assigned topic rows" in text
+            assert "generated/apple-ai-ml-topic-index.jsonl" in text
+        if slug in wwdc_owner_skills:
+            assert "Source family: `wwdc`" in text
+            assert "Digest: `" in text
+        if slug == "apple-doc-refresh":
+            assert "## Refresh Source Surfaces" in text
+            assert "sources/apple-doc-seeds.json" in text
+            assert "generated/source-graph.json" in text
 
 
 def test_source_seed_roots_and_wwdc_manifest() -> None:
@@ -164,6 +226,8 @@ def test_source_seed_roots_and_wwdc_manifest() -> None:
     assert APPLE_DOC_ROOTS <= roots
     assert any(any(skill.startswith("core-spotlight") for skill in entry["skills"]) for entry in seeds["roots"])
     assert any("apple-ai-media-vision" in entry["skills"] for entry in seeds["roots"])
+    image_playground = next(entry for entry in seeds["roots"] if entry["title"] == "Image Playground")
+    assert image_playground["skills"][:2] == ["image-playground", "apple-ai-media-vision"]
     wwdc = load_json("sources/wwdc-sources.json")
     assert wwdc["corpus_path"] == "Foundation Models and CoreML"
     assert wwdc["source_path_env"] == "APPLE_WWDC_CORPUS"
@@ -176,6 +240,25 @@ def test_source_seed_roots_and_wwdc_manifest() -> None:
         item["original_name"] != item["normalized_name"] and item["normalized_name"] == "Code Examples.swift"
         for item in wwdc["files"]
     )
+
+
+def test_documentation_and_ci_surfaces_route_to_validation_workflow() -> None:
+    readme = (repo_root() / "README.md").read_text(encoding="utf-8")
+    docs_index = repo_root() / "docs" / "index.md"
+    refresh_runbook = repo_root() / "docs" / "runbooks" / "source-refresh.md"
+    completion_plan = repo_root() / "docs" / "superpowers" / "plans" / "2026-07-02-apple-ai-ml-plugin-completion.md"
+    ci_workflow = repo_root() / ".github" / "workflows" / "ci.yml"
+
+    for path in [docs_index, refresh_runbook, completion_plan, ci_workflow]:
+        assert path.exists(), f"missing documentation or CI surface: {path.relative_to(repo_root())}"
+
+    assert "not affiliated with Apple" in readme
+    assert "generated/extraction-coverage.json" in readme
+    assert "scripts/apple_doc_pipeline.py all" in refresh_runbook.read_text(encoding="utf-8")
+    assert "Coverage status: pass" in completion_plan.read_text(encoding="utf-8")
+    workflow = ci_workflow.read_text(encoding="utf-8")
+    assert "scripts/apple_doc_pipeline.py validate" in workflow
+    assert "pytest -q" in workflow
 
 
 def test_generated_artifacts_are_complete_and_public_safe() -> None:
@@ -205,6 +288,287 @@ def test_generated_artifacts_are_complete_and_public_safe() -> None:
     assert current_audit["forbidden_findings"] == []
 
 
+def test_generated_fact_surfaces_are_structured_and_public_safe() -> None:
+    source_graph = load_json("generated/source-graph.json")
+    assert source_graph["status_counts"]["error"] == 0
+    assert source_graph["root_count"] >= len(APPLE_DOC_ROOTS)
+    assert source_graph["crawl_url_count"] >= source_graph["root_count"]
+    assert source_graph["raw_cache_committed"] is False
+    assert source_graph["roots"]
+    assert all("source_url" not in error or error["source_url"].startswith("https://") for error in source_graph["errors"])
+    image_playground_graph = next(root for root in source_graph["roots"] if root["title"] == "Image Playground")
+    assert image_playground_graph["skills"][:2] == ["image-playground", "apple-ai-media-vision"]
+
+    availability_rows = read_jsonl("generated/apple-ai-ml-availability.jsonl")
+    topic_rows = read_jsonl("generated/apple-ai-ml-topic-index.jsonl")
+    assert len(availability_rows) == len(topic_rows)
+    assert {row["canonical_id"] for row in availability_rows} == {row["canonical_id"] for row in topic_rows}
+    assert all(row["public_safe"] is True for row in availability_rows)
+    assert all(row["availability"] for row in availability_rows)
+
+    wwdc_rows = read_jsonl("generated/wwdc-extraction-index.jsonl")
+    wwdc = load_json("sources/wwdc-sources.json")
+    assert len(wwdc_rows) == len(wwdc["sessions"])
+    assert all("transcript" not in json.dumps(row).lower() for row in wwdc_rows)
+    assert all(row["public_safe"] is True and re.fullmatch(r"[0-9a-f]{64}", row["digest_hash"]) for row in wwdc_rows)
+
+    coverage = load_json("generated/extraction-coverage.json")
+    assert coverage["status"] in {"pass", "partial"}
+    assert coverage["expected_root_count"] >= len(APPLE_DOC_ROOTS)
+    assert coverage["missing_roots"] == []
+    assert coverage["error_roots"] == []
+    assert coverage["source_roots"]
+    if coverage["status"] == "partial":
+        assert coverage["partial_roots"]
+        assert coverage["known_limitations"]
+
+    report = (repo_root() / "generated/source-quality-report.md").read_text(encoding="utf-8")
+    assert "# Source Quality Report" in report
+    assert "Public-safety status: pass" in report
+    assert f"Coverage status: {coverage['status']}" in report
+    assert "Missing Availability" in report
+
+
+def test_validate_fails_when_availability_surface_is_stale() -> None:
+    path = repo_root() / "generated" / "apple-ai-ml-availability.jsonl"
+    original = path.read_text(encoding="utf-8")
+    lines = [line for line in original.splitlines() if line.strip()]
+    path.write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
+    try:
+        result = run_validate()
+        assert result.returncode != 0
+        assert "Availability surface is stale" in result.stderr
+    finally:
+        path.write_text(original, encoding="utf-8")
+
+
+def test_validate_fails_when_availability_row_content_is_stale() -> None:
+    path = repo_root() / "generated" / "apple-ai-ml-availability.jsonl"
+    original = path.read_text(encoding="utf-8")
+    rows = [json.loads(line) for line in original.splitlines() if line.strip()]
+    rows[0]["title"] = "Plausible But Stale Availability Title"
+    rows[0]["source_url"] = "https://developer.apple.com/documentation/stale-but-plausible"
+    rows[0]["semantic_hash"] = "a" * 64
+    path.write_text("\n".join(json.dumps(row, sort_keys=True) for row in rows) + "\n", encoding="utf-8")
+    try:
+        result = run_validate()
+        assert result.returncode != 0
+        assert "Availability surface is stale" in result.stderr
+    finally:
+        path.write_text(original, encoding="utf-8")
+
+
+def test_validate_fails_when_wwdc_extraction_index_is_stale() -> None:
+    path = repo_root() / "generated" / "wwdc-extraction-index.jsonl"
+    original = path.read_text(encoding="utf-8")
+    lines = [line for line in original.splitlines() if line.strip()]
+    path.write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
+    try:
+        result = run_validate()
+        assert result.returncode != 0
+        assert "WWDC extraction index is stale" in result.stderr
+    finally:
+        path.write_text(original, encoding="utf-8")
+
+
+def test_validate_fails_when_wwdc_extraction_row_content_is_stale() -> None:
+    from scripts.apple_doc_pipeline import wwdc_digest_for_row
+
+    path = repo_root() / "generated" / "wwdc-extraction-index.jsonl"
+    original = path.read_text(encoding="utf-8")
+    rows = [json.loads(line) for line in original.splitlines() if line.strip()]
+    rows[0]["title"] = "Plausible But Stale WWDC Session"
+    rows[0]["owning_skill"] = "foundation-models"
+    rows[0]["digest_hash"] = wwdc_digest_for_row(rows[0])
+    path.write_text("\n".join(json.dumps(row, sort_keys=True) for row in rows) + "\n", encoding="utf-8")
+    try:
+        result = run_validate()
+        assert result.returncode != 0
+        assert "WWDC extraction index is stale" in result.stderr
+    finally:
+        path.write_text(original, encoding="utf-8")
+
+
+def test_extraction_coverage_reports_partial_when_discovered_topics_exceed_parsed_topics() -> None:
+    from scripts.apple_doc_pipeline import extraction_coverage
+
+    seeds = {
+        "roots": [
+            {
+                "title": "Fake Root",
+                "url": "https://developer.apple.com/documentation/fakeroot",
+                "endpoint": "https://developer.apple.com/tutorials/data/documentation/fakeroot.json",
+                "skills": ["foundation-models"],
+            }
+        ]
+    }
+    discovered = {
+        "roots": [
+            {
+                "seed": seeds["roots"][0],
+                "crawl_urls": [
+                    "https://developer.apple.com/tutorials/data/documentation/fakeroot.json",
+                    "https://developer.apple.com/tutorials/data/documentation/fakeroot/one.json",
+                    "https://developer.apple.com/tutorials/data/documentation/fakeroot/two.json",
+                ],
+            }
+        ]
+    }
+    rows = [
+        {
+            "source_url": "https://developer.apple.com/documentation/fakeroot",
+            "canonical_id": "documentation-fakeroot",
+        }
+    ]
+
+    coverage = extraction_coverage(rows, {"errors": []}, seeds, discovered)
+
+    assert coverage["status"] == "partial"
+    assert coverage["partial_roots"]
+    assert coverage["partial_roots"][0]["discovered"] == 3
+    assert coverage["partial_roots"][0]["parsed"] == 1
+
+
+def test_extraction_coverage_counts_parsed_crawl_endpoints_not_topic_rows() -> None:
+    from scripts.apple_doc_pipeline import extraction_coverage
+
+    root_endpoint = "https://developer.apple.com/tutorials/data/documentation/fakeroot.json"
+    child_endpoint = "https://developer.apple.com/tutorials/data/documentation/fakeroot/one.json"
+    missing_endpoint = "https://developer.apple.com/tutorials/data/documentation/fakeroot/two.json"
+    seeds = {
+        "roots": [
+            {
+                "title": "Fake Root",
+                "url": "https://developer.apple.com/documentation/fakeroot",
+                "endpoint": root_endpoint,
+                "skills": ["foundation-models"],
+            }
+        ]
+    }
+    discovered = {
+        "roots": [
+            {
+                "seed": seeds["roots"][0],
+                "crawl_urls": [root_endpoint, child_endpoint, missing_endpoint],
+            }
+        ]
+    }
+    rows = [
+        {
+            "source_url": f"https://developer.apple.com/documentation/fakeroot/item-{index}",
+            "canonical_id": f"documentation-fakeroot-item-{index}",
+            "crawl_endpoints": [root_endpoint],
+        }
+        for index in range(6)
+    ]
+
+    coverage = extraction_coverage(rows, {"errors": []}, seeds, discovered)
+
+    assert coverage["status"] == "partial"
+    assert coverage["source_roots"][0]["parsed"] == 1
+    assert coverage["source_roots"][0]["parsed_topic_rows"] == 6
+    assert coverage["partial_roots"][0]["missing_count"] == 2
+
+
+def test_extraction_coverage_matches_docc_roots_case_insensitively() -> None:
+    from scripts.apple_doc_pipeline import extraction_coverage
+
+    seeds = {
+        "roots": [
+            {
+                "title": "FakeKit",
+                "url": "https://developer.apple.com/documentation/FakeKit",
+                "endpoint": "https://developer.apple.com/tutorials/data/documentation/fakekit.json",
+                "skills": ["foundation-models"],
+            }
+        ]
+    }
+    discovered = {
+        "roots": [
+            {
+                "seed": seeds["roots"][0],
+                "crawl_urls": [
+                    "https://developer.apple.com/tutorials/data/documentation/fakekit.json",
+                    "https://developer.apple.com/tutorials/data/documentation/fakekit/fakesession.json",
+                ],
+            }
+        ]
+    }
+    rows = [
+        {
+            "source_url": "https://developer.apple.com/documentation/fakekit",
+            "canonical_id": "documentation-fakekit",
+        },
+        {
+            "source_url": "https://developer.apple.com/documentation/fakekit/fakesession",
+            "canonical_id": "documentation-fakekit-fakesession",
+        },
+    ]
+
+    coverage = extraction_coverage(rows, {"errors": []}, seeds, discovered)
+
+    assert coverage["status"] == "pass"
+    assert coverage["source_roots"][0]["parsed"] == 2
+    assert coverage["partial_roots"] == []
+
+
+def test_extraction_coverage_uses_longest_source_root_match() -> None:
+    from scripts.apple_doc_pipeline import extraction_coverage
+
+    parent_endpoint = "https://developer.apple.com/tutorials/data/documentation/fakekit.json"
+    child_endpoint = "https://developer.apple.com/tutorials/data/documentation/fakekit/feature.json"
+    seeds = {
+        "roots": [
+            {
+                "title": "FakeKit",
+                "url": "https://developer.apple.com/documentation/fakekit",
+                "endpoint": parent_endpoint,
+                "skills": ["foundation-models"],
+            },
+            {
+                "title": "FakeKit Feature",
+                "url": "https://developer.apple.com/documentation/fakekit/feature",
+                "endpoint": child_endpoint,
+                "skills": ["core-ml"],
+            },
+        ]
+    }
+    discovered = {
+        "roots": [
+            {"seed": seeds["roots"][0], "crawl_urls": [parent_endpoint]},
+            {"seed": seeds["roots"][1], "crawl_urls": [child_endpoint]},
+        ]
+    }
+    rows = [
+        {
+            "source_url": "https://developer.apple.com/documentation/fakekit/feature/tool",
+            "canonical_id": "documentation-fakekit-feature-tool",
+            "crawl_endpoints": [child_endpoint],
+        }
+    ]
+
+    coverage = extraction_coverage(rows, {"errors": []}, seeds, discovered)
+    by_root = {root["source_root"]: root for root in coverage["source_roots"]}
+
+    assert by_root["https://developer.apple.com/documentation/fakekit"]["parsed"] == 0
+    assert by_root["https://developer.apple.com/documentation/fakekit/feature"]["parsed"] == 1
+
+
+def test_validate_fails_when_source_graph_seed_ownership_is_stale() -> None:
+    path = repo_root() / "generated" / "source-graph.json"
+    original = path.read_text(encoding="utf-8")
+    graph = json.loads(original)
+    image_playground = next(root for root in graph["roots"] if root["title"] == "Image Playground")
+    image_playground["skills"] = ["apple-ai-media-vision"]
+    path.write_text(json.dumps(graph, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    try:
+        result = run_validate()
+        assert result.returncode != 0
+        assert "Source graph is stale" in result.stderr
+    finally:
+        path.write_text(original, encoding="utf-8")
+
+
 def test_validate_recomputes_public_safety_scan() -> None:
     marker = repo_root() / "temporary-secret-scan.txt"
     marker.write_text("api_" + 'key = "' + "12345678901234567890" + '"\n', encoding="utf-8")
@@ -220,6 +584,30 @@ def test_validate_recomputes_public_safety_scan() -> None:
         assert "Copyright audit did not pass" in result.stderr
     finally:
         marker.unlink(missing_ok=True)
+
+
+def test_validate_requires_generated_fact_surfaces() -> None:
+    path = repo_root() / "generated" / "source-quality-report.md"
+    original = path.read_text(encoding="utf-8")
+    path.unlink()
+    try:
+        result = subprocess.run(
+            ["python3", "scripts/apple_doc_pipeline.py", "validate"],
+            cwd=repo_root(),
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        assert result.returncode != 0
+        assert "source-quality-report.md" in result.stderr
+    finally:
+        path.write_text(original, encoding="utf-8")
+
+
+def test_script_source_family_keeps_wwdc_videos_distinct() -> None:
+    from scripts.apple_doc_pipeline import source_family_for_url
+
+    assert source_family_for_url("https://developer.apple.com/videos/play/wwdc2024/10123/") == "wwdc"
 
 
 def test_topic_index_rows_have_provenance_and_assignments() -> None:

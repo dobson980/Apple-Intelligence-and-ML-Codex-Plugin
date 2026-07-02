@@ -73,12 +73,14 @@ Log query class, source, counts, latency, and fallback reason without storing ra
 
 ## Source Topics
 
-- [Spotlight search tool](https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool) - Spotlight search tool is tracked as a collectionGroup source for Core Spotlight LLM Search. Use the linked source to verify availability, API shape, and core-spotlight, llm-grounding, search-tool before applying this plugin guidance. Hash: `caf9b1b70e07`.
-- [Making your indexed content available to Foundation Models](https://developer.apple.com/documentation/CoreSpotlight/making-your-indexed-content-available-to-foundation-models) - Making your indexed content available to Foundation Models is tracked as a article source for Core Spotlight LLM Search. Use the linked source to verify availability, API shape, and core-spotlight, indexed-content, foundation-models before applying this plugin guidance. Hash: `9ef69c31a865`.
+- Full topic index: `generated/apple-ai-ml-topic-index.jsonl`; full availability surface: `generated/apple-ai-ml-availability.jsonl`.
+
+- [Spotlight search tool](https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool) - Spotlight search tool is tracked as a collectionGroup source for Core Spotlight LLM Search. Use the linked source to verify availability, API shape, and core-spotlight, llm-grounding, search-tool before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `caf9b1b70e07`.
+- [Making your indexed content available to Foundation Models](https://developer.apple.com/documentation/CoreSpotlight/making-your-indexed-content-available-to-foundation-models) - Making your indexed content available to Foundation Models is tracked as a article source for Core Spotlight LLM Search. Use the linked source to verify availability, API shape, and core-spotlight, indexed-content, foundation-models before applying this plugin guidance. Availability: Verify platform and OS availability in the linked source before implementation. Hash: `9ef69c31a865`.
 
 ## WWDC Corpus Notes
 
-- [LLM search using Core Spotlight](https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool) - Distilled local WWDC corpus note for LLM search using Core Spotlight; use it for core-spotlight, search implementation context without copying transcript prose. Example language: `swift`. Files indexed: 3.
+- [LLM search using Core Spotlight](https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool) - Distilled local WWDC corpus note for LLM search using Core Spotlight; use it for core-spotlight, search implementation context without copying transcript prose. Source family: `wwdc`. Digest: `e1d39d1fb444`. Example language: `swift`. Files indexed: 3.
 
 ## Public-Safe Use
 

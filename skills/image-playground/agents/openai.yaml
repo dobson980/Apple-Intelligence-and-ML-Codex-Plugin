@@ -1,0 +1,10 @@
+interface:
+  display_name: "Image Playground"
+  short_description: "Build user-mediated Image Playground flows"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#DB2777"
+  default_prompt: "Use $image-playground to produce source-backed implementation guidance."
+
+policy:
+  allow_implicit_invocation: true

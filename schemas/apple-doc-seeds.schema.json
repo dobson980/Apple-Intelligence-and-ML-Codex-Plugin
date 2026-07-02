@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-plugin:apple-intelligence-ml:schema:apple-doc-seeds",
+  "title": "Apple Documentation Seed Roots",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "policy", "roots"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "public_repo_safe",
+        "commit_raw_docc",
+        "commit_raw_markdown",
+        "commit_apple_images",
+        "summary_strategy"
+      ],
+      "properties": {
+        "public_repo_safe": { "const": true },
+        "commit_raw_docc": { "const": false },
+        "commit_raw_markdown": { "const": false },
+        "commit_apple_images": { "const": false },
+        "summary_strategy": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "roots": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/root" }
+    }
+  },
+  "$defs": {
+    "root": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "url", "endpoint", "skills", "tags"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "endpoint": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "skills": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        }
+      }
+    }
+  }
+}

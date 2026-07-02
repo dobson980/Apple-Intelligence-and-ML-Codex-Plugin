@@ -57,7 +57,7 @@
     }
   ],
   "verification": [
-    "Run python3 -m json.tool on the playbook and any source manifest edits that mention Core ML before relying on generated references.",
+    "Run `python3 -m json.tool sources/skill-playbooks/core-ml.json` and validate any edited source manifests before relying on regenerated Core ML references.",
     "Load the .mlmodel or .mlpackage on each target platform with the intended MLModelConfiguration and confirm the model description matches expected feature names and types.",
     "Run deterministic single-prediction fixtures and assert output keys, tensor shapes, numeric tolerances, missing-feature behavior, and user-visible error mapping.",
     "Run batch prediction fixtures with MLBatchProvider, checking output ordering, memory use, partial failures, and throughput versus the single-prediction path.",

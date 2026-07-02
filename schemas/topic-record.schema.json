@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-plugin:apple-intelligence-ml:schema:topic-record",
+  "title": "Normalized Topic Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "canonical_id",
+    "source_url",
+    "source_family",
+    "source_metadata",
+    "source_root",
+    "title",
+    "kind",
+    "primary_skill",
+    "secondary_skills",
+    "tags",
+    "availability",
+    "api_signatures",
+    "symbols",
+    "summary",
+    "implementation_guidance",
+    "pitfalls",
+    "examples",
+    "relationships",
+    "semantic_hash",
+    "content_hash",
+    "extraction_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "canonical_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "kind": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_family": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_metadata": {
+      "type": "object",
+      "description": "Source-family-specific metadata such as DocC identifiers/fragments, Sphinx paths, WWDC session context, or GitHub repository/file metadata.",
+      "additionalProperties": true
+    },
+    "source_root": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "source_identifier": { "type": "string", "minLength": 1 },
+    "semantic_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 30
+    },
+    "implementation_guidance": { "$ref": "#/$defs/stringList" },
+    "pitfalls": { "$ref": "#/$defs/stringList" },
+    "examples": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/example" }
+    },
+    "relationships": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1 }
+      }
+    },
+    "primary_skill": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "secondary_skills": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    },
+    "availability": { "type": "string", "minLength": 1 },
+    "api_signatures": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "crawl_endpoints": {
+      "type": "array",
+      "description": "Public DocC JSON endpoint URLs that contributed to this normalized row; raw endpoint contents remain uncommitted.",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://"
+      }
+    },
+    "symbols": { "$ref": "#/$defs/stringList" },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "extraction_status": {
+      "type": "string",
+      "enum": ["parsed", "partial", "excluded", "failed"]
+    }
+  },
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "summary", "source_url"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 20 },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      }
+    }
+  }
+}

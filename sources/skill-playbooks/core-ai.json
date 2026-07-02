@@ -53,7 +53,7 @@
     }
   ],
   "verification": [
-    "Run python3 -m json.tool on the playbook and any source manifest edits that mention Core AI before relying on generated references.",
+    "Run `python3 -m json.tool sources/skill-playbooks/core-ai.json` and validate any edited source manifests before relying on regenerated Core AI references.",
     "Run coreai-build or the documented compile command for each .aimodel target, capture warnings, and confirm the app consumes the compiled artifact expected for that platform.",
     "Exercise cold and warm inference paths with fixed NDArray or image fixtures, verifying input shapes, output shapes, error propagation, and cache reuse behavior.",
     "Inspect the model in Core AI Debugger and the Core AI debug gauge to confirm function selection, specialization state, memory footprint, and runtime device placement.",

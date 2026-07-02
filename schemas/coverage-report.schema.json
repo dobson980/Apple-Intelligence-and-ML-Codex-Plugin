@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-plugin:apple-intelligence-ml:schema:coverage-report",
+  "title": "Pipeline Coverage Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "generated_at",
+    "expected_roots",
+    "discovered_roots",
+    "expected_topics",
+    "covered_topics",
+    "missing_roots",
+    "missing_topics",
+    "unassigned_topics"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["pass", "fail"]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expected_roots": { "$ref": "#/$defs/stringList" },
+    "discovered_roots": { "$ref": "#/$defs/stringList" },
+    "expected_topics": { "$ref": "#/$defs/stringList" },
+    "covered_topics": { "$ref": "#/$defs/stringList" },
+    "missing_roots": { "$ref": "#/$defs/stringList" },
+    "missing_topics": { "$ref": "#/$defs/stringList" },
+    "unassigned_topics": { "$ref": "#/$defs/stringList" },
+    "notes": { "$ref": "#/$defs/stringList" }
+  },
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

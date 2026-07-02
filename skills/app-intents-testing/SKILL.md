@@ -37,7 +37,7 @@ Read `references/index.md` before implementation for the detailed playbook, sour
 - Run the relevant XCTest or Swift test target that imports AppIntentsTesting and confirm the intent definitions are discovered in the expected app or extension bundle.
 - Validate entity and query fixtures for identifier lookup, text search, suggested entities, deleted entities, ambiguous entities, and permission-denied cases.
 - Assert ResolvedValueQueryResult, ResolvedIntentResult, annotations, summaries, and result display values for each public intent path.
-- Run Siri, Shortcuts, Spotlight, and Visual Intelligence regression smoke tests for intents whose metadata or entities changed.
+- Run the relevant XCTest or Swift test target, then perform simulator smoke checks for affected Siri phrase invocation, Shortcuts action cards, Spotlight entity results, and Visual Intelligence handoff metadata.
 - Check that test-only intents, fixtures, and intermediate types are excluded from production discovery, donations, and user-visible shortcut suggestions.
 
 ## Anti-Patterns

@@ -1,0 +1,297 @@
+{
+  "discovered_root_count": 19,
+  "error_roots": [],
+  "expected_root_count": 19,
+  "generated_at": "2026-07-02T02:57:26Z",
+  "known_limitations": [],
+  "missing_roots": [],
+  "parsed_topic_count": 1597,
+  "partial_roots": [],
+  "source_roots": [
+    {
+      "discovered": 60,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 60,
+      "parsed_topic_rows": 442,
+      "partial": false,
+      "skills": [
+        "core-ml"
+      ],
+      "source_root": "https://developer.apple.com/documentation/coreml/",
+      "title": "Core ML"
+    },
+    {
+      "discovered": 54,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 54,
+      "parsed_topic_rows": 349,
+      "partial": false,
+      "skills": [
+        "foundation-models",
+        "apple-ai-safety-security",
+        "apple-ai-performance-debugging"
+      ],
+      "source_root": "https://developer.apple.com/documentation/foundationmodels",
+      "title": "Foundation Models"
+    },
+    {
+      "discovered": 3,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 3,
+      "parsed_topic_rows": 9,
+      "partial": false,
+      "skills": [
+        "visual-intelligence",
+        "apple-ai-media-vision"
+      ],
+      "source_root": "https://developer.apple.com/documentation/visualintelligence",
+      "title": "Visual Intelligence"
+    },
+    {
+      "discovered": 18,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 18,
+      "parsed_topic_rows": 132,
+      "partial": false,
+      "skills": [
+        "core-ai",
+        "core-ml",
+        "apple-ai-performance-debugging"
+      ],
+      "source_root": "https://developer.apple.com/documentation/CoreAI",
+      "title": "Core AI"
+    },
+    {
+      "discovered": 1,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 1,
+      "parsed_topic_rows": 15,
+      "partial": false,
+      "skills": [
+        "python-apple-fm-sdk",
+        "foundation-models",
+        "evaluations"
+      ],
+      "source_root": "https://apple.github.io/python-apple-fm-sdk/",
+      "title": "Python Apple FM SDK"
+    },
+    {
+      "discovered": 1,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 1,
+      "parsed_topic_rows": 1,
+      "partial": false,
+      "skills": [
+        "python-apple-fm-sdk",
+        "foundation-models"
+      ],
+      "source_root": "https://github.com/apple/python-apple-fm-sdk",
+      "title": "Python Apple FM SDK GitHub"
+    },
+    {
+      "discovered": 1,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 1,
+      "parsed_topic_rows": 1,
+      "partial": false,
+      "skills": [
+        "foundation-models",
+        "python-apple-fm-sdk"
+      ],
+      "source_root": "https://github.com/apple/foundation-models-utilities",
+      "title": "Foundation Models Utilities"
+    },
+    {
+      "discovered": 21,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 21,
+      "parsed_topic_rows": 259,
+      "partial": false,
+      "skills": [
+        "app-intents-apple-intelligence",
+        "visual-intelligence"
+      ],
+      "source_root": "https://developer.apple.com/documentation/appintents",
+      "title": "App Intents"
+    },
+    {
+      "discovered": 30,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 30,
+      "parsed_topic_rows": 173,
+      "partial": false,
+      "skills": [
+        "evaluations"
+      ],
+      "source_root": "https://developer.apple.com/documentation/evaluations",
+      "title": "Evaluations"
+    },
+    {
+      "discovered": 15,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 15,
+      "parsed_topic_rows": 87,
+      "partial": false,
+      "skills": [
+        "app-intents-testing",
+        "app-intents-apple-intelligence"
+      ],
+      "source_root": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "title": "AppIntentsTesting"
+    },
+    {
+      "discovered": 16,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 16,
+      "parsed_topic_rows": 67,
+      "partial": false,
+      "skills": [
+        "music-understanding",
+        "apple-ai-media-vision"
+      ],
+      "source_root": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "title": "MusicUnderstanding"
+    },
+    {
+      "discovered": 1,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 1,
+      "parsed_topic_rows": 1,
+      "partial": false,
+      "skills": [
+        "apple-ai-media-vision",
+        "visual-intelligence"
+      ],
+      "source_root": "https://developer.apple.com/documentation/vision/understanding-images-and-video",
+      "title": "Vision image understanding"
+    },
+    {
+      "discovered": 1,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 1,
+      "parsed_topic_rows": 1,
+      "partial": false,
+      "skills": [
+        "core-spotlight-llm-search",
+        "foundation-models"
+      ],
+      "source_root": "https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool",
+      "title": "Core Spotlight LLM search tool"
+    },
+    {
+      "discovered": 1,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 1,
+      "parsed_topic_rows": 1,
+      "partial": false,
+      "skills": [
+        "core-spotlight-llm-search",
+        "foundation-models"
+      ],
+      "source_root": "https://developer.apple.com/documentation/CoreSpotlight/making-your-indexed-content-available-to-foundation-models",
+      "title": "Core Spotlight Foundation Models grounding"
+    },
+    {
+      "discovered": 6,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 6,
+      "parsed_topic_rows": 52,
+      "partial": false,
+      "skills": [
+        "image-playground",
+        "apple-ai-media-vision"
+      ],
+      "source_root": "https://developer.apple.com/documentation/imageplayground",
+      "title": "Image Playground"
+    },
+    {
+      "discovered": 1,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 1,
+      "parsed_topic_rows": 1,
+      "partial": false,
+      "skills": [
+        "core-ai"
+      ],
+      "source_root": "https://apple.github.io/coreai-torch/main/",
+      "title": "Core AI Torch"
+    },
+    {
+      "discovered": 1,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 1,
+      "parsed_topic_rows": 1,
+      "partial": false,
+      "skills": [
+        "core-ai",
+        "apple-ai-performance-debugging"
+      ],
+      "source_root": "https://apple.github.io/coreai-optimization/",
+      "title": "Core AI Optimization"
+    },
+    {
+      "discovered": 1,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 1,
+      "parsed_topic_rows": 1,
+      "partial": false,
+      "skills": [
+        "core-ai"
+      ],
+      "source_root": "https://github.com/apple/coreai-models",
+      "title": "Core AI Models"
+    },
+    {
+      "discovered": 1,
+      "errors": [],
+      "expected": 1,
+      "missing": false,
+      "parsed": 1,
+      "parsed_topic_rows": 1,
+      "partial": false,
+      "skills": [
+        "foundation-models",
+        "core-ai"
+      ],
+      "source_root": "https://github.com/ml-explore/mlx-swift-lm",
+      "title": "MLX Swift LM"
+    }
+  ],
+  "status": "pass"
+}

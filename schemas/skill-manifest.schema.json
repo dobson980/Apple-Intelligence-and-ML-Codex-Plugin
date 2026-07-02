@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-plugin:apple-intelligence-ml:schema:skill-manifest",
+  "title": "Generated Skill Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "display_name",
+    "description",
+    "source_families",
+    "source_topics",
+    "reference_path",
+    "semantic_hashes",
+    "public_repo_safe"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20
+    },
+    "source_families": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    },
+    "reference_path": {
+      "type": "string",
+      "pattern": "^skills/[a-z0-9]+(?:-[a-z0-9]+)*/references/index\\.md$"
+    },
+    "semantic_hashes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "public_repo_safe": { "const": true }
+  }
+}

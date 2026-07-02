@@ -1,0 +1,25 @@
+# Documentation Index
+
+> **Type:** router
+> **For:** maintainers and Codex agents
+> **Answers:** Where are the setup, refresh, generated-reference, and completion-status docs?
+> **Prerequisites:** repository checkout
+> **Not covered:** raw Apple source storage, Apple affiliation, or production app integration
+> **Canonical sources:** `README.md`, `AGENTS.md`, `scripts/apple_doc_pipeline.py`, `generated/extraction-coverage.json`
+> **Change triggers:** plugin manifest, pipeline commands, generated fact surfaces, CI gates
+
+## Routes
+
+- Start with `README.md` for repo purpose, layout, and the happy-path commands.
+- Use `AGENTS.md` for agent operating constraints and public-repo-safety rules.
+- Use `docs/runbooks/source-refresh.md` when refreshing Apple source metadata, WWDC distillations, generated references, or skill assets.
+- Use `docs/superpowers/plans/2026-07-01-apple-intelligence-ml-plugin.md` for the original implementation scaffold.
+- Use `docs/superpowers/plans/2026-07-02-apple-ai-ml-plugin-completion.md` for current completion gates and verification status.
+
+## Fact Plane
+
+- `sources/apple-doc-seeds.json` owns source root selection and skill ownership.
+- `sources/wwdc-sources.json` owns public-safe WWDC session indexing.
+- `sources/skill-playbooks/` owns generated skill workflow depth.
+- `schemas/` owns machine-readable contracts.
+- `generated/` owns public-safe fact surfaces and reports. Do not maintain generated enumerations by hand.

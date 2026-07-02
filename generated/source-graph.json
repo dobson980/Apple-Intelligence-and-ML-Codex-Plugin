@@ -1,0 +1,643 @@
+{
+  "crawl_url_count": 233,
+  "error_count": 0,
+  "errors": [],
+  "exclusions": [
+    {
+      "path": ".cache/apple-docs/raw",
+      "reason": "raw downloaded source material is intentionally ignored and not public-repo-safe"
+    }
+  ],
+  "fetched_count": 233,
+  "generated_at": "2026-07-02T02:57:26Z",
+  "raw_cache_committed": false,
+  "root_count": 19,
+  "roots": [
+    {
+      "crawl_urls": [
+        "https://developer.apple.com/tutorials/data/documentation/coreml.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructureprogramoperation.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructureprogramfunction.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/encrypting-a-model-in-your-app.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlcomputeplan-1w21n.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/coreml-enumerations.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructureneuralnetwork.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mltensorrangeexpression.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlgpucomputedevice.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlcomputeplancost.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/model-customization.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/generating-a-model-encryption-key.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructureprogrambinding.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlcomputeplan-85vdw.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlstateconstraint.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlcomputedeviceprotocol.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlarraybatchprovider.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructureprogramargument.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/withmltensorcomputepolicy(_:_:)-6z33x.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/getting-a-core-ml-model.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodel.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlcomputepolicy.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlbatchprovider.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructureprogramnamedvaluetype.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlneuralenginecomputedevice.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/integrating-a-core-ml-model-into-your-app.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructure-c.class.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelcollection.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructureprogramvaluetype.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/withmltensorcomputepolicy(_:_:).json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructureprogram.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelerror-swift.struct/code.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelasset.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructureprogramvalue.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlstate.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/making-predictions-with-a-sequence-of-inputs.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructure-swift.enum.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructureneuralnetworklayer.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/model-personalization.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlsendablefeaturevalue.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructurepipeline.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelerror-swift.struct.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlallcomputedevices.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlfeaturevalue.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlfeatureprovider.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/pointwisemin(_:_:).json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/model-integration-samples.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelstructureprogramblock.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mloptimizationhints-c.class.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/downloading-and-compiling-a-model-on-the-user-s-device.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlcomputeplandeviceusage.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/withmltensorcomputepolicy(_:_:)-8stx9.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/pointwisemax(_:_:).json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mltensorscalar.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mldictionaryfeatureprovider.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlcpucomputedevice.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mltensor.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/updating-a-model-file-to-a-model-package.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlcomputedevice.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreml/mlmodelerrordomain.json"
+      ],
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/coreml.json",
+      "error_count": 0,
+      "fetched_count": 60,
+      "skills": [
+        "core-ml"
+      ],
+      "source_root": "https://developer.apple.com/documentation/coreml/",
+      "status": "fetched",
+      "tags": [
+        "model-integration",
+        "compute-devices",
+        "deployment"
+      ],
+      "title": "Core ML",
+      "topic_url_count": 60
+    },
+    {
+      "crawl_urls": [
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/languagemodelsession/profile.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/languagemodelexecutorgenerationchannel.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/convertibletogeneratedcontent.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/languagemodelcapabilities.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/improving-the-safety-of-generative-model-output.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/languagemodelsession.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/dynamicinstructionsforeach.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/generating-content-and-performing-tasks-with-foundation-models.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/instructions.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/origami-crafting-a-dynamic-tutorial-for-apple-intelligence.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/generating-swift-data-structures-with-guided-generation.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/managing-the-context-window.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/imageattachmentcontent.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/languagemodelexecutor.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/categorizing-and-organizing-data-with-content-tags.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/attachmentcontent.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/optimizing-key-value-caching-in-language-model-sessions.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/sessionpropertyvalues.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/languagemodelsession/dynamicprofilemodifier.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/transcript.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/tool.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/analyzing-the-runtime-performance-of-your-foundation-models-app.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/expanding-generation-with-tool-calling.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/systemlanguagemodel.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/evaluating-prompts-to-measure-performance-and-improve-model-responses.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/generationoptions.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/dynamicinstructions.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/updating-prompts-for-new-model-versions.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/dynamicgenerationschema.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/generationschema.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/prompting-an-on-device-foundation-model.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/generable.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/adding-server-side-intelligence-with-private-cloud-compute.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/adding-intelligent-app-features-with-generative-models.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/contextoptions.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/privatecloudcomputelanguagemodel.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/generate-dynamic-game-content-with-guided-generation-and-tools.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/sessionpropertyentry().json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/generatedcontent.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/attachment.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/supporting-languages-and-locales-with-foundation-models.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/languagemodel.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/imagereference.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/prompt.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/sessionpropertykey.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/convertiblefromgeneratedcontent.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/transcripterrorhandlingpolicy.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/languagemodelsession/sessionproperty.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/analyzing-images-with-multimodal-prompting.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/languagemodelsession/dynamicprofile.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/languagemodelerror.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/composing-dynamic-sessions-with-instructions-and-profiles.json",
+        "https://developer.apple.com/tutorials/data/documentation/foundationmodels/languagemodelexecutorgenerationrequest.json"
+      ],
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/foundationmodels.json",
+      "error_count": 0,
+      "fetched_count": 54,
+      "skills": [
+        "foundation-models",
+        "apple-ai-safety-security",
+        "apple-ai-performance-debugging"
+      ],
+      "source_root": "https://developer.apple.com/documentation/foundationmodels",
+      "status": "fetched",
+      "tags": [
+        "sessions",
+        "guided-generation",
+        "tools",
+        "pcc",
+        "providers"
+      ],
+      "title": "Foundation Models",
+      "topic_url_count": 54
+    },
+    {
+      "crawl_urls": [
+        "https://developer.apple.com/tutorials/data/documentation/visualintelligence.json",
+        "https://developer.apple.com/tutorials/data/documentation/visualintelligence/semanticcontentdescriptor.json",
+        "https://developer.apple.com/tutorials/data/documentation/visualintelligence/integrating-your-app-with-visual-intelligence.json"
+      ],
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/visualintelligence.json",
+      "error_count": 0,
+      "fetched_count": 3,
+      "skills": [
+        "visual-intelligence",
+        "apple-ai-media-vision"
+      ],
+      "source_root": "https://developer.apple.com/documentation/visualintelligence",
+      "status": "fetched",
+      "tags": [
+        "semantic-content",
+        "image-search",
+        "intent-value-query"
+      ],
+      "title": "Visual Intelligence",
+      "topic_url_count": 3
+    },
+    {
+      "crawl_urls": [
+        "https://developer.apple.com/tutorials/data/documentation/coreai.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/specializationoptions.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/aimodelcache.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/ndarraydescriptor.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/computeunitkind.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/computestream.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/inferencefunction.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/managing-model-specialization-and-caching.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/compiling-core-ai-models-ahead-of-time.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/aimodel.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/imagedescriptor.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/integrating-on-device-ai-models-in-your-app-with-core-ai.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/ndarray.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/inferencefunctiondescriptor.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/asseterror.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/inferencevalue.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/inspecting-debugging-and-profiling-core-ai-models.json",
+        "https://developer.apple.com/tutorials/data/documentation/coreai/aimodelasset.json"
+      ],
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/coreai.json",
+      "error_count": 0,
+      "fetched_count": 18,
+      "skills": [
+        "core-ai",
+        "core-ml",
+        "apple-ai-performance-debugging"
+      ],
+      "source_root": "https://developer.apple.com/documentation/CoreAI",
+      "status": "fetched",
+      "tags": [
+        "aimodel",
+        "runtime",
+        "optimization",
+        "specialization"
+      ],
+      "title": "Core AI",
+      "topic_url_count": 18
+    },
+    {
+      "crawl_urls": [
+        "https://apple.github.io/python-apple-fm-sdk/"
+      ],
+      "endpoint": "https://apple.github.io/python-apple-fm-sdk/",
+      "error_count": 0,
+      "fetched_count": 1,
+      "skills": [
+        "python-apple-fm-sdk",
+        "foundation-models",
+        "evaluations"
+      ],
+      "source_root": "https://apple.github.io/python-apple-fm-sdk/",
+      "status": "fetched",
+      "tags": [
+        "fm-cli",
+        "python-sdk",
+        "streaming",
+        "evaluation"
+      ],
+      "title": "Python Apple FM SDK",
+      "topic_url_count": 0
+    },
+    {
+      "crawl_urls": [
+        "https://github.com/apple/python-apple-fm-sdk"
+      ],
+      "endpoint": "https://github.com/apple/python-apple-fm-sdk",
+      "error_count": 0,
+      "fetched_count": 1,
+      "skills": [
+        "python-apple-fm-sdk",
+        "foundation-models"
+      ],
+      "source_root": "https://github.com/apple/python-apple-fm-sdk",
+      "status": "fetched",
+      "tags": [
+        "sample-repo",
+        "python",
+        "fm-sdk"
+      ],
+      "title": "Python Apple FM SDK GitHub",
+      "topic_url_count": 0
+    },
+    {
+      "crawl_urls": [
+        "https://github.com/apple/foundation-models-utilities"
+      ],
+      "endpoint": "https://github.com/apple/foundation-models-utilities",
+      "error_count": 0,
+      "fetched_count": 1,
+      "skills": [
+        "foundation-models",
+        "python-apple-fm-sdk"
+      ],
+      "source_root": "https://github.com/apple/foundation-models-utilities",
+      "status": "fetched",
+      "tags": [
+        "sample-repo",
+        "swiftpm",
+        "utilities"
+      ],
+      "title": "Foundation Models Utilities",
+      "topic_url_count": 0
+    },
+    {
+      "crawl_urls": [
+        "https://developer.apple.com/tutorials/data/documentation/appintents.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/getting-started-with-the-app-intents-framework.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/app-enums.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/common-data-types.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/focus.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/deprecated-symbols.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/hardware-interactions.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/app-shortcuts.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/app-extension.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/apple-intelligence-and-siri-ai.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/appintenterror.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/spotlight.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/widgets-live-activities-and-controls.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/app-schema-domains.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/app-intents.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/app-entities.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/donations-and-discovery.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/adopting-app-intents-to-support-system-experiences.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/visual-intelligence.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/visual-presentation.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintents/customappintenterrorconvertible.json"
+      ],
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/appintents.json",
+      "error_count": 0,
+      "fetched_count": 21,
+      "skills": [
+        "app-intents-apple-intelligence",
+        "visual-intelligence"
+      ],
+      "source_root": "https://developer.apple.com/documentation/appintents",
+      "status": "fetched",
+      "tags": [
+        "siri",
+        "shortcuts",
+        "spotlight",
+        "app-entities"
+      ],
+      "title": "App Intents",
+      "topic_url_count": 21
+    },
+    {
+      "crawl_urls": [
+        "https://developer.apple.com/tutorials/data/documentation/evaluations.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/book-tracker-using-evaluations-to-evaluate-an-intelligent-feature.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/toolcallevaluator.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/generating-synthetic-evaluation-datasets.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/evaluation/expectedcolumn.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/scoredimension.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/designing-evaluation-datasets.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/designing-effective-evaluations.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/evaluating-language-model-responses.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/evaluationresult.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/loader.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/evaluation/responsecolumn.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/evaluationtrait.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/metricsaggregator.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/trajectoryexpectation.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/evaluating-tool-calling-behavior.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/evaluator.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/modelsample.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/designing-effective-model-judges.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/evaluation/inputcolumn.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/designing-evaluation-criteria.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/scoring-with-model-as-judge-evaluators.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/samplegenerator.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/evaluation.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/argumentmatcher.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/resultcolumn.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/modeljudgeevaluator.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/modeljudgeprompt.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/metric.json",
+        "https://developer.apple.com/tutorials/data/documentation/evaluations/evaluationcontext.json"
+      ],
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/evaluations.json",
+      "error_count": 0,
+      "fetched_count": 30,
+      "skills": [
+        "evaluations"
+      ],
+      "source_root": "https://developer.apple.com/documentation/evaluations",
+      "status": "fetched",
+      "tags": [
+        "datasets",
+        "metrics",
+        "model-as-judge",
+        "prompt-optimization"
+      ],
+      "title": "Evaluations",
+      "topic_url_count": 30
+    },
+    {
+      "crawl_urls": [
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/resolvedvaluequeryresult.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/anyappenum.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/intentdefinitions.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/intentvaluepropertiescallable.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/anyentityquery.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/resolvedintentresult.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/viewannotation.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/anyappentity.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/testing-your-app-intents-code.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/dynamicpropertypathcollection.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/anytransientappentity.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/dynamicpropertypath.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/anyappintent.json",
+        "https://developer.apple.com/tutorials/data/documentation/appintentstesting/appintenttypedefinition.json"
+      ],
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/appintentstesting.json",
+      "error_count": 0,
+      "fetched_count": 15,
+      "skills": [
+        "app-intents-testing",
+        "app-intents-apple-intelligence"
+      ],
+      "source_root": "https://developer.apple.com/documentation/AppIntentsTesting",
+      "status": "fetched",
+      "tags": [
+        "intent-tests",
+        "entity-query-tests",
+        "annotations"
+      ],
+      "title": "AppIntentsTesting",
+      "topic_url_count": 15
+    },
+    {
+      "crawl_urls": [
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/musicunderstandingsession/rangedvalue.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/paceresult.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/musicunderstandingsession/sessionresult.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/loudnessresult.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/analysistype.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/instrumentactivityresult.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/rhythmresult.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/musicunderstandingsession/timedvalue.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/musicunderstandingsession/loudnessresults.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/keyresult.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/musicunderstandingsession/cancel().json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/musicunderstandingsession.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/musicunderstandingerror.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/structureresult.json",
+        "https://developer.apple.com/tutorials/data/documentation/musicunderstanding/create-visuals-using-musicunderstanding-analysis-results.json"
+      ],
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/musicunderstanding.json",
+      "error_count": 0,
+      "fetched_count": 16,
+      "skills": [
+        "music-understanding",
+        "apple-ai-media-vision"
+      ],
+      "source_root": "https://developer.apple.com/documentation/MusicUnderstanding",
+      "status": "fetched",
+      "tags": [
+        "audio-analysis",
+        "tempo",
+        "key",
+        "beats",
+        "instruments"
+      ],
+      "title": "MusicUnderstanding",
+      "topic_url_count": 16
+    },
+    {
+      "crawl_urls": [
+        "https://developer.apple.com/tutorials/data/documentation/vision.json"
+      ],
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/vision.json",
+      "error_count": 0,
+      "fetched_count": 1,
+      "skills": [
+        "apple-ai-media-vision",
+        "visual-intelligence"
+      ],
+      "source_root": "https://developer.apple.com/documentation/vision/understanding-images-and-video",
+      "status": "fetched",
+      "tags": [
+        "vision",
+        "image-understanding",
+        "feature-prints"
+      ],
+      "title": "Vision image understanding",
+      "topic_url_count": 0
+    },
+    {
+      "crawl_urls": [
+        "https://developer.apple.com/tutorials/data/documentation/corespotlight/spotlight-search-tool.json"
+      ],
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/corespotlight/spotlight-search-tool.json",
+      "error_count": 0,
+      "fetched_count": 1,
+      "skills": [
+        "core-spotlight-llm-search",
+        "foundation-models"
+      ],
+      "source_root": "https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool",
+      "status": "fetched",
+      "tags": [
+        "core-spotlight",
+        "llm-grounding",
+        "search-tool"
+      ],
+      "title": "Core Spotlight LLM search tool",
+      "topic_url_count": 0
+    },
+    {
+      "crawl_urls": [
+        "https://developer.apple.com/tutorials/data/documentation/corespotlight/making-your-indexed-content-available-to-foundation-models.json"
+      ],
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/corespotlight/making-your-indexed-content-available-to-foundation-models.json",
+      "error_count": 0,
+      "fetched_count": 1,
+      "skills": [
+        "core-spotlight-llm-search",
+        "foundation-models"
+      ],
+      "source_root": "https://developer.apple.com/documentation/CoreSpotlight/making-your-indexed-content-available-to-foundation-models",
+      "status": "fetched",
+      "tags": [
+        "core-spotlight",
+        "indexed-content",
+        "foundation-models"
+      ],
+      "title": "Core Spotlight Foundation Models grounding",
+      "topic_url_count": 0
+    },
+    {
+      "crawl_urls": [
+        "https://developer.apple.com/tutorials/data/documentation/imageplayground.json",
+        "https://developer.apple.com/tutorials/data/documentation/imageplayground/imagecreator.json",
+        "https://developer.apple.com/tutorials/data/documentation/imageplayground/imageplaygroundstyle.json",
+        "https://developer.apple.com/tutorials/data/documentation/imageplayground/imageplaygroundoptions.json",
+        "https://developer.apple.com/tutorials/data/documentation/imageplayground/imageplaygroundconcept.json",
+        "https://developer.apple.com/tutorials/data/documentation/imageplayground/imageplaygroundviewcontroller.json"
+      ],
+      "endpoint": "https://developer.apple.com/tutorials/data/documentation/imageplayground.json",
+      "error_count": 0,
+      "fetched_count": 6,
+      "skills": [
+        "image-playground",
+        "apple-ai-media-vision"
+      ],
+      "source_root": "https://developer.apple.com/documentation/imageplayground",
+      "status": "fetched",
+      "tags": [
+        "image-generation",
+        "media-workflows"
+      ],
+      "title": "Image Playground",
+      "topic_url_count": 6
+    },
+    {
+      "crawl_urls": [
+        "https://apple.github.io/coreai-torch/main/"
+      ],
+      "endpoint": "https://apple.github.io/coreai-torch/main/",
+      "error_count": 0,
+      "fetched_count": 1,
+      "skills": [
+        "core-ai"
+      ],
+      "source_root": "https://apple.github.io/coreai-torch/main/",
+      "status": "fetched",
+      "tags": [
+        "torch",
+        "model-authoring",
+        "optimization"
+      ],
+      "title": "Core AI Torch",
+      "topic_url_count": 0
+    },
+    {
+      "crawl_urls": [
+        "https://apple.github.io/coreai-optimization/"
+      ],
+      "endpoint": "https://apple.github.io/coreai-optimization/",
+      "error_count": 0,
+      "fetched_count": 1,
+      "skills": [
+        "core-ai",
+        "apple-ai-performance-debugging"
+      ],
+      "source_root": "https://apple.github.io/coreai-optimization/",
+      "status": "fetched",
+      "tags": [
+        "optimization",
+        "aot-compile",
+        "caching",
+        "debugging"
+      ],
+      "title": "Core AI Optimization",
+      "topic_url_count": 0
+    },
+    {
+      "crawl_urls": [
+        "https://github.com/apple/coreai-models"
+      ],
+      "endpoint": "https://github.com/apple/coreai-models",
+      "error_count": 0,
+      "fetched_count": 1,
+      "skills": [
+        "core-ai"
+      ],
+      "source_root": "https://github.com/apple/coreai-models",
+      "status": "fetched",
+      "tags": [
+        "sample-repo",
+        "models",
+        "recipes"
+      ],
+      "title": "Core AI Models",
+      "topic_url_count": 0
+    },
+    {
+      "crawl_urls": [
+        "https://github.com/ml-explore/mlx-swift-lm"
+      ],
+      "endpoint": "https://github.com/ml-explore/mlx-swift-lm",
+      "error_count": 0,
+      "fetched_count": 1,
+      "skills": [
+        "foundation-models",
+        "core-ai"
+      ],
+      "source_root": "https://github.com/ml-explore/mlx-swift-lm",
+      "status": "fetched",
+      "tags": [
+        "sample-repo",
+        "provider",
+        "mlx"
+      ],
+      "title": "MLX Swift LM",
+      "topic_url_count": 0
+    }
+  ],
+  "status": "generated",
+  "status_counts": {
+    "error": 0,
+    "fetched": 19,
+    "seeded": 0
+  }
+}

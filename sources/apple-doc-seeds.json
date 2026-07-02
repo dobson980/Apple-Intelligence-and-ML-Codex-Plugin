@@ -110,7 +110,7 @@
       "title": "Image Playground",
       "url": "https://developer.apple.com/documentation/imageplayground",
       "endpoint": "https://developer.apple.com/tutorials/data/documentation/imageplayground.json",
-      "skills": ["apple-ai-media-vision"],
+      "skills": ["image-playground", "apple-ai-media-vision"],
       "tags": ["image-generation", "media-workflows"]
     },
     {

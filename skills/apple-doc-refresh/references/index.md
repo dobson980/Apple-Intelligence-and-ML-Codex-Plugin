@@ -6,6 +6,15 @@ This reference is generated from public metadata, source links, hashes, and orig
 
 - No generated source families are assigned yet; run `$apple-doc-refresh`.
 
+## Refresh Source Surfaces
+
+- `sources/apple-doc-seeds.json` owns public source roots, endpoints, skill ownership, and tags.
+- `sources/wwdc-sources.json` owns public-safe WWDC file and session indexing.
+- `sources/skill-playbooks/` owns generated workflow, verification, and anti-pattern guidance.
+- `schemas/` owns source, topic, coverage, WWDC, and skill manifest contracts.
+- `generated/source-graph.json`, `generated/apple-ai-ml-topic-index.jsonl`, `generated/apple-ai-ml-availability.jsonl`, `generated/wwdc-extraction-index.jsonl`, `generated/extraction-coverage.json`, and `generated/source-quality-report.md` are the refresh outputs to inspect.
+- This skill is process-backed rather than assigned to one Apple API root; use the repo-local surfaces above as its source evidence.
+
 ## Implementation Playbook
 
 ### Treat seeds as the reviewed source boundary

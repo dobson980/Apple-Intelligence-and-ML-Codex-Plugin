@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:codex-plugin:apple-intelligence-ml:schema:wwdc-sources",
+  "title": "WWDC Source Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["corpus_path", "file_count", "files", "sessions", "source_path_env"],
+  "properties": {
+    "corpus_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_path_env": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]+$"
+    },
+    "file_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "files": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/file" }
+    },
+    "sessions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/session" }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "language",
+        "normalized_name",
+        "original_name",
+        "path",
+        "relative_path",
+        "session_path",
+        "session_title"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["transcript-summary", "code", "sample-code", "resources", "metadata", "support"]
+        },
+        "language": {
+          "type": "string",
+          "enum": ["markdown", "swift", "python", "text", "json", "other"]
+        },
+        "normalized_name": { "type": "string", "minLength": 1 },
+        "original_name": { "type": "string", "minLength": 1 },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "not": { "pattern": "^/" }
+        },
+        "relative_path": {
+          "type": "string",
+          "minLength": 1,
+          "not": { "pattern": "^/" }
+        },
+        "session_path": { "type": "string", "minLength": 1 },
+        "session_title": { "type": "string", "minLength": 1 }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "original_title",
+        "path",
+        "owning_skill",
+        "secondary_skills",
+        "tags",
+        "resource_urls",
+        "transcript_summary",
+        "example_language",
+        "example_files",
+        "file_count"
+      ],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "original_title": { "type": "string", "minLength": 1 },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "not": { "pattern": "^/" }
+        },
+        "owning_skill": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "secondary_skills": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "resource_urls": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        },
+        "transcript_summary": {
+          "type": "string",
+          "minLength": 30
+        },
+        "example_language": { "type": "string", "minLength": 1 },
+        "example_files": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "file_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "semantic_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 30
+        }
+      }
+    }
+  }
+}

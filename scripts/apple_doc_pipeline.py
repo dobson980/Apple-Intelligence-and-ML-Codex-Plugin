@@ -153,6 +153,18 @@ SKILLS: list[dict[str, Any]] = [
         ],
     },
     {
+        "slug": "image-playground",
+        "display": "Image Playground",
+        "short": "Build user-mediated Image Playground flows",
+        "description": "Image Playground workflows for user-mediated image creation, concepts, source-image consent, SwiftUI sheets, view controllers, generated media provenance, availability, and export review.",
+        "color": "#DB2777",
+        "focus": [
+            "Keep image creation explicit, user-mediated, and reviewable before generated media leaves the app.",
+            "Track source concepts, source-image consent, generation state, and exported output as separate provenance fields.",
+            "Verify platform availability and cancellation or unavailable-device behavior before committing UI contracts.",
+        ],
+    },
+    {
         "slug": "core-spotlight-llm-search",
         "display": "Core Spotlight LLM Search",
         "short": "Ground Foundation Models with Core Spotlight",
@@ -393,6 +405,8 @@ def source_family_for_url(url: str) -> str:
     parsed = urllib.parse.urlparse(url)
     host = parsed.netloc.lower()
     path = parsed.path.lower()
+    if host == "developer.apple.com" and path.startswith("/videos/"):
+        return "wwdc"
     if host == "developer.apple.com":
         return "apple-docc"
     if host == "apple.github.io" and path.startswith("/python-apple-fm-sdk"):
@@ -408,6 +422,23 @@ def source_family_for_url(url: str) -> str:
     return host or "unknown"
 
 
+def source_root_key(url: str) -> str:
+    parsed = urllib.parse.urlparse(url)
+    normalized = parsed._replace(query="", fragment="", path=parsed.path.rstrip("/").lower()).geturl()
+    return normalized.rstrip("/")
+
+
+def row_crawl_endpoints(row: dict[str, Any], crawl_urls: set[str]) -> set[str]:
+    endpoints = {str(item) for item in row.get("crawl_endpoints", []) if isinstance(item, str)}
+    matched = endpoints & crawl_urls
+    if matched:
+        return matched
+    derived = endpoint_for_doc_url(str(row.get("source_url", "")))
+    if derived and derived in crawl_urls:
+        return {derived}
+    return set()
+
+
 def should_include_ref_url(ref_url: str, seed: dict[str, Any]) -> bool:
     ref_path = urllib.parse.urlparse(ref_url).path.rstrip("/").lower()
     seed_path = urllib.parse.urlparse(seed["url"]).path.rstrip("/").lower()
@@ -420,7 +451,7 @@ def should_include_ref_url(ref_url: str, seed: dict[str, Any]) -> bool:
     return ref_path == seed_path or ref_path.startswith(seed_path + "/")
 
 
-def parse_docc_cache(path: Path, seed: dict[str, Any]) -> list[dict[str, Any]]:
+def parse_docc_cache(path: Path, seed: dict[str, Any], crawl_endpoint: str | None = None) -> list[dict[str, Any]]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
@@ -429,10 +460,13 @@ def parse_docc_cache(path: Path, seed: dict[str, Any]) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     seed_skill = primary_skill(seed)
     seed_tags = list(seed.get("tags", []))
-    root_url = seed["url"]
+    root_url = absolute_doc_url(str(data.get("url", ""))) or seed["url"]
     root_title = data.get("metadata", {}).get("title") or seed["title"]
     root_kind = data.get("metadata", {}).get("role") or "root"
-    rows.append(topic_row(root_url, root_title, root_kind, seed_skill, seed.get("skills", []), seed_tags, data))
+    root_row = topic_row(root_url, root_title, root_kind, seed_skill, seed.get("skills", []), seed_tags, data)
+    if crawl_endpoint:
+        root_row["crawl_endpoints"] = [crawl_endpoint]
+    rows.append(root_row)
 
     refs = data.get("references", {})
     if not isinstance(refs, dict):
@@ -449,6 +483,8 @@ def parse_docc_cache(path: Path, seed: dict[str, Any]) -> list[dict[str, Any]]:
         kind = str(ref.get("kind") or ref.get("role") or "symbol")
         row = topic_row(ref_url, title, kind, seed_skill, seed.get("skills", []), seed_tags, ref)
         row["source_identifier"] = identifier
+        if crawl_endpoint:
+            row["crawl_endpoints"] = [crawl_endpoint]
         sig = signature_from_reference(ref)
         if sig:
             row["api_signatures"] = [sig]
@@ -574,11 +610,21 @@ def crawl() -> dict[str, Any]:
 
 def normalize() -> list[dict[str, Any]]:
     seeds = read_json(SEEDS_PATH)
+    discovered = read_json(DISCOVERED_PATH) if DISCOVERED_PATH.exists() else {"roots": []}
+    crawl_urls_by_seed = {
+        root.get("seed", {}).get("url"): list(root.get("crawl_urls", []))
+        for root in discovered.get("roots", [])
+        if isinstance(root, dict)
+    }
     rows: list[dict[str, Any]] = []
     for seed in seeds["roots"]:
-        cache_path = RAW_CACHE / cache_name(seed["endpoint"])
-        if cache_path.exists() and cache_path.suffix == ".json":
-            rows.extend(parse_docc_cache(cache_path, seed))
+        seed_rows: list[dict[str, Any]] = []
+        for endpoint in crawl_urls_by_seed.get(seed["url"], [seed["endpoint"]]):
+            cache_path = RAW_CACHE / cache_name(str(endpoint))
+            if cache_path.exists() and cache_path.suffix == ".json":
+                seed_rows.extend(parse_docc_cache(cache_path, seed, str(endpoint)))
+        if seed_rows:
+            rows.extend(seed_rows)
         else:
             rows.append(topic_row(seed["url"], seed["title"], "root", primary_skill(seed), seed.get("skills", []), seed.get("tags", []), seed))
 
@@ -625,6 +671,9 @@ def dedupe_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
             existing["secondary_skills"] = sorted(merged_secondaries)
             existing["tags"] = sorted(set(existing.get("tags", [])) | set(row.get("tags", [])))
             existing["api_signatures"] = sorted(set(existing.get("api_signatures", [])) | set(row.get("api_signatures", [])))
+            merged_crawl_endpoints = set(existing.get("crawl_endpoints", [])) | set(row.get("crawl_endpoints", []))
+            if merged_crawl_endpoints:
+                existing["crawl_endpoints"] = sorted(merged_crawl_endpoints)
             LAST_DEDUPE_SUPPRESSED.append({"source_url": url, "kept_skill": existing["skill"], "suppressed_skill": row["skill"]})
             continue
         base = row["canonical_id"]
@@ -955,6 +1004,7 @@ def public_safety_audit() -> dict[str, Any]:
 
 def generate_reports(rows: list[dict[str, Any]], crawl_result: dict[str, Any]) -> None:
     seeds = read_json(SEEDS_PATH)
+    wwdc = load_or_build_wwdc_sources()
     skill_counts: dict[str, int] = defaultdict(int)
     for row in rows:
         skill_counts[row["skill"]] += 1
@@ -1018,6 +1068,284 @@ def generate_reports(rows: list[dict[str, Any]], crawl_result: dict[str, Any]) -
         "- New or removed topic candidates: review `generated/apple-ai-ml-topic-index.jsonl` diff.",
     ]
     write_text(REPO_ROOT / "generated" / "freshness-diff.md", "\n".join(freshness_lines))
+    write_fact_surfaces(rows, crawl_result, seeds, wwdc)
+
+
+def write_fact_surfaces(rows: list[dict[str, Any]], crawl_result: dict[str, Any], seeds: dict[str, Any], wwdc: dict[str, Any]) -> None:
+    discovered = read_json(DISCOVERED_PATH) if DISCOVERED_PATH.exists() else {"roots": [], "errors": []}
+    write_source_graph(discovered, crawl_result, seeds)
+    write_availability_surface(rows)
+    write_wwdc_extraction_index(wwdc)
+    coverage = extraction_coverage(rows, crawl_result, seeds, discovered)
+    write_json(REPO_ROOT / "generated" / "extraction-coverage.json", coverage)
+    write_source_quality_report(rows, crawl_result, coverage)
+
+
+def write_source_graph(discovered: dict[str, Any], crawl_result: dict[str, Any], seeds: dict[str, Any]) -> None:
+    fetched_urls = {item.get("url") for item in crawl_result.get("fetched", []) if isinstance(item, dict)}
+    error_urls = {item.get("url") for item in crawl_result.get("errors", []) if isinstance(item, dict)}
+    roots: list[dict[str, Any]] = []
+    for root in discovered.get("roots", []):
+        seed = root.get("seed", {})
+        crawl_urls = list(root.get("crawl_urls", []))
+        root_errors = [error for error in crawl_result.get("errors", []) if error.get("url") in crawl_urls]
+        roots.append(
+            {
+                "title": seed.get("title"),
+                "source_root": seed.get("url"),
+                "endpoint": seed.get("endpoint"),
+                "skills": seed.get("skills", []),
+                "tags": seed.get("tags", []),
+                "crawl_urls": crawl_urls,
+                "topic_url_count": len(root.get("topic_urls", [])),
+                "fetched_count": sum(1 for url in crawl_urls if url in fetched_urls),
+                "error_count": len(root_errors),
+                "status": "error" if root_errors else "fetched",
+            }
+        )
+    if not roots:
+        roots = [
+            {
+                "title": seed.get("title"),
+                "source_root": seed.get("url"),
+                "endpoint": seed.get("endpoint"),
+                "skills": seed.get("skills", []),
+                "tags": seed.get("tags", []),
+                "crawl_urls": [seed.get("endpoint")],
+                "topic_url_count": 0,
+                "fetched_count": 1 if seed.get("endpoint") in fetched_urls else 0,
+                "error_count": 1 if seed.get("endpoint") in error_urls else 0,
+                "status": "error" if seed.get("endpoint") in error_urls else "seeded",
+            }
+            for seed in seeds.get("roots", [])
+        ]
+    status_counts = Counter(root["status"] for root in roots)
+    for status in ["fetched", "seeded", "error"]:
+        status_counts.setdefault(status, 0)
+    write_json(
+        REPO_ROOT / "generated" / "source-graph.json",
+        {
+            "generated_at": now_iso(),
+            "status": "generated" if not crawl_result.get("errors") else "partial",
+            "root_count": len(roots),
+            "crawl_url_count": int(crawl_result.get("crawl_url_count", 0)),
+            "fetched_count": len(crawl_result.get("fetched", [])),
+            "error_count": len(crawl_result.get("errors", [])),
+            "status_counts": dict(status_counts),
+            "roots": roots,
+            "errors": [
+                {"source_url": item.get("url", ""), "error": item.get("error", "")}
+                for item in crawl_result.get("errors", [])[:50]
+            ],
+            "exclusions": [
+                {
+                    "path": ".cache/apple-docs/raw",
+                    "reason": "raw downloaded source material is intentionally ignored and not public-repo-safe",
+                }
+            ],
+            "raw_cache_committed": False,
+        },
+    )
+
+
+def write_availability_surface(rows: list[dict[str, Any]]) -> None:
+    path = REPO_ROOT / "generated" / "apple-ai-ml-availability.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as handle:
+        for row in rows:
+            handle.write(json.dumps(availability_surface_row(row), sort_keys=True, ensure_ascii=True) + "\n")
+
+
+def availability_surface_row(row: dict[str, Any]) -> dict[str, Any]:
+    availability = row.get("availability") or "Verify platform and OS availability in the linked source before implementation."
+    return {
+        "canonical_id": row["canonical_id"],
+        "title": row["title"],
+        "source_url": row["source_url"],
+        "source_family": row["source_family"],
+        "skill": row["skill"],
+        "secondary_skills": row.get("secondary_skills", []),
+        "availability": availability,
+        "availability_status": "metadata-present" if "metadata present" in availability.lower() else "verify-source",
+        "semantic_hash": row["semantic_hash"],
+        "public_safe": True,
+    }
+
+
+def write_wwdc_extraction_index(wwdc: dict[str, Any]) -> None:
+    path = REPO_ROOT / "generated" / "wwdc-extraction-index.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as handle:
+        for session in wwdc.get("sessions", []):
+            handle.write(json.dumps(wwdc_extraction_row(session), sort_keys=True, ensure_ascii=True) + "\n")
+
+
+def wwdc_extraction_digest_fields(source: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "title": source.get("title"),
+        "owning_skill": source.get("owning_skill"),
+        "secondary_skills": source.get("secondary_skills", []),
+        "tags": source.get("tags", []),
+        "resource_urls": source.get("resource_urls", [])[:8],
+        "example_language": source.get("example_language", "none"),
+        "file_count": source.get("file_count", 0),
+        "source_family": "wwdc",
+    }
+
+
+def wwdc_extraction_row(session: dict[str, Any]) -> dict[str, Any]:
+    row = wwdc_extraction_digest_fields(session)
+    row["digest_hash"] = sha256_text(json.dumps(row, sort_keys=True, ensure_ascii=True))
+    row["public_safe"] = True
+    return row
+
+
+def extraction_coverage(
+    rows: list[dict[str, Any]],
+    crawl_result: dict[str, Any],
+    seeds: dict[str, Any],
+    discovered: dict[str, Any],
+) -> dict[str, Any]:
+    rows_by_root: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    seed_pairs = sorted(
+        [(seed, source_root_key(seed["url"])) for seed in seeds.get("roots", [])],
+        key=lambda pair: len(pair[1]),
+        reverse=True,
+    )
+    for row in rows:
+        row_key = source_root_key(row["source_url"])
+        for seed, seed_key in seed_pairs:
+            if row_key == seed_key or row_key.startswith(seed_key + "/"):
+                rows_by_root[seed["url"]].append(row)
+                break
+    crawl_errors = {item.get("url"): item.get("error", "") for item in crawl_result.get("errors", []) if isinstance(item, dict)}
+    discovered_by_root = {
+        root.get("seed", {}).get("url"): root
+        for root in discovered.get("roots", [])
+        if isinstance(root, dict)
+    }
+    source_roots: list[dict[str, Any]] = []
+    missing_roots: list[str] = []
+    error_roots: list[dict[str, str]] = []
+    partial_roots: list[dict[str, Any]] = []
+    for seed in seeds.get("roots", []):
+        seed_url = seed["url"]
+        root = discovered_by_root.get(seed_url, {})
+        crawl_urls = [str(url) for url in root.get("crawl_urls", [seed.get("endpoint")]) if url]
+        crawl_url_set = set(crawl_urls)
+        errors = [{"source_url": url, "error": crawl_errors[url]} for url in crawl_urls if url in crawl_errors]
+        root_rows = rows_by_root.get(seed_url, [])
+        parsed_topic_rows = len(root_rows)
+        parsed_crawl_urls = set()
+        for row in root_rows:
+            parsed_crawl_urls.update(row_crawl_endpoints(row, crawl_url_set))
+        if not parsed_crawl_urls and parsed_topic_rows > 0 and len(crawl_urls) == 1:
+            parsed_crawl_urls.add(crawl_urls[0])
+        parsed_count = len(parsed_crawl_urls)
+        discovered_count = len(crawl_urls)
+        if parsed_topic_rows == 0:
+            missing_roots.append(seed_url)
+        if errors:
+            error_roots.extend(errors)
+        if parsed_count < discovered_count:
+            missing_crawl_urls = sorted(crawl_url_set - parsed_crawl_urls)
+            partial_roots.append(
+                {
+                    "title": seed["title"],
+                    "source_root": seed_url,
+                    "discovered": discovered_count,
+                    "parsed": parsed_count,
+                    "parsed_topic_rows": parsed_topic_rows,
+                    "missing_count": discovered_count - parsed_count,
+                    "missing_crawl_url_count": len(missing_crawl_urls),
+                    "missing_crawl_urls": missing_crawl_urls[:20],
+                    "reason": "discovered crawl URLs exceed parsed public-safe crawl URLs",
+                }
+            )
+        source_roots.append(
+            {
+                "title": seed["title"],
+                "source_root": seed_url,
+                "expected": 1,
+                "discovered": discovered_count,
+                "parsed": parsed_count,
+                "parsed_topic_rows": parsed_topic_rows,
+                "missing": parsed_topic_rows == 0,
+                "partial": parsed_count < discovered_count,
+                "errors": errors,
+                "skills": seed.get("skills", []),
+            }
+        )
+    known_limitations = [
+        (
+            f"{root['title']} has {root['discovered']} discovered crawl URLs but "
+            f"{root['parsed']} parsed crawl URLs in this extraction pass."
+        )
+        for root in partial_roots
+    ]
+    return {
+        "generated_at": now_iso(),
+        "status": "pass" if not missing_roots and not error_roots and not partial_roots else "partial",
+        "expected_root_count": len(seeds.get("roots", [])),
+        "discovered_root_count": len(discovered.get("roots", [])) or len(seeds.get("roots", [])),
+        "parsed_topic_count": len(rows),
+        "missing_roots": missing_roots,
+        "error_roots": error_roots,
+        "partial_roots": partial_roots,
+        "known_limitations": known_limitations,
+        "source_roots": source_roots,
+    }
+
+
+def write_source_quality_report(rows: list[dict[str, Any]], crawl_result: dict[str, Any], coverage: dict[str, Any]) -> None:
+    audit = public_safety_audit()
+    missing_availability = [
+        row for row in rows
+        if row.get("availability") == "Verify platform and OS availability in the linked source before implementation."
+    ]
+    lines = [
+        "# Source Quality Report",
+        "",
+        f"Generated: {now_iso()}",
+        "",
+        f"Public-safety status: {audit['status']}",
+        f"Topic rows: {len(rows)}",
+        f"Crawl errors: {len(crawl_result.get('errors', []))}",
+        f"Coverage status: {coverage['status']}",
+        "",
+        "## Missing Availability",
+        "",
+        f"- Rows needing source verification: {len(missing_availability)}",
+        *[
+            f"- [{row['title']}]({row['source_url']}) -> `{row['skill']}`"
+            for row in missing_availability[:12]
+        ],
+        "",
+        "## Stale Or Partial Coverage",
+        "",
+        f"- Missing roots: {len(coverage.get('missing_roots', []))}",
+        f"- Error roots: {len(coverage.get('error_roots', []))}",
+        f"- Partial roots: {len(coverage.get('partial_roots', []))}",
+        *[
+            f"- Partial: {root['title']} parsed {root['parsed']} of {root['discovered']} discovered crawl URLs."
+            for root in coverage.get("partial_roots", [])[:12]
+        ],
+        "",
+        "## Known Limitations",
+        "",
+        *[
+            f"- {item}"
+            for item in coverage.get("known_limitations", ["No known extraction limitations recorded."])
+        ],
+        "",
+        "- Freshness remains a review prompt; rerun the stable pipeline before relying on beta API names.",
+        "",
+        "## Public-Safety Status",
+        "",
+        "- Raw DocC JSON, raw WWDC transcript text, Apple images, copied sample blocks, and secrets are excluded by validation.",
+        "- Generated fact surfaces contain URLs, hashes, counts, ownership, availability notes, and original summaries only.",
+    ]
+    write_text(REPO_ROOT / "generated" / "source-quality-report.md", "\n".join(lines))
 
 
 def find_duplicates(values: Any) -> set[str]:
@@ -1142,6 +1470,7 @@ def skill_reference_markdown(
     sessions: list[dict[str, Any]],
 ) -> str:
     source_families = Counter(row["source_family"] for row in rows)
+    refresh_skill = skill["slug"] == "apple-doc-refresh"
     lines = [
         f"# {skill['display']} Reference",
         "",
@@ -1154,6 +1483,20 @@ def skill_reference_markdown(
         lines.extend(f"- `{family}`: {count} assigned topics" for family, count in sorted(source_families.items()))
     else:
         lines.append("- No generated source families are assigned yet; run `$apple-doc-refresh`.")
+    if refresh_skill:
+        lines.extend(
+            [
+                "",
+                "## Refresh Source Surfaces",
+                "",
+                "- `sources/apple-doc-seeds.json` owns public source roots, endpoints, skill ownership, and tags.",
+                "- `sources/wwdc-sources.json` owns public-safe WWDC file and session indexing.",
+                "- `sources/skill-playbooks/` owns generated workflow, verification, and anti-pattern guidance.",
+                "- `schemas/` owns source, topic, coverage, WWDC, and skill manifest contracts.",
+                "- `generated/source-graph.json`, `generated/apple-ai-ml-topic-index.jsonl`, `generated/apple-ai-ml-availability.jsonl`, `generated/wwdc-extraction-index.jsonl`, `generated/extraction-coverage.json`, and `generated/source-quality-report.md` are the refresh outputs to inspect.",
+                "- This skill is process-backed rather than assigned to one Apple API root; use the repo-local surfaces above as its source evidence.",
+            ]
+        )
     lines.extend(["", "## Implementation Playbook", ""])
     for pattern in playbook.get("implementation_patterns", []):
         lines.append(f"### {pattern['title']}")
@@ -1169,10 +1512,16 @@ def skill_reference_markdown(
     lines.extend(["", "## Source Reading Checklist", ""])
     lines.extend(f"- {item}" for item in playbook.get("required_source_reading", []))
     lines.extend(["", "## Source Topics", ""])
+    if rows:
+        lines.append("- Full topic index: `generated/apple-ai-ml-topic-index.jsonl`; full availability surface: `generated/apple-ai-ml-availability.jsonl`.")
+        if len(rows) > 18:
+            lines.append(f"- Showing 18 of {len(rows)} assigned topic rows. Use the full generated index for exhaustive source selection.")
+        lines.append("")
     for row in rows[:18]:
         signatures = "; ".join(row.get("api_signatures", [])[:2])
         signature_text = f" Signatures: `{signatures}`." if signatures else ""
-        lines.append(f"- [{row['title']}]({row['source_url']}) - {row['summary']} Hash: `{row['semantic_hash'][:12]}`.{signature_text}")
+        availability = row.get("availability") or "Verify platform and OS availability in the linked source before implementation."
+        lines.append(f"- [{row['title']}]({row['source_url']}) - {row['summary']} Availability: {availability} Hash: `{row['semantic_hash'][:12]}`.{signature_text}")
     if not rows:
         lines.append("- No generated source topics are assigned yet; run `$apple-doc-refresh`.")
     lines.extend(["", "## WWDC Corpus Notes", ""])
@@ -1181,7 +1530,8 @@ def skill_reference_markdown(
         link = urls[0] if urls else ""
         prefix = f"[{session['title']}]({link})" if link else session["title"]
         file_note = f" Files indexed: {session.get('file_count', 0)}."
-        lines.append(f"- {prefix} - {session['transcript_summary']} Example language: `{session['example_language']}`.{file_note}")
+        digest = wwdc_extraction_row(session)["digest_hash"][:12]
+        lines.append(f"- {prefix} - {session['transcript_summary']} Source family: `wwdc`. Digest: `{digest}`. Example language: `{session['example_language']}`.{file_note}")
     if not sessions:
         lines.append("- No local WWDC sessions are assigned to this skill.")
     lines.extend(
@@ -1217,6 +1567,140 @@ def write_wwdc_index(wwdc: dict[str, Any]) -> None:
     write_text(REPO_ROOT / "references" / "wwdc-index.md", "\n".join(lines))
 
 
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        if not line.strip():
+            continue
+        try:
+            value = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"{path.relative_to(REPO_ROOT)}:{line_number}: invalid JSONL: {exc}") from exc
+        if not isinstance(value, dict):
+            raise ValueError(f"{path.relative_to(REPO_ROOT)}:{line_number}: JSONL row must be an object")
+        rows.append(value)
+    return rows
+
+
+def validate_source_graph_surface(seeds: dict[str, Any], manifest: dict[str, Any]) -> list[str]:
+    graph = read_json(REPO_ROOT / "generated" / "source-graph.json")
+    errors: list[str] = []
+    seed_roots = {root["url"]: root for root in seeds.get("roots", [])}
+    graph_roots = {root.get("source_root"): root for root in graph.get("roots", []) if isinstance(root, dict)}
+    if graph.get("root_count") != len(seed_roots) or set(graph_roots) != set(seed_roots):
+        errors.append("root set/count does not match current seed roots")
+    for seed_url, seed in seed_roots.items():
+        graph_root = graph_roots.get(seed_url)
+        if not graph_root:
+            continue
+        if graph_root.get("skills") != seed.get("skills", []):
+            errors.append(f"{seed.get('title', seed_url)} ownership does not match current seeds")
+        if seed.get("title") == "Image Playground" and graph_root.get("skills", [])[:2] != ["image-playground", "apple-ai-media-vision"]:
+            errors.append("Image Playground ownership is stale")
+    if graph.get("crawl_url_count") != manifest.get("crawl_url_count"):
+        errors.append("crawl_url_count does not match crawl manifest")
+    if graph.get("fetched_count") != manifest.get("fetched_count"):
+        errors.append("fetched_count does not match crawl manifest")
+    if graph.get("error_count") != manifest.get("error_count"):
+        errors.append("error_count does not match crawl manifest")
+    if graph.get("raw_cache_committed") is not False:
+        errors.append("raw_cache_committed must be false")
+    return errors
+
+
+def validate_availability_surface(topic_rows: list[dict[str, Any]]) -> list[str]:
+    availability_rows = read_jsonl(REPO_ROOT / "generated" / "apple-ai-ml-availability.jsonl")
+    expected_rows = [availability_surface_row(row) for row in topic_rows]
+    expected_by_id = {row["canonical_id"]: row for row in expected_rows}
+    actual_by_id = {row.get("canonical_id"): row for row in availability_rows}
+    topic_ids = [row.get("canonical_id") for row in expected_rows]
+    availability_ids = [row.get("canonical_id") for row in availability_rows]
+    errors: list[str] = []
+    if len(availability_rows) != len(expected_rows) or set(availability_ids) != set(topic_ids):
+        errors.append("canonical IDs/count do not match topic index")
+    for row in availability_rows:
+        canonical_id = str(row.get("canonical_id", "<unknown>"))
+        expected = expected_by_id.get(row.get("canonical_id"))
+        if not expected:
+            continue
+        if row != expected:
+            changed = sorted(key for key in set(row) | set(expected) if row.get(key) != expected.get(key))
+            errors.append(f"{canonical_id} does not match topic index fields: {', '.join(changed)}")
+    for canonical_id, row in actual_by_id.items():
+        if row.get("public_safe") is not True:
+            errors.append(f"{canonical_id or '<unknown>'} is not marked public_safe")
+        if not row.get("availability"):
+            errors.append(f"{canonical_id or '<unknown>'} is missing availability")
+        if not row.get("semantic_hash") or not re.fullmatch(r"[0-9a-f]{64}", str(row.get("semantic_hash"))):
+            errors.append(f"{canonical_id or '<unknown>'} has invalid semantic_hash")
+    return errors
+
+
+def wwdc_digest_for_row(row: dict[str, Any]) -> str:
+    digest = wwdc_extraction_digest_fields(row)
+    return sha256_text(json.dumps(digest, sort_keys=True, ensure_ascii=True))
+
+
+def validate_wwdc_extraction_surface(wwdc: dict[str, Any]) -> list[str]:
+    rows = read_jsonl(REPO_ROOT / "generated" / "wwdc-extraction-index.jsonl")
+    expected_rows = [wwdc_extraction_row(session) for session in wwdc.get("sessions", [])]
+    errors: list[str] = []
+    if len(rows) != len(expected_rows):
+        errors.append("row count does not match WWDC sessions")
+    for index, row in enumerate(rows):
+        title = str(row.get("title", "<unknown>"))
+        expected = expected_rows[index] if index < len(expected_rows) else None
+        if expected and row != expected:
+            changed = sorted(key for key in set(row) | set(expected) if row.get(key) != expected.get(key))
+            errors.append(f"row {index} does not match WWDC manifest fields: {', '.join(changed)}")
+        if row.get("public_safe") is not True:
+            errors.append(f"{title} is not marked public_safe")
+        digest_hash = str(row.get("digest_hash", ""))
+        if not re.fullmatch(r"[0-9a-f]{64}", digest_hash) or digest_hash != wwdc_digest_for_row(row):
+            errors.append(f"{title} has invalid digest_hash")
+        if "transcript" in json.dumps(row, sort_keys=True).lower():
+            errors.append(f"{title} includes transcript-like content")
+    return errors
+
+
+def validate_extraction_coverage_surface(coverage: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    low_coverage = [
+        root for root in coverage.get("source_roots", [])
+        if int(root.get("discovered", 0)) > 1 and int(root.get("parsed", 0)) < int(root.get("discovered", 0))
+    ]
+    partial_roots = coverage.get("partial_roots", [])
+    known_limitations = coverage.get("known_limitations", [])
+    if coverage.get("status") == "pass" and low_coverage:
+        errors.append("status pass hides low-coverage roots")
+    elif coverage.get("status") == "partial":
+        if not partial_roots or not known_limitations:
+            errors.append("partial coverage must record partial_roots and known_limitations")
+    elif coverage.get("status") != "pass":
+        errors.append("coverage status must be pass or documented partial")
+    if coverage.get("missing_roots") or coverage.get("error_roots"):
+        errors.append("missing or error roots require a refresh before validation can pass")
+    return errors
+
+
+def validate_source_quality_report(coverage: dict[str, Any]) -> list[str]:
+    report = (REPO_ROOT / "generated" / "source-quality-report.md").read_text(encoding="utf-8")
+    errors: list[str] = []
+    expected_status = f"Coverage status: {coverage.get('status')}"
+    if "Public-safety status: pass" not in report or "## Missing Availability" not in report:
+        errors.append("public-safety or availability sections are missing")
+    if expected_status not in report:
+        errors.append("coverage status does not match extraction-coverage.json")
+    if coverage.get("status") == "partial":
+        for root in coverage.get("partial_roots", [])[:12]:
+            if str(root.get("title")) not in report:
+                errors.append(f"{root.get('title')} partial coverage is not reported")
+                break
+        if "## Known Limitations" not in report:
+            errors.append("known limitations section is missing")
+    return errors
+
+
 def validate() -> int:
     required = [
         REPO_ROOT / ".codex-plugin" / "plugin.json",
@@ -1225,6 +1709,11 @@ def validate() -> int:
         REPO_ROOT / "sources" / "wwdc-sources.json",
         REPO_ROOT / "generated" / "apple-ai-ml-topic-index.jsonl",
         REPO_ROOT / "generated" / "summary-copyright-audit.json",
+        REPO_ROOT / "generated" / "source-graph.json",
+        REPO_ROOT / "generated" / "apple-ai-ml-availability.jsonl",
+        REPO_ROOT / "generated" / "wwdc-extraction-index.jsonl",
+        REPO_ROOT / "generated" / "extraction-coverage.json",
+        REPO_ROOT / "generated" / "source-quality-report.md",
     ]
     missing = [str(path.relative_to(REPO_ROOT)) for path in required if not path.exists()]
     for skill in SKILLS:
@@ -1249,6 +1738,35 @@ def validate() -> int:
     manifest = read_json(REPO_ROOT / "generated" / "apple-doc-crawl-manifest.json")
     if manifest.get("status") != "generated" or manifest.get("error_count") != 0:
         print("Crawl manifest has required source errors", file=sys.stderr)
+        return 1
+    seeds = read_json(SEEDS_PATH)
+    source_graph_errors = validate_source_graph_surface(seeds, manifest)
+    if source_graph_errors:
+        print("Source graph is stale:", *source_graph_errors, sep="\n- ", file=sys.stderr)
+        return 1
+    try:
+        topic_rows = read_jsonl(REPO_ROOT / "generated" / "apple-ai-ml-topic-index.jsonl")
+        availability_errors = validate_availability_surface(topic_rows)
+    except ValueError as exc:
+        availability_errors = [str(exc)]
+    if availability_errors:
+        print("Availability surface is stale:", *availability_errors, sep="\n- ", file=sys.stderr)
+        return 1
+    try:
+        wwdc_errors = validate_wwdc_extraction_surface(wwdc)
+    except ValueError as exc:
+        wwdc_errors = [str(exc)]
+    if wwdc_errors:
+        print("WWDC extraction index is stale:", *wwdc_errors, sep="\n- ", file=sys.stderr)
+        return 1
+    coverage = read_json(REPO_ROOT / "generated" / "extraction-coverage.json")
+    coverage_errors = validate_extraction_coverage_surface(coverage)
+    if coverage_errors:
+        print("Extraction coverage is incomplete:", *coverage_errors, sep="\n- ", file=sys.stderr)
+        return 1
+    report_errors = validate_source_quality_report(coverage)
+    if report_errors:
+        print("Source quality report is incomplete:", *report_errors, sep="\n- ", file=sys.stderr)
         return 1
     audit = public_safety_audit()
     if audit.get("status") != "pass" or audit.get("forbidden_findings"):
@@ -1312,6 +1830,7 @@ def main(argv: list[str] | None = None) -> int:
         write_topic_index(rows)
         return 0
     if args.command == "generate":
+        discover()
         crawl_result = crawl()
         rows = normalize()
         write_topic_index(rows)

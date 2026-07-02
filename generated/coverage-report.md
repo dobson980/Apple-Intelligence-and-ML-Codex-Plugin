@@ -1,22 +1,23 @@
 # Coverage Report
 
-Generated: 2026-07-01T05:56:28Z
+Generated: 2026-07-02T02:57:26Z
 
 ## Topic Counts By Skill
 
-- `foundation-models`: 76 topics
-- `core-ai`: 24 topics
-- `core-ml`: 80 topics
+- `foundation-models`: 367 topics
+- `core-ai`: 136 topics
+- `core-ml`: 573 topics
 - `python-apple-fm-sdk`: 17 topics
-- `app-intents-apple-intelligence`: 41 topics
-- `visual-intelligence`: 25 topics
-- `evaluations`: 46 topics
-- `app-intents-testing`: 17 topics
-- `music-understanding`: 18 topics
-- `apple-ai-media-vision`: 28 topics
+- `app-intents-apple-intelligence`: 346 topics
+- `visual-intelligence`: 266 topics
+- `evaluations`: 188 topics
+- `app-intents-testing`: 87 topics
+- `music-understanding`: 67 topics
+- `apple-ai-media-vision`: 129 topics
+- `image-playground`: 52 topics
 - `core-spotlight-llm-search`: 2 topics
-- `apple-ai-safety-security`: 56 topics
-- `apple-ai-performance-debugging`: 75 topics
+- `apple-ai-safety-security`: 347 topics
+- `apple-ai-performance-debugging`: 478 topics
 - `apple-doc-refresh`: 0 topics
 
 ## Source Roots
@@ -35,7 +36,7 @@ Generated: 2026-07-01T05:56:28Z
 - Vision image understanding: https://developer.apple.com/documentation/vision/understanding-images-and-video -> apple-ai-media-vision, visual-intelligence
 - Core Spotlight LLM search tool: https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool -> core-spotlight-llm-search, foundation-models
 - Core Spotlight Foundation Models grounding: https://developer.apple.com/documentation/CoreSpotlight/making-your-indexed-content-available-to-foundation-models -> core-spotlight-llm-search, foundation-models
-- Image Playground: https://developer.apple.com/documentation/imageplayground -> apple-ai-media-vision
+- Image Playground: https://developer.apple.com/documentation/imageplayground -> image-playground, apple-ai-media-vision
 - Core AI Torch: https://apple.github.io/coreai-torch/main/ -> core-ai
 - Core AI Optimization: https://apple.github.io/coreai-optimization/ -> core-ai, apple-ai-performance-debugging
 - Core AI Models: https://github.com/apple/coreai-models -> core-ai
