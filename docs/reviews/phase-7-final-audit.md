@@ -1,5 +1,7 @@
 # Phase 7 Final Audit
 
+> Superseded by `docs/reviews/final-release-audit.md` for current release readiness. This file remains as the historical Phase 7 audit snapshot.
+
 > **Type:** Final implementation audit
 > **For:** Maintainers preparing a public Apple Intelligence and ML Codex Plugin release
 > **Answers:** Whether Phase 7 closed the remaining quality, example, WWDC, architecture, docs, and hygiene gaps

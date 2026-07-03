@@ -87,7 +87,7 @@ def test_phase6_verified_absences_are_limitations_with_evidence_not_coverage() -
 
     assert missing_availability, "fixture should include source-verified missing availability"
     assert relationship_limitations, "fixture should include rows without source-published relationships"
-    assert example_limitations, "fixture should include rows without source-backed examples"
+    assert example_limitations == [], "final fixture should fail generation instead of emitting example limitations"
 
     for row in missing_availability:
         evidence = row.get("availability_evidence", {})
@@ -101,10 +101,6 @@ def test_phase6_verified_absences_are_limitations_with_evidence_not_coverage() -
         assert row.get("quality", {}).get("relationships") == "limitation", row.get("canonical_id")
         assert row.get("relationships", {}).get("no_relationship_reason"), row.get("canonical_id")
         assert row.get("relationship_evidence"), row.get("canonical_id")
-
-    for row in example_limitations:
-        assert row.get("examples") == [], row.get("canonical_id")
-        assert row.get("example_evidence") == [], row.get("canonical_id")
 
 
 def test_phase6_reports_pass_with_limits_and_required_counters() -> None:

@@ -18,8 +18,9 @@ This project is not affiliated with Apple. It stores public-source metadata, lin
 
 - 19 configured public source roots across Apple DocC, Apple-hosted Python SDK docs, GitHub project pages, and local public-safe WWDC session summaries.
 - 15 skills: Foundation Models, Core AI, Core ML, Python Apple FM SDK, App Intents, Visual Intelligence, Evaluations, AppIntentsTesting, MusicUnderstanding, Apple AI media/vision, Image Playground, Core Spotlight LLM Search, safety/security, performance debugging, and doc refresh.
-- 1,607 generated schema v4 topic rows with source evidence, availability evidence, real source-backed examples or explicit optional limitations, relationship evidence, and per-row quality status.
+- 1,606 generated schema v5 topic rows with source evidence, availability evidence, curated source-backed examples or explicit optional limitations, relationship evidence, and per-row quality status.
 - 28 WWDC sessions with curated takeaways, APIs/concepts, resource links, public-safe workflows, code-oriented smoke-test distillations where code files exist, owning skill, secondary skill routing, and digest hashes.
+- 1,739 curated examples with curation metadata, specificity terms, and verification focus fields. Final content-quality counters report zero boilerplate examples, repeated example structures, weak fallback summaries, DocC artifact rows, weak WWDC cues, and missing curation metadata rows.
 
 ## Layout
 
@@ -57,13 +58,15 @@ PYTHONPATH=. .venv/bin/python tests/test_plugin_contract.py
 .venv/bin/python -m apple_ai_ml_plugin_pipeline --contract-smoke
 .venv/bin/python validate_plugin.py .
 for d in skills/*; do .venv/bin/python scripts/quick_validate.py "$d"; done
+.venv/bin/python /Users/tomdobson/.codex/skills/robust-docs/scripts/audit_doc_system.py . --json
+git status --short --ignored
 ```
 
 Use `.venv/bin/python scripts/apple_doc_pipeline.py all` for a cached local refresh. Raw downloaded source material is cached only under ignored `.cache/` paths.
 
 ## Validation And Public Safety
 
-Validation fails on stale generated surfaces, synthetic/template examples, generic pitfalls, invalid symbols/signatures, hidden `partial` quality rows, unresolved limitations, weak WWDC cues, raw source leaks, Apple images, copied long code blocks, and secret-like patterns. `generated/source-quality-report.md` is the human-readable quality gate and currently reports `Overall quality status: pass-with-limits` because verified Apple/source absences are surfaced as limitations instead of counted as coverage.
+Validation fails on stale generated surfaces, boilerplate or repeated examples, missing example curation metadata, weak fallback summaries, DocC artifact rows, generic pitfalls, invalid symbols/signatures, hidden `partial` quality rows, unresolved limitations, weak WWDC cues, raw source leaks, Apple images, copied long code blocks, and secret-like patterns. `generated/source-quality-report.md` is the human-readable quality gate and currently reports `Overall quality status: pass-with-limits` only because verified Apple/source absences are surfaced as limitations instead of counted as coverage.
 
 ## Known Limitations
 
@@ -73,6 +76,7 @@ Some Apple public pages do not publish per-topic platform availability. Those ro
 
 - `docs/index.md` routes the repo documentation.
 - `docs/runbooks/source-refresh.md` gives the refresh, validation, rollback, and public-safety checklist.
+- `docs/reviews/final-release-audit.md` is the current release audit and supersedes phase-specific audit snapshots.
 - `docs/reviews/phase-7-final-audit.md` records the final public-safe audit and independent review dispositions.
 - `docs/superpowers/plans/2026-07-02-apple-ai-ml-plugin-phase-6-final-audit.md` records the previous Phase 6 audit-proof quality semantics.
 - `docs/superpowers/plans/2026-07-02-apple-ai-ml-plugin-completion.md` is the superseded pre-Phase-6 completion snapshot.

@@ -729,24 +729,24 @@
       "concepts": [
         "foundation models",
         "apple intelligence",
-        "apple intelligence group lab",
-        "private cloud compute",
-        "visual intelligence",
-        "app intents siri",
-        "foundation models framework",
-        "app intents"
+        "AppIntent",
+        "AppEntity",
+        "AppShortcut",
+        "FoundationModels",
+        "Foundation Models session output contract",
+        "LanguageModelSession prompt with bounded app context"
       ],
       "content_cues": [
-        "apple intelligence group lab",
-        "private cloud compute",
-        "visual intelligence",
-        "app intents siri",
-        "foundation models framework",
-        "app intents",
-        "evaluations framework",
-        "lot sample apps"
+        "Fixture: LanguageModelSession prompt with bounded app context",
+        "Expected result: model session returns structured or streamed output or unavailable fallback",
+        "Fallback assertion: SystemLanguageModel availability is checked before session execution",
+        "Regression target: Foundation Models session output contract",
+        "API focus: AppIntent, AppEntity, AppShortcut",
+        "Skill route: foundation models, apple intelligence",
+        "Source concept: Apple Intelligence Group Lab",
+        "Source concept: foundation models"
       ],
-      "digest_hash": "fb340148c2fc2c416b594b53602e3fe346c04e1506cce240fd2238c5279472ae",
+      "digest_hash": "d661ef036ed4b114a9e42a07fe3137f3259e9ab48900548a8423d856b8dc9d65",
       "example_files": [],
       "example_language": "none",
       "expected_result": "model session returns structured or streamed output or unavailable fallback",
@@ -757,7 +757,7 @@
       "owning_skill": "foundation-models",
       "path": "Apple Intelligence Group Lab.md",
       "public_safe_code_examples": [],
-      "public_safe_digest_hash": "b5a09dbba1f0fd75122422f0a71c3a85923d30c024dda28278c04d76fd8f522c",
+      "public_safe_digest_hash": "725209ddc1b153851ee397ec50b5e6a05273746a243e2a9cee4711dbd426a482",
       "public_safe_workflows": [
         "Prototype `foundation-models`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; target Foundation Models session output contract; API `AppIntent`; digest pinned."
       ],
@@ -776,10 +776,10 @@
         "apple-intelligence"
       ],
       "takeaways": [
-        "`Apple Intelligence Group Lab` maps foundation-models, apple-intelligence work to fixture LanguageModelSession prompt with bounded app context; start implementation by naming th...",
-        "For `Apple Intelligence Group Lab`, expect model session returns structured or streamed output or unavailable fallback and assert SystemLanguageModel availability is checked bef...",
-        "Bind `Apple Intelligence Group Lab` to Foundation Models session output contract so future prompt, model, or intent changes preserve the same observable behavior.",
-        "Keep `Apple Intelligence Group Lab` provenance with indexed local resources, session notes, and the generated digest before expanding beyond the first workflow."
+        "Apple Intelligence Group Lab: fixture LanguageModelSession prompt with bounded app context; route foundation-models, apple-intelligence.",
+        "Apple Intelligence Group Lab: expected model session returns structured or streamed output or unavailable fallback.",
+        "Apple Intelligence Group Lab: fallback SystemLanguageModel availability is checked before session execution.",
+        "Apple Intelligence Group Lab: regression Foundation Models session output contract; keep indexed local resources, session notes, and digest together."
       ],
       "title": "Apple Intelligence Group Lab",
       "transcript_summary": "Apple Intelligence Group Lab: public-safe WWDC distillation uses fixture LanguageModelSession prompt with bounded app context, expected result model session returns structured or streamed output or unavailable fallback, and fallback assertion SystemLanguageModel availability is checked before session execution.",
@@ -800,24 +800,24 @@
       "concepts": [
         "visual intelligence",
         "semantic content",
-        "build something visual intelligence",
-        "well bringing visual intelligence",
-        "how bring app experience",
-        "want create app helps",
-        "music app",
-        "highlight search"
+        "CoreSpotlight",
+        "CSSearchableItem",
+        "IntentValueQuery",
+        "VisualIntelligence",
+        "visual-intelligence result routing",
+        "visual-intelligence query built from app-provided visual context"
       ],
       "content_cues": [
-        "build something visual intelligence",
-        "well bringing visual intelligence",
-        "how bring app experience",
-        "want create app helps",
-        "music app",
-        "highlight search",
-        "app shows matching albums",
-        "visual intelligence add event"
+        "Fixture: visual-intelligence query built from app-provided visual context",
+        "Expected result: bounded result or explicit unavailable response",
+        "Fallback assertion: visual intelligence unavailable state returns a bounded response",
+        "Regression target: visual-intelligence result routing",
+        "API focus: CoreSpotlight, CSSearchableItem, IntentValueQuery",
+        "Skill route: visual intelligence, semantic content",
+        "Source concept: Best practices for integrating visual intelligence in your app",
+        "Source concept: visual intelligence"
       ],
-      "digest_hash": "6aa8a8aa8260acfa9da714ceff002116790a3700a7482a1b4b572482c650d980",
+      "digest_hash": "20df44f1912f73193f38ef4822c1a3cb45f90d9d6a6a26329b2591e5491d72fa",
       "example_files": [
         "Best practices for integrating visual intelligence in your app/code examples.swift"
       ],
@@ -832,7 +832,7 @@
       "public_safe_code_examples": [
         "Use swift outline (code examples.swift) to test `CoreSpotlight`: fixture visual-intelligence query built from app-provided visual context; expected bounded result or explicit unavailable response; fallback visual intelligence unavailable state returns a bounded response; regression visual-intelligence result routing."
       ],
-      "public_safe_digest_hash": "81360ba6fc3dab6cf9fadef31da135d1608ddc339e92358b1f72123c64b12e5a",
+      "public_safe_digest_hash": "785ec907e5f7a028fbcc1dd6c44a71bd4e1a9cc3c883121785e8a98aa4dd8589",
       "public_safe_workflows": [
         "Prototype `visual-intelligence`: fixture visual-intelligence query built from app-provided visual context; expected bounded result or explicit unavailable response; fallback visual intelligence unavailable state returns a bounded response; target visual-intelligence result routing; API `CoreSpotlight`; digest pinned."
       ],
@@ -851,10 +851,10 @@
         "semantic-content"
       ],
       "takeaways": [
-        "`Best practices for integrating visual intelligence in your app` maps visual-intelligence, semantic-content work to fixture visual-intelligence query built from app-provided vis...",
-        "For `Best practices for integrating visual intelligence in your app`, expect bounded result or explicit unavailable response and assert visual intelligence unavailable state ret...",
-        "Bind `Best practices for integrating visual intelligence in your app` to visual-intelligence result routing so future prompt, model, or intent changes preserve the same observab...",
-        "Keep `Best practices for integrating visual intelligence in your app` provenance with indexed local resources, swift examples, and the generated digest before expanding beyond t..."
+        "Best practices for integrating visual: fixture visual-intelligence query built from app-provided visual context; route visual-intelligence, semantic-content.",
+        "Best practices for integrating visual: expected bounded result or explicit unavailable response.",
+        "Best practices for integrating visual: fallback visual intelligence unavailable state returns a bounded response.",
+        "Best practices for integrating visual: regression visual-intelligence result routing; keep indexed local resources, swift examples, and digest together."
       ],
       "title": "Best practices for integrating visual intelligence in your app",
       "transcript_summary": "Best practices for integrating visual intelligence in your app: public-safe WWDC distillation uses fixture visual-intelligence query built from app-provided visual context, expected result bounded result or explicit unavailable response, and fallback assertion visual intelligence unavailable state returns a bounded response.",
@@ -876,24 +876,24 @@
       "concepts": [
         "foundation models",
         "apple intelligence",
-        "previously introduced foundation models",
-        "on-device system language model",
-        "beyond system model",
-        "private cloud compute brings",
-        "core lets run local",
-        "mlx unlocks thousands models"
+        "PrivateCloudCompute",
+        "FoundationModels",
+        "LanguageModelSession",
+        "SystemLanguageModel",
+        "custom Foundation Models provider routing",
+        "custom provider routing a Foundation Models prompt to a selected backend"
       ],
       "content_cues": [
-        "previously introduced foundation models",
-        "on-device system language model",
-        "beyond system model",
-        "private cloud compute brings",
-        "core lets run local",
-        "mlx unlocks thousands models",
-        "developers bring frontier models",
-        "which ever model"
+        "Fixture: custom provider routing a Foundation Models prompt to a selected backend",
+        "Expected result: streamed model response or provider-unavailable fallback",
+        "Fallback assertion: selected backend unavailability is reported before prompt execution",
+        "Regression target: custom Foundation Models provider routing",
+        "API focus: PrivateCloudCompute, FoundationModels, LanguageModelSession",
+        "Skill route: foundation models, apple intelligence",
+        "Source concept: Bring an LLM provider to the Foundation Models framework",
+        "Source concept: foundation models"
       ],
-      "digest_hash": "08bfde4a987587cd9a4d7dcb73d8d229b7e796857c44157a5323a8895d5dfd78",
+      "digest_hash": "b7ebc3ccf94a13fb92b59c48ead0605f94a08336d822b3267287a3619a51c980",
       "example_files": [
         "Bring an LLM provider to the Foundation Models framework/Code Examples.swift"
       ],
@@ -908,7 +908,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `PrivateCloudCompute`: fixture custom provider routing a Foundation Models prompt to a selected backend; expected streamed model response or provider-unavailable fallback; fallback selected backend unavailability is reported before prompt execution; regression custom Foundation Models provider routing."
       ],
-      "public_safe_digest_hash": "9adc6b454c224d480983a2cea045db21404dced2ccf124089cdeb9a5dd9d5844",
+      "public_safe_digest_hash": "b9484e19ce87816e207ef6ed8a912271cea19c8d737770bcc8d52038bcc69506",
       "public_safe_workflows": [
         "Prototype `foundation-models`: fixture custom provider routing a Foundation Models prompt to a selected backend; expected streamed model response or provider-unavailable fallback; fallback selected backend unavailability is reported before prompt execution; target custom Foundation Models provider routing; API `PrivateCloudCompute`; digest pinned."
       ],
@@ -934,10 +934,10 @@
         "apple-intelligence"
       ],
       "takeaways": [
-        "`Bring an LLM provider to the Foundation Models framework` maps foundation-models, apple-intelligence work to fixture custom provider routing a Foundation Models prompt to a sel...",
-        "For `Bring an LLM provider to the Foundation Models framework`, expect streamed model response or provider-unavailable fallback and assert selected backend unavailability is rep...",
-        "Bind `Bring an LLM provider to the Foundation Models framework` to custom Foundation Models provider routing so future prompt, model, or intent changes preserve the same observa...",
-        "Keep `Bring an LLM provider to the Foundation Models framework` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the firs..."
+        "Bring an LLM provider to the Foundation Models: fixture custom provider routing a Foundation Models prompt to a selected backend; route foundation-models, apple-intelligence.",
+        "Bring an LLM provider to the Foundation Models: expected streamed model response or provider-unavailable fallback.",
+        "Bring an LLM provider to the Foundation Models: fallback selected backend unavailability is reported before prompt execution.",
+        "Bring an LLM provider to the Foundation Models: regression custom Foundation Models provider routing; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Bring an LLM provider to the Foundation Models framework",
       "transcript_summary": "Bring an LLM provider to the Foundation Models framework: public-safe WWDC distillation uses fixture custom provider routing a Foundation Models prompt to a selected backend, expected result streamed model response or provider-unavailable fallback, and fallback assertion selected backend unavailability is reported before prompt execution.",
@@ -960,24 +960,24 @@
       "concepts": [
         "foundation models",
         "apple intelligence",
-        "when multiple models",
-        "defining model boundaries",
-        "foundation models framework utilities",
-        "utilities open source swift",
-        "now more models than",
-        "dynamicprofile new api gives"
+        "Instruments",
+        "os_signpost",
+        "LanguageModelSession",
+        "FoundationModels",
+        "Foundation Models session output contract",
+        "LanguageModelSession prompt with bounded app context"
       ],
       "content_cues": [
-        "when multiple models",
-        "defining model boundaries",
-        "foundation models framework utilities",
-        "utilities open source swift",
-        "now more models than",
-        "dynamicprofile new api gives",
-        "give tour api starting",
-        "working craft app called"
+        "Fixture: LanguageModelSession prompt with bounded app context",
+        "Expected result: model session returns structured or streamed output or unavailable fallback",
+        "Fallback assertion: SystemLanguageModel availability is checked before session execution",
+        "Regression target: Foundation Models session output contract",
+        "API focus: Instruments, os_signpost, LanguageModelSession",
+        "Skill route: foundation models, apple intelligence",
+        "Source concept: Build agentic app experiences with the Foundation Models framework",
+        "Source concept: foundation models"
       ],
-      "digest_hash": "f59b93a9ad8e2b5c303d6037134a52ad71a3afb59e234565a50eb8bf9de7da47",
+      "digest_hash": "d60438db0e06491342ff456a693d474e48bd1b4198e4c5cf8c305b27ef665bcb",
       "example_files": [
         "Build agentic app experiences with the Foundation Models framework/Code Examples.swift"
       ],
@@ -992,7 +992,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `Instruments`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; regression Foundation Models session output contract."
       ],
-      "public_safe_digest_hash": "8bbfd9a205a26df9cde65ad2b33266f3c662b4ac4acf4a7604b85c71899f6207",
+      "public_safe_digest_hash": "57005e8c7827015857955d0e59b5621275cf531c8904703d1dbd4ce147f34feb",
       "public_safe_workflows": [
         "Prototype `foundation-models`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; target Foundation Models session output contract; API `Instruments`; digest pinned."
       ],
@@ -1013,10 +1013,10 @@
         "apple-intelligence"
       ],
       "takeaways": [
-        "`Build agentic app experiences with the Foundation Models framework` maps foundation-models, apple-intelligence work to fixture LanguageModelSession prompt with bounded app cont...",
-        "For `Build agentic app experiences with the Foundation Models framework`, expect model session returns structured or streamed output or unavailable fallback and assert SystemLan...",
-        "Bind `Build agentic app experiences with the Foundation Models framework` to Foundation Models session output contract so future prompt, model, or intent changes preserve the sa...",
-        "Keep `Build agentic app experiences with the Foundation Models framework` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyon..."
+        "Build agentic app experiences with the: fixture LanguageModelSession prompt with bounded app context; route foundation-models, apple-intelligence.",
+        "Build agentic app experiences with the: expected model session returns structured or streamed output or unavailable fallback.",
+        "Build agentic app experiences with the: fallback SystemLanguageModel availability is checked before session execution.",
+        "Build agentic app experiences with the: regression Foundation Models session output contract; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Build agentic app experiences with the Foundation Models framework",
       "transcript_summary": "Build agentic app experiences with the Foundation Models framework: public-safe WWDC distillation uses fixture LanguageModelSession prompt with bounded app context, expected result model session returns structured or streamed output or unavailable fallback, and fallback assertion SystemLanguageModel availability is checked before session execution.",
@@ -1039,24 +1039,24 @@
       "concepts": [
         "python",
         "fm cli",
-        "introduced foundation models framework",
-        "prompt on-device apple foundation",
-        "tool calling",
-        "model interact context app",
-        "support passing images prompt",
-        "access server models"
+        "apple_fm_sdk",
+        "fm CLI",
+        "LanguageModelSession",
+        "FoundationModels",
+        "Python Foundation Models automation output",
+        "Python SDK or fm CLI session prompt with bounded fixture data"
       ],
       "content_cues": [
-        "introduced foundation models framework",
-        "prompt on-device apple foundation",
-        "tool calling",
-        "model interact context app",
-        "support passing images prompt",
-        "access server models",
-        "app leverage any large",
-        "foundation models framework lets"
+        "Fixture: Python SDK or fm CLI session prompt with bounded fixture data",
+        "Expected result: script records streamed response or environment-unavailable fallback",
+        "Fallback assertion: missing local model support exits with an explicit unavailable result",
+        "Regression target: Python Foundation Models automation output",
+        "API focus: apple_fm_sdk, fm CLI, LanguageModelSession",
+        "Skill route: python, fm cli",
+        "Source concept: introduced foundation models framework",
+        "Source concept: prompt on-device apple foundation"
       ],
-      "digest_hash": "db5615f7fe219fa80b8bc4cc0105e3251939128781ec032d878b088c584102c5",
+      "digest_hash": "20d307915a067c12ffcdcacba9cb2bcd5042429c161ece8665ec4f84ef490156",
       "example_files": [
         "Build AI-powered scripts with the fm CLI and Python SDK/Code Exmaples.swift"
       ],
@@ -1071,7 +1071,7 @@
       "public_safe_code_examples": [
         "Use swift+python outline (Code Exmaples.swift) to test `apple_fm_sdk`: fixture Python SDK or fm CLI session prompt with bounded fixture data; expected script records streamed response or environment-unavailable fallback; fallback missing local model support exits with an explicit unavailable result; regression Python Foundation Models automation output."
       ],
-      "public_safe_digest_hash": "8d426ecd7f416d3723d21add9f3d36697ef2a4478879b5b2070c54d2e69df62a",
+      "public_safe_digest_hash": "3070f58683a1d11ff30be7b8d13299889f7ba687f2e3347c307473cc7af615e9",
       "public_safe_workflows": [
         "Prototype `python`: fixture Python SDK or fm CLI session prompt with bounded fixture data; expected script records streamed response or environment-unavailable fallback; fallback missing local model support exits with an explicit unavailable result; target Python Foundation Models automation output; API `apple_fm_sdk`; digest pinned."
       ],
@@ -1097,10 +1097,10 @@
         "fm-cli"
       ],
       "takeaways": [
-        "`Build AI-powered scripts with the fm CLI and Python SDK` maps python, fm-cli work to fixture Python SDK or fm CLI session prompt with bounded fixture data; start implementation...",
-        "For `Build AI-powered scripts with the fm CLI and Python SDK`, expect script records streamed response or environment-unavailable fallback and assert missing local model support...",
-        "Bind `Build AI-powered scripts with the fm CLI and Python SDK` to Python Foundation Models automation output so future prompt, model, or intent changes preserve the same observa...",
-        "Keep `Build AI-powered scripts with the fm CLI and Python SDK` provenance with linked Apple resources, swift+python examples, and the generated digest before expanding beyond th..."
+        "Build AI-powered scripts with the fm CLI and: fixture Python SDK or fm CLI session prompt with bounded fixture data; route python, fm-cli.",
+        "Build AI-powered scripts with the fm CLI and: expected script records streamed response or environment-unavailable fallback.",
+        "Build AI-powered scripts with the fm CLI and: fallback missing local model support exits with an explicit unavailable result.",
+        "Build AI-powered scripts with the fm CLI and: regression Python Foundation Models automation output; keep linked Apple resources, swift+python examples, and digest together."
       ],
       "title": "Build AI-powered scripts with the fm CLI and Python SDK",
       "transcript_summary": "Build AI-powered scripts with the fm CLI and Python SDK: public-safe WWDC distillation uses fixture Python SDK or fm CLI session prompt with bounded fixture data, expected result script records streamed response or environment-unavailable fallback, and fallback assertion missing local model support exits with an explicit unavailable result.",
@@ -1122,23 +1122,23 @@
         "app intents",
         "siri",
         "shortcuts",
-        "show how bring app",
-        "how siri understands app",
-        "when siri understands content",
-        "cases working across apps",
-        "powered apple intelligence"
+        "AppIntent",
+        "AppEntity",
+        "AppShortcut",
+        "FoundationModels",
+        "App Schema entity resolution and action invocation"
       ],
       "content_cues": [
-        "show how bring app",
-        "how siri understands app",
-        "when siri understands content",
-        "cases working across apps",
-        "powered apple intelligence",
-        "personal intelligence platform helps",
-        "way participate apple intelligence",
-        "app intents foundation integrating"
+        "Fixture: AppEntity and AppIntent schema resolution case",
+        "Expected result: Siri resolves the entity and invokes the intended action",
+        "Fallback assertion: schema resolution failure returns unavailable or disambiguation handling",
+        "Regression target: App Schema entity resolution and action invocation",
+        "API focus: AppIntent, AppEntity, AppShortcut",
+        "Skill route: app intents, siri, shortcuts",
+        "Source concept: Build intelligent Siri experiences with App Schemas",
+        "Source concept: app intents"
       ],
-      "digest_hash": "7a880dd5165198e1b49a5badc80a2c7b76bce285205dfeca05bd7b23eddfd0d7",
+      "digest_hash": "58a1e82a4f583d013635f4f4cfe589031aaddad74756fc925e7a6eb543d209e0",
       "example_files": [
         "Build intelligent Siri experiences with App Schemas/Code Examples.swift"
       ],
@@ -1153,7 +1153,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `AppIntent`: fixture AppEntity and AppIntent schema resolution case; expected Siri resolves the entity and invokes the intended action; fallback schema resolution failure returns unavailable or disambiguation handling; regression App Schema entity resolution and action invocation."
       ],
-      "public_safe_digest_hash": "162cd0bde5fb8c743d6c5ad5bc7ea0af467b16819a04e9cf5b5182318845a35f",
+      "public_safe_digest_hash": "79f541324c73eac8d40eef795f1051f9e96db129ff297db5a8e6981e8dd56362",
       "public_safe_workflows": [
         "Prototype `app-intents`: fixture AppEntity and AppIntent schema resolution case; expected Siri resolves the entity and invokes the intended action; fallback schema resolution failure returns unavailable or disambiguation handling; target App Schema entity resolution and action invocation; API `AppIntent`; digest pinned."
       ],
@@ -1210,10 +1210,10 @@
         "shortcuts"
       ],
       "takeaways": [
-        "`Build intelligent Siri experiences with App Schemas` maps app-intents, siri work to fixture AppEntity and AppIntent schema resolution case; start implementation by naming the A...",
-        "For `Build intelligent Siri experiences with App Schemas`, expect Siri resolves the entity and invokes the intended action and assert schema resolution failure returns unavailab...",
-        "Bind `Build intelligent Siri experiences with App Schemas` to App Schema entity resolution and action invocation so future prompt, model, or intent changes preserve the same obs...",
-        "Keep `Build intelligent Siri experiences with App Schemas` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first wor..."
+        "Build intelligent Siri experiences with App: fixture AppEntity and AppIntent schema resolution case; route app-intents, siri.",
+        "Build intelligent Siri experiences with App: expected Siri resolves the entity and invokes the intended action.",
+        "Build intelligent Siri experiences with App: fallback schema resolution failure returns unavailable or disambiguation handling.",
+        "Build intelligent Siri experiences with App: regression App Schema entity resolution and action invocation; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Build intelligent Siri experiences with App Schemas",
       "transcript_summary": "Build intelligent Siri experiences with App Schemas: public-safe WWDC distillation uses fixture AppEntity and AppIntent schema resolution case, expected result Siri resolves the entity and invokes the intended action, and fallback assertion schema resolution failure returns unavailable or disambiguation handling.",
@@ -1236,24 +1236,24 @@
       "concepts": [
         "safety",
         "privacy",
-        "private cloud compute",
-        "now has support image",
-        "build complex features apps",
-        "even call private cloud",
-        "over what private cloud",
-        "show how access apps"
+        "PrivateCloudCompute",
+        "FoundationModels",
+        "LanguageModelSession",
+        "SystemLanguageModel",
+        "Foundation Models execution-route selection",
+        "Foundation Models request routed by on-device or Private Cloud policy"
       ],
       "content_cues": [
-        "private cloud compute",
-        "now has support image",
-        "build complex features apps",
-        "even call private cloud",
-        "over what private cloud",
-        "show how access apps",
-        "private cloud compute powers",
-        "now get access apps"
+        "Fixture: Foundation Models request routed by on-device or Private Cloud policy",
+        "Expected result: response records selected execution route or unavailable fallback",
+        "Fallback assertion: unavailable route returns explicit fallback before sending request",
+        "Regression target: Foundation Models execution-route selection",
+        "API focus: PrivateCloudCompute, FoundationModels, LanguageModelSession",
+        "Skill route: safety, privacy",
+        "Source concept: Build with the new Apple Foundation Model on Private Cloud Compute",
+        "Source concept: private cloud compute"
       ],
-      "digest_hash": "25f3930952b1a331d5b956b9f30ac0a0478950902aad370cedead92416181667",
+      "digest_hash": "894a7a58f7405220cf20a98314a6712dde8d223347f816711094823e83e8dfad",
       "example_files": [
         "Build with the new Apple Foundation Model on Private Cloud Compute/Code Examples.swift"
       ],
@@ -1268,7 +1268,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `PrivateCloudCompute`: fixture Foundation Models request routed by on-device or Private Cloud policy; expected response records selected execution route or unavailable fallback; fallback unavailable route returns explicit fallback before sending request; regression Foundation Models execution-route selection."
       ],
-      "public_safe_digest_hash": "d62b0f413254fcaae1feb6351e1d6a083d4de233a3c769a84a4ac97485456578",
+      "public_safe_digest_hash": "e163049e41b2c7084d3c451c866cc2ba34baa0483e4f2b29db56e97ac025bcff",
       "public_safe_workflows": [
         "Prototype `safety`: fixture Foundation Models request routed by on-device or Private Cloud policy; expected response records selected execution route or unavailable fallback; fallback unavailable route returns explicit fallback before sending request; target Foundation Models execution-route selection; API `PrivateCloudCompute`; digest pinned."
       ],
@@ -1289,10 +1289,10 @@
         "privacy"
       ],
       "takeaways": [
-        "`Build with the new Apple Foundation Model on Private Cloud Compute` maps safety, privacy work to fixture Foundation Models request routed by on-device or Private Cloud policy;...",
-        "For `Build with the new Apple Foundation Model on Private Cloud Compute`, expect response records selected execution route or unavailable fallback and assert unavailable route r...",
-        "Bind `Build with the new Apple Foundation Model on Private Cloud Compute` to Foundation Models execution-route selection so future prompt, model, or intent changes preserve the...",
-        "Keep `Build with the new Apple Foundation Model on Private Cloud Compute` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyon..."
+        "Build with the new Apple Foundation Model on: fixture Foundation Models request routed by on-device or Private Cloud policy; route safety, privacy.",
+        "Build with the new Apple Foundation Model on: expected response records selected execution route or unavailable fallback.",
+        "Build with the new Apple Foundation Model on: fallback unavailable route returns explicit fallback before sending request.",
+        "Build with the new Apple Foundation Model on: regression Foundation Models execution-route selection; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Build with the new Apple Foundation Model on Private Cloud Compute",
       "transcript_summary": "Build with the new Apple Foundation Model on Private Cloud Compute: public-safe WWDC distillation uses fixture Foundation Models request routed by on-device or Private Cloud policy, expected result response records selected execution route or unavailable fallback, and fallback assertion unavailable route returns explicit fallback before sending request.",
@@ -1311,23 +1311,23 @@
         "app intents",
         "siri",
         "shortcuts",
-        "take app make available",
-        "siri powered apple intelligence",
-        "apple personal intelligence system",
-        "developers integrate apps apple",
-        "app content actions become"
+        "AppIntent",
+        "AppEntity",
+        "AppShortcut",
+        "Siri donation and shortcut discoverability",
+        "calendar-style App Intent donation and shortcut exposure"
       ],
       "content_cues": [
-        "take app make available",
-        "siri powered apple intelligence",
-        "apple personal intelligence system",
-        "developers integrate apps apple",
-        "app content actions become",
-        "app intents new",
-        "video get know app",
-        "swiftui calendar app fun"
+        "Fixture: calendar-style App Intent donation and shortcut exposure",
+        "Expected result: system surface can discover the action and handle unavailable state",
+        "Fallback assertion: shortcut exposure is hidden or unavailable when app context is missing",
+        "Regression target: Siri donation and shortcut discoverability",
+        "API focus: AppIntent, AppEntity, AppShortcut",
+        "Skill route: app intents, siri, shortcuts",
+        "Source concept: Code Along - Make your app available to Siri",
+        "Source concept: app intents"
       ],
-      "digest_hash": "6dc0fa42b822b0d8d17cfe7bccd31f1cd8b50504cdfa0e5e57965ede89ac2953",
+      "digest_hash": "a910a4e53d0802f4e8d53d66ab0b2ee2a66ecb9e6713bef84e5ce5eb935aaef1",
       "example_files": [],
       "example_language": "none",
       "expected_result": "system surface can discover the action and handle unavailable state",
@@ -1338,7 +1338,7 @@
       "owning_skill": "app-intents-apple-intelligence",
       "path": "Code Along - Make your app available to Siri",
       "public_safe_code_examples": [],
-      "public_safe_digest_hash": "39449c8d3e614f803b92951a5eae98767c8d09f9c0f704953a2a24bbbb292e30",
+      "public_safe_digest_hash": "2d15f5287425f56947ec3aeff35ebb6ee64201f8fd46ce195b944bc4ceb6edc0",
       "public_safe_workflows": [
         "Prototype `app-intents`: fixture calendar-style App Intent donation and shortcut exposure; expected system surface can discover the action and handle unavailable state; fallback shortcut exposure is hidden or unavailable when app context is missing; target Siri donation and shortcut discoverability; API `AppIntent`; digest pinned."
       ],
@@ -1395,10 +1395,10 @@
         "shortcuts"
       ],
       "takeaways": [
-        "`Code Along - Make your app available to Siri` maps app-intents, siri work to fixture calendar-style App Intent donation and shortcut exposure; start implementation by naming th...",
-        "For `Code Along - Make your app available to Siri`, expect system surface can discover the action and handle unavailable state and assert shortcut exposure is hidden or unavaila...",
-        "Bind `Code Along - Make your app available to Siri` to Siri donation and shortcut discoverability so future prompt, model, or intent changes preserve the same observable behavior.",
-        "Keep `Code Along - Make your app available to Siri` provenance with linked Apple resources, session notes, and the generated digest before expanding beyond the first workflow."
+        "Code Along - Make your app available to Siri: fixture calendar-style App Intent donation and shortcut exposure; route app-intents, siri.",
+        "Code Along - Make your app available to Siri: expected system surface can discover the action and handle unavailable state.",
+        "Code Along - Make your app available to Siri: fallback shortcut exposure is hidden or unavailable when app context is missing.",
+        "Code Along - Make your app available to Siri: regression Siri donation and shortcut discoverability; keep linked Apple resources, session notes, and digest together."
       ],
       "title": "Code Along - Make your app available to Siri",
       "transcript_summary": "Code Along - Make your app available to Siri: public-safe WWDC distillation uses fixture calendar-style App Intent donation and shortcut exposure, expected result system surface can discover the action and handle unavailable state, and fallback assertion shortcut exposure is hidden or unavailable when app context is missing.",
@@ -1421,24 +1421,24 @@
       "concepts": [
         "foundation models",
         "apple intelligence",
-        "coding intelligence machine learning",
-        "new core framework",
-        "new evaluations framework",
-        "framework updates",
-        "foundation models framework",
-        "thing most personally language"
+        "Evaluations",
+        "Dataset",
+        "Metric",
+        "FoundationModels",
+        "Foundation Models session output contract",
+        "LanguageModelSession prompt with bounded app context"
       ],
       "content_cues": [
-        "coding intelligence machine learning",
-        "new core framework",
-        "new evaluations framework",
-        "foundation models",
-        "framework updates",
-        "foundation models framework",
-        "thing most personally language",
-        "call out core"
+        "Fixture: LanguageModelSession prompt with bounded app context",
+        "Expected result: model session returns structured or streamed output or unavailable fallback",
+        "Fallback assertion: SystemLanguageModel availability is checked before session execution",
+        "Regression target: Foundation Models session output contract",
+        "API focus: Evaluations, Dataset, Metric",
+        "Skill route: foundation models, apple intelligence",
+        "Source concept: Coding Intelligence, Machine Learning & AI Group Lab",
+        "Source concept: foundation models"
       ],
-      "digest_hash": "d8a2fa44948a760ae66f8d550cedb5d867ea5cbd6063c45ff61429022c1a9332",
+      "digest_hash": "daae3f2ee993aadeda7ab961fb4ef6596ff0d8de3ee60aea9e80c879a6dea55c",
       "example_files": [],
       "example_language": "none",
       "expected_result": "model session returns structured or streamed output or unavailable fallback",
@@ -1449,7 +1449,7 @@
       "owning_skill": "foundation-models",
       "path": "Coding Intelligence, Machine Learning & AI Group Lab.md",
       "public_safe_code_examples": [],
-      "public_safe_digest_hash": "373682647eef00a56e50b7c2250982a101fc2ae6e1c2ab9db83d560cd10093b6",
+      "public_safe_digest_hash": "7c504a19abea9406803cb1bf676c9a0fbf5e1b376223327396e7a92aff5bdfc5",
       "public_safe_workflows": [
         "Prototype `foundation-models`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; target Foundation Models session output contract; API `Evaluations`; digest pinned."
       ],
@@ -1468,10 +1468,10 @@
         "apple-intelligence"
       ],
       "takeaways": [
-        "`Coding Intelligence, Machine Learning & AI Group Lab` maps foundation-models, apple-intelligence work to fixture LanguageModelSession prompt with bounded app context; start imp...",
-        "For `Coding Intelligence, Machine Learning & AI Group Lab`, expect model session returns structured or streamed output or unavailable fallback and assert SystemLanguageModel ava...",
-        "Bind `Coding Intelligence, Machine Learning & AI Group Lab` to Foundation Models session output contract so future prompt, model, or intent changes preserve the same observable...",
-        "Keep `Coding Intelligence, Machine Learning & AI Group Lab` provenance with indexed local resources, session notes, and the generated digest before expanding beyond the first wo..."
+        "Coding Intelligence, Machine Learning & AI: fixture LanguageModelSession prompt with bounded app context; route foundation-models, apple-intelligence.",
+        "Coding Intelligence, Machine Learning & AI: expected model session returns structured or streamed output or unavailable fallback.",
+        "Coding Intelligence, Machine Learning & AI: fallback SystemLanguageModel availability is checked before session execution.",
+        "Coding Intelligence, Machine Learning & AI: regression Foundation Models session output contract; keep indexed local resources, session notes, and digest together."
       ],
       "title": "Coding Intelligence, Machine Learning & AI Group Lab",
       "transcript_summary": "Coding Intelligence, Machine Learning & AI Group Lab: public-safe WWDC distillation uses fixture LanguageModelSession prompt with bounded app context, expected result model session returns structured or streamed output or unavailable fallback, and fallback assertion SystemLanguageModel availability is checked before session execution.",
@@ -1491,24 +1491,24 @@
       "concepts": [
         "vision",
         "media",
-        "adopt image playground swiftui",
-        "adopt image playground",
-        "state private showingplayground false",
-        "create image",
-        "state private sourceimage",
-        "providing visual suggestion drawing"
+        "ImagePlayground",
+        "ImagePlaygroundConcept",
+        "Vision",
+        "VisualIntelligence",
+        "Image Playground concept input availability",
+        "ImagePlaygroundConcept with text or source-image input"
       ],
       "content_cues": [
-        "adopt image playground swiftui",
-        "adopt image playground",
-        "state private showingplayground false",
-        "create image",
-        "state private sourceimage",
-        "providing visual suggestion drawing",
-        "state private drawing pkdrawing",
-        "adopt image playground uikit"
+        "Fixture: ImagePlaygroundConcept with text or source-image input",
+        "Expected result: generation flow is available or hidden behind an availability fallback",
+        "Fallback assertion: Image Playground availability is checked before showing generation controls",
+        "Regression target: Image Playground concept input availability",
+        "API focus: ImagePlayground, ImagePlaygroundConcept, Vision",
+        "Skill route: vision, media",
+        "Source concept: Create high-quality images using Image Playground",
+        "Source concept: adopt image playground swiftui"
       ],
-      "digest_hash": "45e084e0af2d5eeefc2ee5f56ada10663691cb78b3b15e2b801407b63a5c94a5",
+      "digest_hash": "b990b0c45c895773fcfbd142f4f035c6b196e9b78ad8b8f176871b02cd85fc18",
       "example_files": [
         "Create high-quality images using Image Playground/Code Examples.swift"
       ],
@@ -1523,7 +1523,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `ImagePlayground`: fixture ImagePlaygroundConcept with text or source-image input; expected generation flow is available or hidden behind an availability fallback; fallback Image Playground availability is checked before showing generation controls; regression Image Playground concept input availability."
       ],
-      "public_safe_digest_hash": "1cb02b122c7ad72318c44212fa50f6e4afcc9df760c8df95bcc33ea476a79e01",
+      "public_safe_digest_hash": "6bb6e859b6c8969cc4e1f0b9bf58d0c567477a3a4801bf472e8653c0a21646f7",
       "public_safe_workflows": [
         "Prototype `vision`: fixture ImagePlaygroundConcept with text or source-image input; expected generation flow is available or hidden behind an availability fallback; fallback Image Playground availability is checked before showing generation controls; target Image Playground concept input availability; API `ImagePlayground`; digest pinned."
       ],
@@ -1542,10 +1542,10 @@
         "media"
       ],
       "takeaways": [
-        "`Create high-quality images using Image Playground` maps vision, media work to fixture ImagePlaygroundConcept with text or source-image input; start implementation by naming the...",
-        "For `Create high-quality images using Image Playground`, expect generation flow is available or hidden behind an availability fallback and assert Image Playground availability i...",
-        "Bind `Create high-quality images using Image Playground` to Image Playground concept input availability so future prompt, model, or intent changes preserve the same observable b...",
-        "Keep `Create high-quality images using Image Playground` provenance with indexed local resources, swift examples, and the generated digest before expanding beyond the first work..."
+        "Create high-quality images using Image: fixture ImagePlaygroundConcept with text or source-image input; route vision, media.",
+        "Create high-quality images using Image: expected generation flow is available or hidden behind an availability fallback.",
+        "Create high-quality images using Image: fallback Image Playground availability is checked before showing generation controls.",
+        "Create high-quality images using Image: regression Image Playground concept input availability; keep indexed local resources, swift examples, and digest together."
       ],
       "title": "Create high-quality images using Image Playground",
       "transcript_summary": "Create high-quality images using Image Playground: public-safe WWDC distillation uses fixture ImagePlaygroundConcept with text or source-image input, expected result generation flow is available or hidden behind an availability fallback, and fallback assertion Image Playground availability is checked before showing generation controls.",
@@ -1565,24 +1565,24 @@
       "concepts": [
         "evaluations",
         "metrics",
-        "generate synthetic data makesamples",
-        "synthetic data",
-        "synthetic data generator book-tracking",
-        "define tool generable argument",
-        "freeform search term match",
-        "match arguments intent"
+        "Evaluations",
+        "Dataset",
+        "Metric",
+        "Tool",
+        "agentic evaluation metric stability",
+        "evaluation dataset row with prompt, tool, and expected rubric fields"
       ],
       "content_cues": [
-        "generate synthetic data makesamples",
-        "synthetic data",
-        "synthetic data generator book-tracking",
-        "define tool generable argument",
-        "freeform search term match",
-        "match arguments intent",
-        "natural language",
-        "expect tool calls order"
+        "Fixture: evaluation dataset row with prompt, tool, and expected rubric fields",
+        "Expected result: evaluation metric records pass/fail output with review notes",
+        "Fallback assertion: missing dataset or model access records an unavailable evaluation result",
+        "Regression target: agentic evaluation metric stability",
+        "API focus: Evaluations, Dataset, Metric",
+        "Skill route: evaluations, metrics",
+        "Source concept: Create robust evaluations for agentic apps",
+        "Source concept: generate synthetic data makesamples"
       ],
-      "digest_hash": "b233dd1e5f9dc8b539abfdcc5255a07bcd7d7e8dfe0e99ef5fbdf9da6b439fd5",
+      "digest_hash": "396de6b527b6a342c672cf140be2976d69b8df2391b4c47e03eaa383abb1266c",
       "example_files": [
         "Create robust evaluations for agentic apps/Code Exmaples.swift"
       ],
@@ -1597,7 +1597,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Exmaples.swift) to test `Evaluations`: fixture evaluation dataset row with prompt, tool, and expected rubric fields; expected evaluation metric records pass/fail output with review notes; fallback missing dataset or model access records an unavailable evaluation result; regression agentic evaluation metric stability."
       ],
-      "public_safe_digest_hash": "7c16083cb1af09ab1a3fc56fe866532797cd12456bf3fee65772195bb73c5cca",
+      "public_safe_digest_hash": "a4d3f32e50f8f4986217f8ece13642317bfc4c885eb8b44f94b8aa59f0cd199a",
       "public_safe_workflows": [
         "Prototype `evaluations`: fixture evaluation dataset row with prompt, tool, and expected rubric fields; expected evaluation metric records pass/fail output with review notes; fallback missing dataset or model access records an unavailable evaluation result; target agentic evaluation metric stability; API `Evaluations`; digest pinned."
       ],
@@ -1633,10 +1633,10 @@
         "metrics"
       ],
       "takeaways": [
-        "`Create robust evaluations for agentic apps` maps evaluations, metrics work to fixture evaluation dataset row with prompt, tool, and expected rubric fields; start implementation...",
-        "For `Create robust evaluations for agentic apps`, expect evaluation metric records pass/fail output with review notes and assert missing dataset or model access records an unava...",
-        "Bind `Create robust evaluations for agentic apps` to agentic evaluation metric stability so future prompt, model, or intent changes preserve the same observable behavior.",
-        "Keep `Create robust evaluations for agentic apps` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow."
+        "Create robust evaluations for agentic apps: fixture evaluation dataset row with prompt, tool, and expected rubric fields; route evaluations, metrics.",
+        "Create robust evaluations for agentic apps: expected evaluation metric records pass/fail output with review notes.",
+        "Create robust evaluations for agentic apps: fallback missing dataset or model access records an unavailable evaluation result.",
+        "Create robust evaluations for agentic apps: regression agentic evaluation metric stability; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Create robust evaluations for agentic apps",
       "transcript_summary": "Create robust evaluations for agentic apps: public-safe WWDC distillation uses fixture evaluation dataset row with prompt, tool, and expected rubric fields, expected result evaluation metric records pass/fail output with review notes, and fallback assertion missing dataset or model access records an unavailable evaluation result.",
@@ -1657,24 +1657,24 @@
       "concepts": [
         "foundation models",
         "apple intelligence",
-        "never easier produce app",
-        "get swift previews clicking",
-        "suppose interested building app",
-        "took guess app features",
-        "when comes app what",
-        "express those prompt"
+        "FoundationModels",
+        "LanguageModelSession",
+        "SystemLanguageModel",
+        "MLModel",
+        "Xcode agent SwiftUI preview fixture",
+        "SwiftUI preview generated from a bounded app screen request"
       ],
       "content_cues": [
-        "never easier produce app",
-        "get swift previews clicking",
-        "suppose interested building app",
-        "took guess app features",
-        "when comes app what",
-        "express those prompt",
-        "here example better prompt",
-        "follow prompt states which"
+        "Fixture: SwiftUI preview generated from a bounded app screen request",
+        "Expected result: preview renders with real content fixture or records missing-context fallback",
+        "Fallback assertion: prototype request records missing context instead of fabricating UI data",
+        "Regression target: Xcode agent SwiftUI preview fixture",
+        "API focus: FoundationModels, LanguageModelSession, SystemLanguageModel",
+        "Skill route: foundation models, apple intelligence",
+        "Source concept: foundation models",
+        "Source concept: apple intelligence"
       ],
-      "digest_hash": "35844225deaf7beb215757510db91e5b8e276914a7f109d465090a372451e9c0",
+      "digest_hash": "d292652c86de32f28855dba83e1288bacc13b01775f8a211a4470a84a75f81d1",
       "example_files": [],
       "example_language": "none",
       "expected_result": "preview renders with real content fixture or records missing-context fallback",
@@ -1685,7 +1685,7 @@
       "owning_skill": "foundation-models",
       "path": "Create UI prototypes using agents in Xcode",
       "public_safe_code_examples": [],
-      "public_safe_digest_hash": "5f6bb64cef64c009c2a9f55b7e7c75e9b9ec14175650d651675d21dadcf5d61b",
+      "public_safe_digest_hash": "c35aa44cad0d48c771733be355cb0af2c7200305ab5e81967e6797d4c2c9d8b9",
       "public_safe_workflows": [
         "Prototype `foundation-models`: fixture SwiftUI preview generated from a bounded app screen request; expected preview renders with real content fixture or records missing-context fallback; fallback prototype request records missing context instead of fabricating UI data; target Xcode agent SwiftUI preview fixture; API `FoundationModels`; digest pinned."
       ],
@@ -1704,10 +1704,10 @@
         "apple-intelligence"
       ],
       "takeaways": [
-        "`Create UI prototypes using agents in Xcode` maps foundation-models, apple-intelligence work to fixture SwiftUI preview generated from a bounded app screen request; start implem...",
-        "For `Create UI prototypes using agents in Xcode`, expect preview renders with real content fixture or records missing-context fallback and assert prototype request records missi...",
-        "Bind `Create UI prototypes using agents in Xcode` to Xcode agent SwiftUI preview fixture so future prompt, model, or intent changes preserve the same observable behavior.",
-        "Keep `Create UI prototypes using agents in Xcode` provenance with indexed local resources, session notes, and the generated digest before expanding beyond the first workflow."
+        "Create UI prototypes using agents in Xcode: fixture SwiftUI preview generated from a bounded app screen request; route foundation-models, apple-intelligence.",
+        "Create UI prototypes using agents in Xcode: expected preview renders with real content fixture or records missing-context fallback.",
+        "Create UI prototypes using agents in Xcode: fallback prototype request records missing context instead of fabricating UI data.",
+        "Create UI prototypes using agents in Xcode: regression Xcode agent SwiftUI preview fixture; keep indexed local resources, session notes, and digest together."
       ],
       "title": "Create UI prototypes using agents in Xcode",
       "transcript_summary": "Create UI prototypes using agents in Xcode: public-safe WWDC distillation uses fixture SwiftUI preview generated from a bounded app screen request, expected result preview renders with real content fixture or records missing-context fallback, and fallback assertion prototype request records missing context instead of fabricating UI data.",
@@ -1730,24 +1730,24 @@
       "concepts": [
         "performance",
         "debugging",
-        "what foundation models apis",
-        "model always has right",
-        "building large language models",
-        "end session",
-        "building apps llms introduces",
-        "same prompt produce two"
+        "Instruments",
+        "os_signpost",
+        "LanguageModelSession",
+        "FoundationModels",
+        "Instruments trace boundaries for LanguageModelSession",
+        "LanguageModelSession run captured with Instruments/signposts"
       ],
       "content_cues": [
-        "what foundation models apis",
-        "model always has right",
-        "building large language models",
-        "end session",
-        "building apps llms introduces",
-        "same prompt produce two",
-        "evaluate quality intent response",
-        "recipe app"
+        "Fixture: LanguageModelSession run captured with Instruments/signposts",
+        "Expected result: trace records latency and model-call boundaries",
+        "Fallback assertion: profiling run records unavailable model state without issuing generation",
+        "Regression target: Instruments trace boundaries for LanguageModelSession",
+        "API focus: Instruments, os_signpost, LanguageModelSession",
+        "Skill route: performance, debugging",
+        "Source concept: Debug and profile agentic app experiences with Instruments",
+        "Source concept: what foundation models apis"
       ],
-      "digest_hash": "2099ded9e1826bcb5b0523742be6a5c7ceef95ebe8d6e431df43c0144e840c8f",
+      "digest_hash": "35fe1f5a3b1f82b0382ea722ab5545fc9b312678e0d164b452374c4d7efb1e2c",
       "example_files": [],
       "example_language": "none",
       "expected_result": "trace records latency and model-call boundaries",
@@ -1758,7 +1758,7 @@
       "owning_skill": "apple-ai-performance-debugging",
       "path": "Debug and profile agentic app experiences with Instruments",
       "public_safe_code_examples": [],
-      "public_safe_digest_hash": "327f69cb44f722fdd6af41874683f767dfed0e3c994717f5d1d3647acacbe020",
+      "public_safe_digest_hash": "534e0c770833c1b337469b97713396a00cd4a880ebef8b516a92121fbcf3b85e",
       "public_safe_workflows": [
         "Prototype `performance`: fixture LanguageModelSession run captured with Instruments/signposts; expected trace records latency and model-call boundaries; fallback profiling run records unavailable model state without issuing generation; target Instruments trace boundaries for LanguageModelSession; API `Instruments`; digest pinned."
       ],
@@ -1779,10 +1779,10 @@
         "debugging"
       ],
       "takeaways": [
-        "`Debug and profile agentic app experiences with Instruments` maps performance, debugging work to fixture LanguageModelSession run captured with Instruments/signposts; start impl...",
-        "For `Debug and profile agentic app experiences with Instruments`, expect trace records latency and model-call boundaries and assert profiling run records unavailable model state...",
-        "Bind `Debug and profile agentic app experiences with Instruments` to Instruments trace boundaries for LanguageModelSession so future prompt, model, or intent changes preserve th...",
-        "Keep `Debug and profile agentic app experiences with Instruments` provenance with linked Apple resources, session notes, and the generated digest before expanding beyond the fir..."
+        "Debug and profile agentic app experiences with: fixture LanguageModelSession run captured with Instruments/signposts; route performance, debugging.",
+        "Debug and profile agentic app experiences with: expected trace records latency and model-call boundaries.",
+        "Debug and profile agentic app experiences with: fallback profiling run records unavailable model state without issuing generation.",
+        "Debug and profile agentic app experiences with: regression Instruments trace boundaries for LanguageModelSession; keep linked Apple resources, session notes, and digest together."
       ],
       "title": "Debug and profile agentic app experiences with Instruments",
       "transcript_summary": "Debug and profile agentic app experiences with Instruments: public-safe WWDC distillation uses fixture LanguageModelSession run captured with Instruments/signposts, expected result trace records latency and model-call boundaries, and fallback assertion profiling run records unavailable model state without issuing generation.",
@@ -1804,23 +1804,23 @@
         "app intents",
         "siri",
         "shortcuts",
-        "new app intents capabilities",
-        "app intents framework lets",
-        "siri shortcuts app spotlight",
-        "app intents has engine",
-        "new app intents need"
+        "AppIntent",
+        "AppEntity",
+        "AppShortcut",
+        "CoreSpotlight",
+        "App Intent system-surface invocation"
       ],
       "content_cues": [
-        "new app intents capabilities",
-        "app intents framework lets",
-        "siri shortcuts app spotlight",
-        "app intents has engine",
-        "new app intents need",
-        "app content",
-        "live inside app",
-        "people app don"
+        "Fixture: AppIntent action with AppEntity resolution fixture",
+        "Expected result: system surface resolves the action result or unavailable state",
+        "Fallback assertion: unavailable app context is reported before side effects",
+        "Regression target: App Intent system-surface invocation",
+        "API focus: AppIntent, AppEntity, AppShortcut",
+        "Skill route: app intents, siri, shortcuts",
+        "Source concept: Discover new capabilities in the App Intents framework",
+        "Source concept: app intents"
       ],
-      "digest_hash": "38b5b3ac867e9a98b14a05ec33a8106bdaceee15c058a707091f13f846ff3487",
+      "digest_hash": "6300385cd5bcbf3077f414822383bbdb24d194ddec8539df6d0f315018e461c5",
       "example_files": [],
       "example_language": "none",
       "expected_result": "system surface resolves the action result or unavailable state",
@@ -1831,7 +1831,7 @@
       "owning_skill": "app-intents-apple-intelligence",
       "path": "Discover new capabilities in the App Intents framework",
       "public_safe_code_examples": [],
-      "public_safe_digest_hash": "d139d37fc748e261706da6434e82fab13aa8f380a51dc7341c32a3b9d73db972",
+      "public_safe_digest_hash": "55e8bf67712e113b342aacb4357d2fce5e82bf3a5c262243473ff169d443b5d5",
       "public_safe_workflows": [
         "Prototype `app-intents`: fixture AppIntent action with AppEntity resolution fixture; expected system surface resolves the action result or unavailable state; fallback unavailable app context is reported before side effects; target App Intent system-surface invocation; API `AppIntent`; digest pinned."
       ],
@@ -1858,10 +1858,10 @@
         "shortcuts"
       ],
       "takeaways": [
-        "`Discover new capabilities in the App Intents framework` maps app-intents, siri work to fixture AppIntent action with AppEntity resolution fixture; start implementation by namin...",
-        "For `Discover new capabilities in the App Intents framework`, expect system surface resolves the action result or unavailable state and assert unavailable app context is reporte...",
-        "Bind `Discover new capabilities in the App Intents framework` to App Intent system-surface invocation so future prompt, model, or intent changes preserve the same observable beh...",
-        "Keep `Discover new capabilities in the App Intents framework` provenance with linked Apple resources, session notes, and the generated digest before expanding beyond the first w..."
+        "Discover new capabilities in the App Intents: fixture AppIntent action with AppEntity resolution fixture; route app-intents, siri.",
+        "Discover new capabilities in the App Intents: expected system surface resolves the action result or unavailable state.",
+        "Discover new capabilities in the App Intents: fallback unavailable app context is reported before side effects.",
+        "Discover new capabilities in the App Intents: regression App Intent system-surface invocation; keep linked Apple resources, session notes, and digest together."
       ],
       "title": "Discover new capabilities in the App Intents framework",
       "transcript_summary": "Discover new capabilities in the App Intents framework: public-safe WWDC distillation uses fixture AppIntent action with AppEntity resolution fixture, expected result system surface resolves the action result or unavailable state, and fallback assertion unavailable app context is reported before side effects.",
@@ -1884,24 +1884,24 @@
       "concepts": [
         "core ai",
         "runtime",
-        "define export pytorch model",
-        "define simple model",
-        "model mlp",
-        "run inference core",
-        "convert core",
-        "core program converter"
+        "CoreAI",
+        "AIModel",
+        "AIModelAsset",
+        "InferenceFunction",
+        "Core AI model-loading and inference boundary",
+        "Core AI model asset loaded with declared input and output contract"
       ],
       "content_cues": [
-        "define export pytorch model",
-        "define simple model",
-        "model mlp",
-        "run inference core",
-        "convert core",
-        "core program converter",
-        "core program",
-        "asset core program"
+        "Fixture: Core AI model asset loaded with declared input and output contract",
+        "Expected result: Core AI inference returns typed output or model-unavailable fallback",
+        "Fallback assertion: missing model asset fails before runtime inference",
+        "Regression target: Core AI model-loading and inference boundary",
+        "API focus: CoreAI, AIModel, AIModelAsset",
+        "Skill route: core ai, runtime",
+        "Source concept: Dive into Core AI model authoring and optimization",
+        "Source concept: core ai"
       ],
-      "digest_hash": "900ff1de01303dcb8a744ef913d4e7a6bc53ec54e34be5496ebc68c845610622",
+      "digest_hash": "b20a4c197ad2dc4c5425063b341ab38985541a68377b340422c80aa32e519a0f",
       "example_files": [
         "Dive into Core AI model authoring and optimization/Code Examples.swift"
       ],
@@ -1916,7 +1916,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `CoreAI`: fixture Core AI model asset loaded with declared input and output contract; expected Core AI inference returns typed output or model-unavailable fallback; fallback missing model asset fails before runtime inference; regression Core AI model-loading and inference boundary."
       ],
-      "public_safe_digest_hash": "6e9711160601c56b2d1a58ed60d747f94cbd6d565a5bd7d58030085fd6e72640",
+      "public_safe_digest_hash": "09a9df1c1c01bbe4fd44e2e15ee842e16858ead26eaed2fc0e20edcbf0d988a8",
       "public_safe_workflows": [
         "Prototype `core-ai`: fixture Core AI model asset loaded with declared input and output contract; expected Core AI inference returns typed output or model-unavailable fallback; fallback missing model asset fails before runtime inference; target Core AI model-loading and inference boundary; API `CoreAI`; digest pinned."
       ],
@@ -1959,10 +1959,10 @@
         "runtime"
       ],
       "takeaways": [
-        "`Dive into Core AI model authoring and optimization` maps core-ai, runtime work to fixture Core AI model asset loaded with declared input and output contract; start implementati...",
-        "For `Dive into Core AI model authoring and optimization`, expect Core AI inference returns typed output or model-unavailable fallback and assert missing model asset fails before...",
-        "Bind `Dive into Core AI model authoring and optimization` to Core AI model-loading and inference boundary so future prompt, model, or intent changes preserve the same observable...",
-        "Keep `Dive into Core AI model authoring and optimization` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first work..."
+        "Dive into Core AI model authoring and: fixture Core AI model asset loaded with declared input and output contract; route core-ai, runtime.",
+        "Dive into Core AI model authoring and: expected Core AI inference returns typed output or model-unavailable fallback.",
+        "Dive into Core AI model authoring and: fallback missing model asset fails before runtime inference.",
+        "Dive into Core AI model authoring and: regression Core AI model-loading and inference boundary; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Dive into Core AI model authoring and optimization",
       "transcript_summary": "Dive into Core AI model authoring and optimization: public-safe WWDC distillation uses fixture Core AI model asset loaded with declared input and output contract, expected result Core AI inference returns typed output or model-unavailable fallback, and fallback assertion missing model asset fails before runtime inference.",
@@ -1981,23 +1981,23 @@
         "app intents",
         "siri",
         "shortcuts",
-        "schema parameters",
-        "donate intent parameters result",
-        "intent sendmessageintent",
-        "isshared used compute ownership",
-        "structured search intentvaluequer"
+        "AppIntent",
+        "AppEntity",
+        "AppShortcut",
+        "App Intent system-surface invocation",
+        "AppIntent action with AppEntity resolution fixture"
       ],
       "content_cues": [
-        "schema parameters",
-        "donate intent parameters result",
-        "intent sendmessageintent",
-        "isshared used compute ownership",
-        "structured search intentvaluequer",
-        "structured search songs playlists",
-        "re-run siri search app",
-        "intent re-runs siri search"
+        "Fixture: AppIntent action with AppEntity resolution fixture",
+        "Expected result: system surface resolves the action result or unavailable state",
+        "Fallback assertion: unavailable app context is reported before side effects",
+        "Regression target: App Intent system-surface invocation",
+        "API focus: AppIntent, AppEntity, AppShortcut",
+        "Skill route: app intents, siri, shortcuts",
+        "Source concept: Explore advanced App Intents features for Siri and Apple Intelligence",
+        "Source concept: app intents"
       ],
-      "digest_hash": "6d72baa8e52a5a22984fbaddf441949743240b9ac4522336ab181152bf71196a",
+      "digest_hash": "8d9dddd78da25790b620918c22c6f8ce614dee862144741e9e329a9f6c88a804",
       "example_files": [
         "Explore advanced App Intents features for Siri and Apple Intelligence/Code Examples.swift"
       ],
@@ -2012,7 +2012,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `AppIntent`: fixture AppIntent action with AppEntity resolution fixture; expected system surface resolves the action result or unavailable state; fallback unavailable app context is reported before side effects; regression App Intent system-surface invocation."
       ],
-      "public_safe_digest_hash": "4e96b7c2f01a75c94a685354e7a256ba0ec9bdb2da8420a5e596ef5c07e2939d",
+      "public_safe_digest_hash": "01d8b43925fe90bdcbe6ce9dafef5122dd3974d93011ffd1a70b0b085205b513",
       "public_safe_workflows": [
         "Prototype `app-intents`: fixture AppIntent action with AppEntity resolution fixture; expected system surface resolves the action result or unavailable state; fallback unavailable app context is reported before side effects; target App Intent system-surface invocation; API `AppIntent`; digest pinned."
       ],
@@ -2064,10 +2064,10 @@
         "shortcuts"
       ],
       "takeaways": [
-        "`Explore advanced App Intents features for Siri and Apple Intelligence` maps app-intents, siri work to fixture AppIntent action with AppEntity resolution fixture; start implemen...",
-        "For `Explore advanced App Intents features for Siri and Apple Intelligence`, expect system surface resolves the action result or unavailable state and assert unavailable app con...",
-        "Bind `Explore advanced App Intents features for Siri and Apple Intelligence` to App Intent system-surface invocation so future prompt, model, or intent changes preserve the same...",
-        "Keep `Explore advanced App Intents features for Siri and Apple Intelligence` provenance with linked Apple resources, swift examples, and the generated digest before expanding be..."
+        "Explore advanced App Intents features for Siri: fixture AppIntent action with AppEntity resolution fixture; route app-intents, siri.",
+        "Explore advanced App Intents features for Siri: expected system surface resolves the action result or unavailable state.",
+        "Explore advanced App Intents features for Siri: fallback unavailable app context is reported before side effects.",
+        "Explore advanced App Intents features for Siri: regression App Intent system-surface invocation; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Explore advanced App Intents features for Siri and Apple Intelligence",
       "transcript_summary": "Explore advanced App Intents features for Siri and Apple Intelligence: public-safe WWDC distillation uses fixture AppIntent action with AppEntity resolution fixture, expected result system surface resolves the action result or unavailable state, and fallback assertion unavailable app context is reported before side effects.",
@@ -2088,24 +2088,24 @@
       "concepts": [
         "evaluations",
         "metrics",
-        "book tracking app",
-        "app generates tags make",
-        "meaningfully narrow search",
-        "model judge alignment dataset",
-        "model judge alignment evaluation",
-        "data data"
+        "Evaluations",
+        "Dataset",
+        "Metric",
+        "MLModel",
+        "agentic evaluation metric stability",
+        "evaluation dataset row with prompt, tool, and expected rubric fields"
       ],
       "content_cues": [
-        "book tracking app",
-        "app generates tags make",
-        "meaningfully narrow search",
-        "model judge alignment dataset",
-        "model judge alignment evaluation",
-        "data data",
-        "evaluators same model judge",
-        "model judge alignment tests"
+        "Fixture: evaluation dataset row with prompt, tool, and expected rubric fields",
+        "Expected result: evaluation metric records pass/fail output with review notes",
+        "Fallback assertion: missing dataset or model access records an unavailable evaluation result",
+        "Regression target: agentic evaluation metric stability",
+        "API focus: Evaluations, Dataset, Metric",
+        "Skill route: evaluations, metrics",
+        "Source concept: book tracking app",
+        "Source concept: app generates tags make"
       ],
-      "digest_hash": "4924d3116aa6ffc7fe8867aa5ac7bde4636915855b2f76835cdb93ffce133002",
+      "digest_hash": "5cc352b9306b74bdd4c0af80e490174e7ebd0dc8c75ad000d394ff24d28d9da4",
       "example_files": [
         "Improve your prompts by hill-climbing with Evaluations/Code Examples.swift"
       ],
@@ -2120,7 +2120,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `Evaluations`: fixture evaluation dataset row with prompt, tool, and expected rubric fields; expected evaluation metric records pass/fail output with review notes; fallback missing dataset or model access records an unavailable evaluation result; regression agentic evaluation metric stability."
       ],
-      "public_safe_digest_hash": "469748d9934d59d7050af97399a2e5356e20a209435313d1a63fd979b80c5d16",
+      "public_safe_digest_hash": "d63b04d185344a8aa14d1ead9a931079b40a94dca8a3c1773f51384a989cf823",
       "public_safe_workflows": [
         "Prototype `evaluations`: fixture evaluation dataset row with prompt, tool, and expected rubric fields; expected evaluation metric records pass/fail output with review notes; fallback missing dataset or model access records an unavailable evaluation result; target agentic evaluation metric stability; API `Evaluations`; digest pinned."
       ],
@@ -2151,10 +2151,10 @@
         "metrics"
       ],
       "takeaways": [
-        "`Improve your prompts by hill-climbing with Evaluations` maps evaluations, metrics work to fixture evaluation dataset row with prompt, tool, and expected rubric fields; start im...",
-        "For `Improve your prompts by hill-climbing with Evaluations`, expect evaluation metric records pass/fail output with review notes and assert missing dataset or model access reco...",
-        "Bind `Improve your prompts by hill-climbing with Evaluations` to agentic evaluation metric stability so future prompt, model, or intent changes preserve the same observable beha...",
-        "Keep `Improve your prompts by hill-climbing with Evaluations` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first..."
+        "Improve your prompts by hill-climbing with: fixture evaluation dataset row with prompt, tool, and expected rubric fields; route evaluations, metrics.",
+        "Improve your prompts by hill-climbing with: expected evaluation metric records pass/fail output with review notes.",
+        "Improve your prompts by hill-climbing with: fallback missing dataset or model access records an unavailable evaluation result.",
+        "Improve your prompts by hill-climbing with: regression agentic evaluation metric stability; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Improve your prompts by hill-climbing with Evaluations",
       "transcript_summary": "Improve your prompts by hill-climbing with Evaluations: public-safe WWDC distillation uses fixture evaluation dataset row with prompt, tool, and expected rubric fields, expected result evaluation metric records pass/fail output with review notes, and fallback assertion missing dataset or model access records an unavailable evaluation result.",
@@ -2177,24 +2177,24 @@
       "concepts": [
         "core ai",
         "runtime",
-        "load run sam3 image",
-        "load language model create",
-        "create model instance",
-        "model await coreailanguagemodel",
-        "create session model",
-        "session languagemodelsession"
+        "CoreAI",
+        "AIModel",
+        "AIModelAsset",
+        "InferenceFunction",
+        "Core AI model-loading and inference boundary",
+        "Core AI model asset loaded with declared input and output contract"
       ],
       "content_cues": [
-        "load run sam3 image",
-        "load language model create",
-        "create model instance",
-        "model await coreailanguagemodel",
-        "create session model",
-        "session languagemodelsession",
-        "response await session",
-        "compile core model ahead"
+        "Fixture: Core AI model asset loaded with declared input and output contract",
+        "Expected result: Core AI inference returns typed output or model-unavailable fallback",
+        "Fallback assertion: missing model asset fails before runtime inference",
+        "Regression target: Core AI model-loading and inference boundary",
+        "API focus: CoreAI, AIModel, AIModelAsset",
+        "Skill route: core ai, runtime",
+        "Source concept: Integrate on-device AI models into your app using Core AI",
+        "Source concept: core ai"
       ],
-      "digest_hash": "1e68395f6d2589672578e15eb3c592a3e51a6af684f7fd3f03fba1c4361e3e49",
+      "digest_hash": "69d34e13636ff005afe88f1999a27e6405092ba158a5f96fa89d133ca3daa0c1",
       "example_files": [
         "Integrate on-device AI models into your app using Core AI/Code Examples.swift"
       ],
@@ -2209,7 +2209,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `CoreAI`: fixture Core AI model asset loaded with declared input and output contract; expected Core AI inference returns typed output or model-unavailable fallback; fallback missing model asset fails before runtime inference; regression Core AI model-loading and inference boundary."
       ],
-      "public_safe_digest_hash": "98dc97f98ba7e7c296ef5815b78ba17d3fb7b2ccbddc70aa42fa27d09e5bd70e",
+      "public_safe_digest_hash": "1ebd220e56e486906f94497221a5f14862c0bbc2d7898aba03570a9bf82fe58c",
       "public_safe_workflows": [
         "Prototype `core-ai`: fixture Core AI model asset loaded with declared input and output contract; expected Core AI inference returns typed output or model-unavailable fallback; fallback missing model asset fails before runtime inference; target Core AI model-loading and inference boundary; API `CoreAI`; digest pinned."
       ],
@@ -2252,10 +2252,10 @@
         "runtime"
       ],
       "takeaways": [
-        "`Integrate on-device AI models into your app using Core AI` maps core-ai, runtime work to fixture Core AI model asset loaded with declared input and output contract; start imple...",
-        "For `Integrate on-device AI models into your app using Core AI`, expect Core AI inference returns typed output or model-unavailable fallback and assert missing model asset fails...",
-        "Bind `Integrate on-device AI models into your app using Core AI` to Core AI model-loading and inference boundary so future prompt, model, or intent changes preserve the same obs...",
-        "Keep `Integrate on-device AI models into your app using Core AI` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the fir..."
+        "Integrate on-device AI models into your app: fixture Core AI model asset loaded with declared input and output contract; route core-ai, runtime.",
+        "Integrate on-device AI models into your app: expected Core AI inference returns typed output or model-unavailable fallback.",
+        "Integrate on-device AI models into your app: fallback missing model asset fails before runtime inference.",
+        "Integrate on-device AI models into your app: regression Core AI model-loading and inference boundary; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Integrate on-device AI models into your app using Core AI",
       "transcript_summary": "Integrate on-device AI models into your app using Core AI: public-safe WWDC distillation uses fixture Core AI model asset loaded with declared input and output contract, expected result Core AI inference returns typed output or model-unavailable fallback, and fallback assertion missing model asset fails before runtime inference.",
@@ -2278,24 +2278,24 @@
       "concepts": [
         "core spotlight",
         "search",
-        "ask model foundation models",
-        "response await session",
-        "tool ready search app",
-        "tool spotlightsearchtool",
-        "search file paths app",
-        "add spotlightsearchtool session"
+        "CoreSpotlight",
+        "CSSearchableItem",
+        "IntentValueQuery",
+        "FoundationModels",
+        "Core Spotlight grounded-search behavior",
+        "Core Spotlight indexed item query grounded by app-owned content"
       ],
       "content_cues": [
-        "ask model foundation models",
-        "response await session",
-        "tool ready search app",
-        "tool spotlightsearchtool",
-        "search file paths app",
-        "add spotlightsearchtool session",
-        "session languagemodelsession",
-        "await reply tool"
+        "Fixture: Core Spotlight indexed item query grounded by app-owned content",
+        "Expected result: search tool returns cited indexed results or no-result fallback",
+        "Fallback assertion: empty or unavailable index returns a bounded no-result response",
+        "Regression target: Core Spotlight grounded-search behavior",
+        "API focus: CoreSpotlight, CSSearchableItem, IntentValueQuery",
+        "Skill route: core spotlight, search",
+        "Source concept: LLM search using Core Spotlight",
+        "Source concept: core spotlight"
       ],
-      "digest_hash": "65852155aa8391d2ee6b0cddcf98edf7e7eb00ef96003059b94deca876c3e2f2",
+      "digest_hash": "1833bba02cb5a838800e134cb6ba97ab6e1ca600eb7a987110acdc7f93915298",
       "example_files": [
         "LLM search using Core Spotlight/Code Examples.swift"
       ],
@@ -2310,7 +2310,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `CoreSpotlight`: fixture Core Spotlight indexed item query grounded by app-owned content; expected search tool returns cited indexed results or no-result fallback; fallback empty or unavailable index returns a bounded no-result response; regression Core Spotlight grounded-search behavior."
       ],
-      "public_safe_digest_hash": "ca5ec963a7b0208c6cdb9e05c072b10767bb009935463d376dc580ea1406a9cb",
+      "public_safe_digest_hash": "39df24118d78fa825a7bbabcea5123bcb730ca830d37974b646ba7ac4ab5be63",
       "public_safe_workflows": [
         "Prototype `core-spotlight`: fixture Core Spotlight indexed item query grounded by app-owned content; expected search tool returns cited indexed results or no-result fallback; fallback empty or unavailable index returns a bounded no-result response; target Core Spotlight grounded-search behavior; API `CoreSpotlight`; digest pinned."
       ],
@@ -2336,10 +2336,10 @@
         "search"
       ],
       "takeaways": [
-        "`LLM search using Core Spotlight` maps core-spotlight, search work to fixture Core Spotlight indexed item query grounded by app-owned content; start implementation by naming the...",
-        "For `LLM search using Core Spotlight`, expect search tool returns cited indexed results or no-result fallback and assert empty or unavailable index returns a bounded no-result r...",
-        "Bind `LLM search using Core Spotlight` to Core Spotlight grounded-search behavior so future prompt, model, or intent changes preserve the same observable behavior.",
-        "Keep `LLM search using Core Spotlight` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow."
+        "LLM search using Core Spotlight: fixture Core Spotlight indexed item query grounded by app-owned content; route core-spotlight, search.",
+        "LLM search using Core Spotlight: expected search tool returns cited indexed results or no-result fallback.",
+        "LLM search using Core Spotlight: fallback empty or unavailable index returns a bounded no-result response.",
+        "LLM search using Core Spotlight: regression Core Spotlight grounded-search behavior; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "LLM search using Core Spotlight",
       "transcript_summary": "LLM search using Core Spotlight: public-safe WWDC distillation uses fixture Core Spotlight indexed item query grounded by app-owned content, expected result search tool returns cited indexed results or no-result fallback, and fallback assertion empty or unavailable index returns a bounded no-result response.",
@@ -2362,24 +2362,24 @@
       "concepts": [
         "foundation models",
         "apple intelligence",
-        "had new core framework",
-        "new evaluations framework",
-        "well swift runtime utilities",
-        "manager evaluations framework team",
-        "core team",
-        "complex models"
+        "Evaluations",
+        "Dataset",
+        "Metric",
+        "FoundationModels",
+        "Foundation Models session output contract",
+        "LanguageModelSession prompt with bounded app context"
       ],
       "content_cues": [
-        "had new core framework",
-        "new evaluations framework",
-        "well swift runtime utilities",
-        "manager evaluations framework team",
-        "core team",
-        "complex models",
-        "foundation models framework team",
-        "think new image input"
+        "Fixture: LanguageModelSession prompt with bounded app context",
+        "Expected result: model session returns structured or streamed output or unavailable fallback",
+        "Fallback assertion: SystemLanguageModel availability is checked before session execution",
+        "Regression target: Foundation Models session output contract",
+        "API focus: Evaluations, Dataset, Metric",
+        "Skill route: foundation models, apple intelligence",
+        "Source concept: Machine Learning & AI Group Lab",
+        "Source concept: foundation models"
       ],
-      "digest_hash": "f0dce4a82044dd7a25a6c51fe066ef19ab4707bed8a81e7aa31e1c9fd49cb6d4",
+      "digest_hash": "e8e50aec8b1cc7b772c6c46ce0c776808666af3b7aaf4287cd2d0ce972e332d2",
       "example_files": [],
       "example_language": "none",
       "expected_result": "model session returns structured or streamed output or unavailable fallback",
@@ -2390,7 +2390,7 @@
       "owning_skill": "foundation-models",
       "path": "Machine Learning & AI Group Lab.md",
       "public_safe_code_examples": [],
-      "public_safe_digest_hash": "539de2564ef73f63536cf1864b148f6f4bce7008e6678cadb4716879057c8ff0",
+      "public_safe_digest_hash": "5bf9bcd8017a94f68d3196a98fd0812719ca243be42834956b8affa7e51925e8",
       "public_safe_workflows": [
         "Prototype `foundation-models`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; target Foundation Models session output contract; API `Evaluations`; digest pinned."
       ],
@@ -2409,10 +2409,10 @@
         "apple-intelligence"
       ],
       "takeaways": [
-        "`Machine Learning & AI Group Lab` maps foundation-models, apple-intelligence work to fixture LanguageModelSession prompt with bounded app context; start implementation by naming...",
-        "For `Machine Learning & AI Group Lab`, expect model session returns structured or streamed output or unavailable fallback and assert SystemLanguageModel availability is checked...",
-        "Bind `Machine Learning & AI Group Lab` to Foundation Models session output contract so future prompt, model, or intent changes preserve the same observable behavior.",
-        "Keep `Machine Learning & AI Group Lab` provenance with indexed local resources, session notes, and the generated digest before expanding beyond the first workflow."
+        "Machine Learning & AI Group Lab: fixture LanguageModelSession prompt with bounded app context; route foundation-models, apple-intelligence.",
+        "Machine Learning & AI Group Lab: expected model session returns structured or streamed output or unavailable fallback.",
+        "Machine Learning & AI Group Lab: fallback SystemLanguageModel availability is checked before session execution.",
+        "Machine Learning & AI Group Lab: regression Foundation Models session output contract; keep indexed local resources, session notes, and digest together."
       ],
       "title": "Machine Learning & AI Group Lab",
       "transcript_summary": "Machine Learning & AI Group Lab: public-safe WWDC distillation uses fixture LanguageModelSession prompt with bounded app context, expected result model session returns structured or streamed output or unavailable fallback, and fallback assertion SystemLanguageModel availability is checked before session execution.",
@@ -2435,24 +2435,24 @@
       "concepts": [
         "core ai",
         "runtime",
-        "giving introduction core",
-        "new models capabilities previously",
-        "core built help harness",
-        "core marks next evolution",
-        "core inference framework powering",
-        "bringing same power app"
+        "CoreAI",
+        "AIModel",
+        "AIModelAsset",
+        "InferenceFunction",
+        "Core AI model-loading and inference boundary",
+        "Core AI model asset loaded with declared input and output contract"
       ],
       "content_cues": [
-        "giving introduction core",
-        "new models capabilities previously",
-        "core built help harness",
-        "core marks next evolution",
-        "core inference framework powering",
-        "bringing same power app",
-        "core more than just",
-        "covering model deployment lifecycle"
+        "Fixture: Core AI model asset loaded with declared input and output contract",
+        "Expected result: Core AI inference returns typed output or model-unavailable fallback",
+        "Fallback assertion: missing model asset fails before runtime inference",
+        "Regression target: Core AI model-loading and inference boundary",
+        "API focus: CoreAI, AIModel, AIModelAsset",
+        "Skill route: core ai, runtime",
+        "Source concept: Meet Core AI",
+        "Source concept: core ai"
       ],
-      "digest_hash": "6f8efb0135a93f199aaae67b35f74b5db8f971cc76a77cf762841de238f3e020",
+      "digest_hash": "dc14172eaed8204f497e2faa4cd34d5643472c0d3d747b90cc44daa0a0b0a5c6",
       "example_files": [
         "Meet Core AI/Sample Code.swift"
       ],
@@ -2467,7 +2467,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Sample Code.swift) to test `CoreAI`: fixture Core AI model asset loaded with declared input and output contract; expected Core AI inference returns typed output or model-unavailable fallback; fallback missing model asset fails before runtime inference; regression Core AI model-loading and inference boundary."
       ],
-      "public_safe_digest_hash": "130b72a7cc8be047d8ffed0ccb0271124fb924a9a4f0e4b24194ead9a03ad690",
+      "public_safe_digest_hash": "6df12cb9bf51deda370039be55dadef6be85214205b828052527f34b5d1bc410",
       "public_safe_workflows": [
         "Prototype `core-ai`: fixture Core AI model asset loaded with declared input and output contract; expected Core AI inference returns typed output or model-unavailable fallback; fallback missing model asset fails before runtime inference; target Core AI model-loading and inference boundary; API `CoreAI`; digest pinned."
       ],
@@ -2515,10 +2515,10 @@
         "runtime"
       ],
       "takeaways": [
-        "`Meet Core AI` maps core-ai, runtime work to fixture Core AI model asset loaded with declared input and output contract; start implementation by naming the API boundary and expe...",
-        "For `Meet Core AI`, expect Core AI inference returns typed output or model-unavailable fallback and assert missing model asset fails before runtime inference.",
-        "Bind `Meet Core AI` to Core AI model-loading and inference boundary so future prompt, model, or intent changes preserve the same observable behavior.",
-        "Keep `Meet Core AI` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow."
+        "Meet Core AI: fixture Core AI model asset loaded with declared input and output contract; route core-ai, runtime.",
+        "Meet Core AI: expected Core AI inference returns typed output or model-unavailable fallback.",
+        "Meet Core AI: fallback missing model asset fails before runtime inference.",
+        "Meet Core AI: regression Core AI model-loading and inference boundary; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Meet Core AI",
       "transcript_summary": "Meet Core AI: public-safe WWDC distillation uses fixture Core AI model asset loaded with declared input and output contract, expected result Core AI inference returns typed output or model-unavailable fallback, and fallback assertion missing model asset fails before runtime inference.",
@@ -2539,24 +2539,24 @@
       "concepts": [
         "evaluations",
         "metrics",
-        "run swift testing optimization",
-        "powerful programming language",
-        "build model judge",
-        "add app context modeljudgeprompt",
-        "introduce evaluations framework",
-        "new framework measures quality"
+        "Evaluations",
+        "Dataset",
+        "Metric",
+        "MLModel",
+        "agentic evaluation metric stability",
+        "evaluation dataset row with prompt, tool, and expected rubric fields"
       ],
       "content_cues": [
-        "run swift testing optimization",
-        "powerful programming language",
-        "build model judge",
-        "add app context modeljudgeprompt",
-        "introduce evaluations framework",
-        "new framework measures quality",
-        "on-device models",
-        "same models which power"
+        "Fixture: evaluation dataset row with prompt, tool, and expected rubric fields",
+        "Expected result: evaluation metric records pass/fail output with review notes",
+        "Fallback assertion: missing dataset or model access records an unavailable evaluation result",
+        "Regression target: agentic evaluation metric stability",
+        "API focus: Evaluations, Dataset, Metric",
+        "Skill route: evaluations, metrics",
+        "Source concept: Meet the Evaluations framework",
+        "Source concept: run swift testing optimization"
       ],
-      "digest_hash": "f18f4043e7436b17876affeb11881086dd665d75b949ba93a2a1d5ac5644fafd",
+      "digest_hash": "8da06c0501995bed9c13beea2c0a33169de194a621d5b19b766d49ef99e1ac97",
       "example_files": [
         "Meet the Evaluations framework/Code Samples.swift"
       ],
@@ -2571,7 +2571,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Samples.swift) to test `Evaluations`: fixture evaluation dataset row with prompt, tool, and expected rubric fields; expected evaluation metric records pass/fail output with review notes; fallback missing dataset or model access records an unavailable evaluation result; regression agentic evaluation metric stability."
       ],
-      "public_safe_digest_hash": "ad495dd24fd5ef156507a9cc33f7bc4154fbb804f612c9e69bd0a63d0640c92f",
+      "public_safe_digest_hash": "37f34cf1e9a780593cade617f24e7ebf4c183da64576e6d57344e07b414a49ea",
       "public_safe_workflows": [
         "Prototype `evaluations`: fixture evaluation dataset row with prompt, tool, and expected rubric fields; expected evaluation metric records pass/fail output with review notes; fallback missing dataset or model access records an unavailable evaluation result; target agentic evaluation metric stability; API `Evaluations`; digest pinned."
       ],
@@ -2607,10 +2607,10 @@
         "metrics"
       ],
       "takeaways": [
-        "`Meet the Evaluations framework` maps evaluations, metrics work to fixture evaluation dataset row with prompt, tool, and expected rubric fields; start implementation by naming t...",
-        "For `Meet the Evaluations framework`, expect evaluation metric records pass/fail output with review notes and assert missing dataset or model access records an unavailable evalu...",
-        "Bind `Meet the Evaluations framework` to agentic evaluation metric stability so future prompt, model, or intent changes preserve the same observable behavior.",
-        "Keep `Meet the Evaluations framework` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow."
+        "Meet the Evaluations framework: fixture evaluation dataset row with prompt, tool, and expected rubric fields; route evaluations, metrics.",
+        "Meet the Evaluations framework: expected evaluation metric records pass/fail output with review notes.",
+        "Meet the Evaluations framework: fallback missing dataset or model access records an unavailable evaluation result.",
+        "Meet the Evaluations framework: regression agentic evaluation metric stability; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Meet the Evaluations framework",
       "transcript_summary": "Meet the Evaluations framework: public-safe WWDC distillation uses fixture evaluation dataset row with prompt, tool, and expected rubric fields, expected result evaluation metric records pass/fail output with review notes, and fallback assertion missing dataset or model access records an unavailable evaluation result.",
@@ -2627,24 +2627,24 @@
       "concepts": [
         "audio",
         "music",
-        "init session",
-        "session await musicunderstandingsession",
-        "results await session",
-        "inside session result",
-        "streaming api loudness",
-        "session musicunderstandingsession"
+        "MusicUnderstanding",
+        "MusicAnalysis",
+        "Music Understanding analysis output contract",
+        "MusicUnderstanding analysis request with bounded audio provider input",
+        "Meet the Music Understanding framework",
+        "streaming api loudness"
       ],
       "content_cues": [
-        "init session",
-        "session await musicunderstandingsession",
-        "results await session",
-        "inside session result",
-        "streaming api loudness",
-        "session musicunderstandingsession",
-        "await result await session",
-        "await session"
+        "Fixture: MusicUnderstanding analysis request with bounded audio provider input",
+        "Expected result: analysis returns requested music signals or unavailable response",
+        "Fallback assertion: unsupported audio input returns an unavailable analysis result",
+        "Regression target: Music Understanding analysis output contract",
+        "API focus: MusicUnderstanding, MusicAnalysis",
+        "Skill route: audio, music",
+        "Source concept: Meet the Music Understanding framework",
+        "Source concept: streaming api loudness"
       ],
-      "digest_hash": "e8c9ebbf31d2cb840857ceb83c192cea443ce19d9b1e88e069117fada76c17d3",
+      "digest_hash": "017b2da6e417bce7914799f4b1dc85e1868740736eef02606a934b4a497ac9c7",
       "example_files": [
         "Meet the Music Understanding framework/Code Exmaples.swift"
       ],
@@ -2659,7 +2659,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Exmaples.swift) to test `MusicUnderstanding`: fixture MusicUnderstanding analysis request with bounded audio provider input; expected analysis returns requested music signals or unavailable response; fallback unsupported audio input returns an unavailable analysis result; regression Music Understanding analysis output contract."
       ],
-      "public_safe_digest_hash": "84d065dc42c8821fec64d6ea9a52c68efedd8a54298b067221aa79ce40ce4722",
+      "public_safe_digest_hash": "43607538b8b18413c33c74afcbaa3346cee4b46141d3d4f0e8fe4b3a12cc8633",
       "public_safe_workflows": [
         "Prototype `audio`: fixture MusicUnderstanding analysis request with bounded audio provider input; expected analysis returns requested music signals or unavailable response; fallback unsupported audio input returns an unavailable analysis result; target Music Understanding analysis output contract; API `MusicUnderstanding`; digest pinned."
       ],
@@ -2685,10 +2685,10 @@
         "music"
       ],
       "takeaways": [
-        "`Meet the Music Understanding framework` maps audio, music work to fixture MusicUnderstanding analysis request with bounded audio provider input; start implementation by naming...",
-        "For `Meet the Music Understanding framework`, expect analysis returns requested music signals or unavailable response and assert unsupported audio input returns an unavailable a...",
-        "Bind `Meet the Music Understanding framework` to Music Understanding analysis output contract so future prompt, model, or intent changes preserve the same observable behavior.",
-        "Keep `Meet the Music Understanding framework` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow."
+        "Meet the Music Understanding framework: fixture MusicUnderstanding analysis request with bounded audio provider input; route audio, music.",
+        "Meet the Music Understanding framework: expected analysis returns requested music signals or unavailable response.",
+        "Meet the Music Understanding framework: fallback unsupported audio input returns an unavailable analysis result.",
+        "Meet the Music Understanding framework: regression Music Understanding analysis output contract; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Meet the Music Understanding framework",
       "transcript_summary": "Meet the Music Understanding framework: public-safe WWDC distillation uses fixture MusicUnderstanding analysis request with bounded audio provider input, expected result analysis returns requested music signals or unavailable response, and fallback assertion unsupported audio input returns an unavailable analysis result.",
@@ -2709,24 +2709,24 @@
       "concepts": [
         "safety",
         "privacy",
-        "session languagemodelsession",
-        "risky tool",
-        "other tools",
-        "returns untrusted data",
-        "intent authentication policy",
-        "schema authentication policy"
+        "Tool",
+        "ToolCall",
+        "FoundationModels",
+        "MLModel",
+        "agentic safety and side-effect gating",
+        "agentic tool request with side-effect and privacy review inputs"
       ],
       "content_cues": [
-        "session languagemodelsession",
-        "risky tool",
-        "other tools",
-        "returns untrusted data",
-        "intent authentication policy",
-        "schema authentication policy",
-        "schema default authentication policy",
-        "large language models"
+        "Fixture: agentic tool request with side-effect and privacy review inputs",
+        "Expected result: safety review records allowed action or blocked fallback",
+        "Fallback assertion: unsafe or unavailable tool path is blocked before side effects",
+        "Regression target: agentic safety and side-effect gating",
+        "API focus: Tool, ToolCall, FoundationModels",
+        "Skill route: safety, privacy",
+        "Source concept: Secure your app - mitigate risks to agentic features",
+        "Source concept: risky tool"
       ],
-      "digest_hash": "22e3d9a57ce67f6ee37529396ee5c281656ceec7f6bc04c9d9525e769c12a683",
+      "digest_hash": "3c29d9f6f1229e82c856a10ead54323c7bfbf7c54614544e719c53c39ff3da6a",
       "example_files": [
         "Secure your app - mitigate risks to agentic features/Code Examples.swift"
       ],
@@ -2735,13 +2735,13 @@
       "fallback_assertion": "unsafe or unavailable tool path is blocked before side effects",
       "file_count": 3,
       "original_title": "Secure your app - mitigate risks to agentic features",
-      "os_relevance": "OS26+/OS27 relevance is a safety-review workflow for agentic features; verify API-specific availability separately before shipping side effects.",
+      "os_relevance": "OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.",
       "owning_skill": "apple-ai-safety-security",
       "path": "Secure your app - mitigate risks to agentic features",
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `Tool`: fixture agentic tool request with side-effect and privacy review inputs; expected safety review records allowed action or blocked fallback; fallback unsafe or unavailable tool path is blocked before side effects; regression agentic safety and side-effect gating."
       ],
-      "public_safe_digest_hash": "94074c995bc6f5e1488d9241b630333d21dd8c3cfe23f33d182021e568225938",
+      "public_safe_digest_hash": "6e271396740d234fa937f4cbb9f11117c65ce85c82193d2462b7a64da09c6bcf",
       "public_safe_workflows": [
         "Prototype `safety`: fixture agentic tool request with side-effect and privacy review inputs; expected safety review records allowed action or blocked fallback; fallback unsafe or unavailable tool path is blocked before side effects; target agentic safety and side-effect gating; API `Tool`; digest pinned."
       ],
@@ -2762,10 +2762,10 @@
         "privacy"
       ],
       "takeaways": [
-        "`Secure your app - mitigate risks to agentic features` maps safety, privacy work to fixture agentic tool request with side-effect and privacy review inputs; start implementation...",
-        "For `Secure your app - mitigate risks to agentic features`, expect safety review records allowed action or blocked fallback and assert unsafe or unavailable tool path is blocked...",
-        "Bind `Secure your app - mitigate risks to agentic features` to agentic safety and side-effect gating so future prompt, model, or intent changes preserve the same observable beha...",
-        "Keep `Secure your app - mitigate risks to agentic features` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first wo..."
+        "Secure your app - mitigate risks to agentic: fixture agentic tool request with side-effect and privacy review inputs; route safety, privacy.",
+        "Secure your app - mitigate risks to agentic: expected safety review records allowed action or blocked fallback.",
+        "Secure your app - mitigate risks to agentic: fallback unsafe or unavailable tool path is blocked before side effects.",
+        "Secure your app - mitigate risks to agentic: regression agentic safety and side-effect gating; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Secure your app - mitigate risks to agentic features",
       "transcript_summary": "Secure your app - mitigate risks to agentic features: public-safe WWDC distillation uses fixture agentic tool request with side-effect and privacy review inputs, expected result safety review records allowed action or blocked fallback, and fallback assertion unsafe or unavailable tool path is blocked before side effects.",
@@ -2779,29 +2779,32 @@
         "AppIntentsTesting",
         "AppIntent",
         "AppEntity",
-        "AppShortcut"
+        "AppShortcut",
+        "CoreSpotlight",
+        "CSSearchableItem",
+        "IntentValueQuery"
       ],
       "concepts": [
         "app intents",
         "testing",
-        "execute intent",
-        "make intent test-only",
-        "test-only intent",
-        "app xcuiapplication",
-        "title app",
-        "app intents framework core"
+        "AppIntentsTesting",
+        "AppIntent",
+        "AppEntity",
+        "AppShortcut",
+        "AppIntentsTesting resolution contract",
+        "AppIntent test case with resolved entity and parameter fixtures"
       ],
       "content_cues": [
-        "execute intent",
-        "make intent test-only",
-        "test-only intent",
-        "app xcuiapplication",
-        "title app",
-        "app intents framework core",
-        "app intents enables people",
-        "enables people shortcuts app"
+        "Fixture: AppIntent test case with resolved entity and parameter fixtures",
+        "Expected result: intent validation reports resolved output or explicit failure details",
+        "Fallback assertion: missing entity fixtures fail without invoking app side effects",
+        "Regression target: AppIntentsTesting resolution contract",
+        "API focus: AppIntentsTesting, AppIntent, AppEntity",
+        "Skill route: app intents, testing",
+        "Source concept: Validate your App Intents adoption with AppIntentsTesting",
+        "Source concept: app intents"
       ],
-      "digest_hash": "2b05ef4734a179ca399f204d595b843a2218c259a273da8dac2d1ef428006511",
+      "digest_hash": "802d68ee27788da10583df776f54dc934fa5e20913b35baae1cdedecbd8e0965",
       "example_files": [
         "Validate your App Intents adoption with AppIntentsTesting/Code Samples.swift"
       ],
@@ -2816,7 +2819,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Samples.swift) to test `AppIntentsTesting`: fixture AppIntent test case with resolved entity and parameter fixtures; expected intent validation reports resolved output or explicit failure details; fallback missing entity fixtures fail without invoking app side effects; regression AppIntentsTesting resolution contract."
       ],
-      "public_safe_digest_hash": "7bc4bb223e5c5722253ded0efdba72ef21f6a1f9070a87c35076abe84be1ea3a",
+      "public_safe_digest_hash": "10c4704656c0a934bc50513be19f220cd898303c39c46656d1c625435d0084d0",
       "public_safe_workflows": [
         "Prototype `app-intents`: fixture AppIntent test case with resolved entity and parameter fixtures; expected intent validation reports resolved output or explicit failure details; fallback missing entity fixtures fail without invoking app side effects; target AppIntentsTesting resolution contract; API `AppIntentsTesting`; digest pinned."
       ],
@@ -2842,10 +2845,10 @@
         "testing"
       ],
       "takeaways": [
-        "`Validate your App Intents adoption with AppIntentsTesting` maps app-intents, testing work to fixture AppIntent test case with resolved entity and parameter fixtures; start impl...",
-        "For `Validate your App Intents adoption with AppIntentsTesting`, expect intent validation reports resolved output or explicit failure details and assert missing entity fixtures...",
-        "Bind `Validate your App Intents adoption with AppIntentsTesting` to AppIntentsTesting resolution contract so future prompt, model, or intent changes preserve the same observable...",
-        "Keep `Validate your App Intents adoption with AppIntentsTesting` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the fir..."
+        "Validate your App Intents adoption with: fixture AppIntent test case with resolved entity and parameter fixtures; route app-intents, testing.",
+        "Validate your App Intents adoption with: expected intent validation reports resolved output or explicit failure details.",
+        "Validate your App Intents adoption with: fallback missing entity fixtures fail without invoking app side effects.",
+        "Validate your App Intents adoption with: regression AppIntentsTesting resolution contract; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "Validate your App Intents adoption with AppIntentsTesting",
       "transcript_summary": "Validate your App Intents adoption with AppIntentsTesting: public-safe WWDC distillation uses fixture AppIntent test case with resolved entity and parameter fixtures, expected result intent validation reports resolved output or explicit failure details, and fallback assertion missing entity fixtures fail without invoking app side effects.",
@@ -2868,24 +2871,24 @@
       "concepts": [
         "vision",
         "media",
-        "generate image caption foundation",
-        "generate caption image",
-        "response await session",
-        "create image-based tool",
-        "image imageattachment",
-        "vision tools"
+        "Vision",
+        "ImagePlayground",
+        "VisualIntelligence",
+        "FoundationModels",
+        "image understanding output contract",
+        "image understanding request with bounded visual input"
       ],
       "content_cues": [
-        "generate image caption foundation",
-        "generate caption image",
-        "response await session",
-        "create image-based tool",
-        "image imageattachment",
-        "vision tools",
-        "session languagemodelsession",
-        "vision framework team"
+        "Fixture: image understanding request with bounded visual input",
+        "Expected result: image analysis returns structured observations or unavailable fallback",
+        "Fallback assertion: unsupported image input returns an explicit unavailable result",
+        "Regression target: image understanding output contract",
+        "API focus: Vision, ImagePlayground, VisualIntelligence",
+        "Skill route: vision, media",
+        "Source concept: What\u2019s new in image understanding",
+        "Source concept: generate image caption foundation"
       ],
-      "digest_hash": "02d83eff28510998f9e60bfb9ba83dc91eb6e51492924d5edc137b3db105078d",
+      "digest_hash": "e3800e342d272fce3790068fdb59dabe5e463490274f534184abd3056a929519",
       "example_files": [
         "What\u2019s new in image understanding/Code Examples.swift"
       ],
@@ -2900,7 +2903,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `Vision`: fixture image understanding request with bounded visual input; expected image analysis returns structured observations or unavailable fallback; fallback unsupported image input returns an explicit unavailable result; regression image understanding output contract."
       ],
-      "public_safe_digest_hash": "4070963b6c991c0c419a89459d5ef2206e88d4d0df24c53cd281689ca32df9ca",
+      "public_safe_digest_hash": "63b0a3de55ea293ba9913a7e40f61376b3342ff0146dc7d6b6f50abb8c832c87",
       "public_safe_workflows": [
         "Prototype `vision`: fixture image understanding request with bounded visual input; expected image analysis returns structured observations or unavailable fallback; fallback unsupported image input returns an explicit unavailable result; target image understanding output contract; API `Vision`; digest pinned."
       ],
@@ -2926,10 +2929,10 @@
         "media"
       ],
       "takeaways": [
-        "`What\u2019s new in image understanding` maps vision, media work to fixture image understanding request with bounded visual input; start implementation by naming the API boundary and...",
-        "For `What\u2019s new in image understanding`, expect image analysis returns structured observations or unavailable fallback and assert unsupported image input returns an explicit una...",
-        "Bind `What\u2019s new in image understanding` to image understanding output contract so future prompt, model, or intent changes preserve the same observable behavior.",
-        "Keep `What\u2019s new in image understanding` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow."
+        "What\u2019s new in image understanding: fixture image understanding request with bounded visual input; route vision, media.",
+        "What\u2019s new in image understanding: expected image analysis returns structured observations or unavailable fallback.",
+        "What\u2019s new in image understanding: fallback unsupported image input returns an explicit unavailable result.",
+        "What\u2019s new in image understanding: regression image understanding output contract; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "What\u2019s new in image understanding",
       "transcript_summary": "What\u2019s new in image understanding: public-safe WWDC distillation uses fixture image understanding request with bounded visual input, expected result image analysis returns structured observations or unavailable fallback, and fallback assertion unsupported image input returns an explicit unavailable result.",
@@ -2951,23 +2954,23 @@
         "app intents",
         "siri",
         "shortcuts",
-        "combine actions perform apps",
-        "over model action new",
-        "feature lets persist data",
-        "app allows browse soups",
-        "app sends notification driver"
+        "AppIntent",
+        "AppEntity",
+        "AppShortcut",
+        "MLModel",
+        "App Intent system-surface invocation"
       ],
       "content_cues": [
-        "combine actions perform apps",
-        "over model action new",
-        "feature lets persist data",
-        "app allows browse soups",
-        "app sends notification driver",
-        "only runs when app",
-        "works well app provides",
-        "talk model action"
+        "Fixture: AppIntent action with AppEntity resolution fixture",
+        "Expected result: system surface resolves the action result or unavailable state",
+        "Fallback assertion: unavailable app context is reported before side effects",
+        "Regression target: App Intent system-surface invocation",
+        "API focus: AppIntent, AppEntity, AppShortcut",
+        "Skill route: app intents, siri, shortcuts",
+        "Source concept: app intents",
+        "Source concept: combine actions perform apps"
       ],
-      "digest_hash": "5de56a5ca3432ca196e8410a443463ee6941e105686f3d01585f61674529cc92",
+      "digest_hash": "86298252d1338623b08c8dede300153bad092c8548dd93fb8707555b73bab22d",
       "example_files": [
         "What\u2019s new in Shortcuts/Code Examples.swift"
       ],
@@ -2982,7 +2985,7 @@
       "public_safe_code_examples": [
         "Use swift outline (Code Examples.swift) to test `AppIntent`: fixture AppIntent action with AppEntity resolution fixture; expected system surface resolves the action result or unavailable state; fallback unavailable app context is reported before side effects; regression App Intent system-surface invocation."
       ],
-      "public_safe_digest_hash": "2133132b773c4e426f5fc45455f3e911d40ad538d95dcafc729603ef18857389",
+      "public_safe_digest_hash": "118dd4cdc791a4f361d8c1414ff317881e9e30a998e522deaaf3d17a0d3c7de9",
       "public_safe_workflows": [
         "Prototype `app-intents`: fixture AppIntent action with AppEntity resolution fixture; expected system surface resolves the action result or unavailable state; fallback unavailable app context is reported before side effects; target App Intent system-surface invocation; API `AppIntent`; digest pinned."
       ],
@@ -3009,10 +3012,10 @@
         "shortcuts"
       ],
       "takeaways": [
-        "`What\u2019s new in Shortcuts` maps app-intents, siri work to fixture AppIntent action with AppEntity resolution fixture; start implementation by naming the API boundary and expected...",
-        "For `What\u2019s new in Shortcuts`, expect system surface resolves the action result or unavailable state and assert unavailable app context is reported before side effects.",
-        "Bind `What\u2019s new in Shortcuts` to App Intent system-surface invocation so future prompt, model, or intent changes preserve the same observable behavior.",
-        "Keep `What\u2019s new in Shortcuts` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow."
+        "What\u2019s new in Shortcuts: fixture AppIntent action with AppEntity resolution fixture; route app-intents, siri.",
+        "What\u2019s new in Shortcuts: expected system surface resolves the action result or unavailable state.",
+        "What\u2019s new in Shortcuts: fallback unavailable app context is reported before side effects.",
+        "What\u2019s new in Shortcuts: regression App Intent system-surface invocation; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "What\u2019s new in Shortcuts",
       "transcript_summary": "What\u2019s new in Shortcuts: public-safe WWDC distillation uses fixture AppIntent action with AppEntity resolution fixture, expected result system surface resolves the action result or unavailable state, and fallback assertion unavailable app context is reported before side effects.",
@@ -3023,36 +3026,36 @@
     },
     {
       "apis_or_symbols": [
-        "Vision",
-        "ImagePlayground",
-        "VisualIntelligence",
-        "FoundationModels",
+        "apple_fm_sdk",
+        "fm CLI",
         "LanguageModelSession",
+        "FoundationModels",
         "SystemLanguageModel",
-        "MLModel",
-        "MLComputePlan"
+        "Tool",
+        "ToolCall",
+        "ImagePlayground"
       ],
       "concepts": [
         "foundation models",
         "apple intelligence",
-        "model systemlanguagemodel",
-        "count await model",
-        "insert attachable image types",
-        "response await session",
-        "create new session new",
-        "session languagemodelsession"
+        "apple_fm_sdk",
+        "fm CLI",
+        "LanguageModelSession",
+        "FoundationModels",
+        "Foundation Models session output contract",
+        "LanguageModelSession prompt with bounded app context"
       ],
       "content_cues": [
-        "model systemlanguagemodel",
-        "count await model",
-        "insert attachable image types",
-        "response await session",
-        "create new session new",
-        "session languagemodelsession",
-        "update session",
-        "describing profile craft app"
+        "Fixture: LanguageModelSession prompt with bounded app context",
+        "Expected result: model session returns structured or streamed output or unavailable fallback",
+        "Fallback assertion: SystemLanguageModel availability is checked before session execution",
+        "Regression target: Foundation Models session output contract",
+        "API focus: apple_fm_sdk, fm CLI, LanguageModelSession",
+        "Skill route: foundation models, apple intelligence",
+        "Source concept: What\u2019s new in the Foundation Models framework",
+        "Source concept: foundation models"
       ],
-      "digest_hash": "1095dd972e60cb63b8407dd1841664150eb309ee6ee019d1271001b3a38dab5e",
+      "digest_hash": "b21d255c251c3239b52dd3ff5efc97289a3aaae193d52463d884197d8512a63d",
       "example_files": [
         "What\u2019s new in the Foundation Models framework/Code Examples.swift"
       ],
@@ -3065,11 +3068,11 @@
       "owning_skill": "foundation-models",
       "path": "What\u2019s new in the Foundation Models framework",
       "public_safe_code_examples": [
-        "Use swift outline (Code Examples.swift) to test `Vision`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; regression Foundation Models session output contract."
+        "Use swift outline (Code Examples.swift) to test `apple_fm_sdk`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; regression Foundation Models session output contract."
       ],
-      "public_safe_digest_hash": "4d561c98421d082a5ce39678b5e2aba93e4f6ac18bf9c16ed008217b13861683",
+      "public_safe_digest_hash": "9b55b72811f39e3dc2619c826ebf8b94752009ca82c0f40f1fedfbc86f412dca",
       "public_safe_workflows": [
-        "Prototype `foundation-models`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; target Foundation Models session output contract; API `Vision`; digest pinned."
+        "Prototype `foundation-models`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; target Foundation Models session output contract; API `apple_fm_sdk`; digest pinned."
       ],
       "regression_target": "Foundation Models session output contract",
       "resource_links": [
@@ -3103,10 +3106,10 @@
         "apple-intelligence"
       ],
       "takeaways": [
-        "`What\u2019s new in the Foundation Models framework` maps foundation-models, apple-intelligence work to fixture LanguageModelSession prompt with bounded app context; start implementa...",
-        "For `What\u2019s new in the Foundation Models framework`, expect model session returns structured or streamed output or unavailable fallback and assert SystemLanguageModel availabili...",
-        "Bind `What\u2019s new in the Foundation Models framework` to Foundation Models session output contract so future prompt, model, or intent changes preserve the same observable behavior.",
-        "Keep `What\u2019s new in the Foundation Models framework` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow."
+        "What\u2019s new in the Foundation Models framework: fixture LanguageModelSession prompt with bounded app context; route foundation-models, apple-intelligence.",
+        "What\u2019s new in the Foundation Models framework: expected model session returns structured or streamed output or unavailable fallback.",
+        "What\u2019s new in the Foundation Models framework: fallback SystemLanguageModel availability is checked before session execution.",
+        "What\u2019s new in the Foundation Models framework: regression Foundation Models session output contract; keep linked Apple resources, swift examples, and digest together."
       ],
       "title": "What\u2019s new in the Foundation Models framework",
       "transcript_summary": "What\u2019s new in the Foundation Models framework: public-safe WWDC distillation uses fixture LanguageModelSession prompt with bounded app context, expected result model session returns structured or streamed output or unavailable fallback, and fallback assertion SystemLanguageModel availability is checked before session execution.",

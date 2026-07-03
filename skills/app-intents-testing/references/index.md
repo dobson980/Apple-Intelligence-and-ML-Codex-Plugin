@@ -98,7 +98,7 @@ Write negative tests for duplicate names, stale identifiers, hidden entities, de
 
 ## WWDC Corpus Notes
 
-- [Validate your App Intents adoption with AppIntentsTesting](https://developer.apple.com/videos/play/wwdc2026/295/) - Validate your App Intents adoption with AppIntentsTesting: public-safe WWDC cues include execute intent; make intent test-only; test-only intent; app xcuiapplication; title app. Source family: `wwdc`. Digest: `b0574bdfc55aef7516ac1202ee16275162c1342a5f50edd0fab4254bbb51b43e`. Example language: `swift`. Files indexed: 3.
+- [Validate your App Intents adoption with AppIntentsTesting](https://developer.apple.com/videos/play/wwdc2026/295/) - Validate your App Intents adoption with AppIntentsTesting: public-safe WWDC distillation uses fixture AppIntent test case with resolved entity and parameter fixtures, expected result intent validation reports resolved output or explicit failure details, and fallback assertion missing entity fixtures fail without invoking app side effects. Source family: `wwdc`. Digest: `5472345481e57a603c476aaf8de1c96f0a7cfd4910f1f2a37ae61cfdd06b566f`. Example language: `swift`. Files indexed: 3.
 
 ## Public-Safe Use
 

@@ -38,6 +38,160 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def _schema_error_label(row: dict[str, Any], index: int) -> str:
+    return str(row.get("canonical_id") or f"row {index + 1}")
+
+
+def validate_topic_record_schema(rows: list[dict[str, Any]]) -> list[str]:
+    schema = read_json(state.REPO_ROOT / "schemas" / "topic-record.schema.json")
+    required = set(schema.get("required", []))
+    allowed = set(schema.get("properties", {}))
+    schema_version = schema.get("properties", {}).get("schema_version", {}).get("const")
+    slug_re = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    hash_re = re.compile(r"^[a-f0-9]{64}$")
+    skill_re = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    availability_status_values = set(schema.get("properties", {}).get("availability_status", {}).get("enum", []))
+    extraction_status_values = set(schema.get("properties", {}).get("extraction_status", {}).get("enum", []))
+    quality_values = set(schema.get("$defs", {}).get("qualityStatus", {}).get("enum", []))
+    quality_schema = schema.get("properties", {}).get("quality", {})
+    quality_required = set(quality_schema.get("required", []))
+    quality_allowed = set(quality_schema.get("properties", {}))
+    availability_schema = schema.get("properties", {}).get("availability_evidence", {})
+    availability_required = set(availability_schema.get("required", []))
+    availability_allowed = set(availability_schema.get("properties", {}))
+    availability_statuses = set(availability_schema.get("properties", {}).get("status", {}).get("enum", []))
+    example_schema = schema.get("$defs", {}).get("example", {})
+    example_required = set(example_schema.get("required", []))
+    example_allowed = set(example_schema.get("properties", {}))
+    curation_levels = set(example_schema.get("properties", {}).get("curation_level", {}).get("enum", []))
+    derived_from_values = set(example_schema.get("properties", {}).get("derived_from", {}).get("enum", []))
+    example_kind_values = set(example_schema.get("properties", {}).get("example_kind", {}).get("enum", []))
+    evidence_schema = schema.get("$defs", {}).get("exampleEvidence", {})
+    evidence_required = set(evidence_schema.get("required", []))
+    evidence_allowed = set(evidence_schema.get("properties", {}))
+    errors: list[str] = []
+
+    for index, row in enumerate(rows):
+        label = _schema_error_label(row, index)
+        missing = sorted(required - set(row))
+        extra = sorted(set(row) - allowed)
+        if missing:
+            errors.append(f"{label} missing schema fields: {', '.join(missing)}")
+        if extra:
+            errors.append(f"{label} has non-schema fields: {', '.join(extra)}")
+        if row.get("schema_version") != schema_version:
+            errors.append(f"{label} schema_version must be {schema_version}")
+        if not isinstance(row.get("canonical_id"), str) or not slug_re.fullmatch(row["canonical_id"]):
+            errors.append(f"{label} canonical_id has invalid slug format")
+        for field in ("source_url", "source_root"):
+            if not isinstance(row.get(field), str) or not row[field].startswith("https://"):
+                errors.append(f"{label} {field} must be an https URL")
+        if row.get("availability_status") not in availability_status_values:
+            errors.append(f"{label} availability_status has invalid value")
+        if row.get("extraction_status") not in extraction_status_values:
+            errors.append(f"{label} extraction_status has invalid value")
+        if not isinstance(row.get("primary_skill"), str) or not skill_re.fullmatch(row["primary_skill"]):
+            errors.append(f"{label} primary_skill has invalid format")
+        for field in ("secondary_skills", "tags"):
+            values = row.get(field)
+            if not isinstance(values, list):
+                errors.append(f"{label} {field} must be a list")
+            elif len(values) != len(set(values)) or any(not isinstance(item, str) or not skill_re.fullmatch(item) for item in values):
+                errors.append(f"{label} {field} has invalid values")
+        for field in ("semantic_hash", "content_hash"):
+            if not isinstance(row.get(field), str) or not hash_re.fullmatch(row[field]):
+                errors.append(f"{label} {field} must be a 64-character lowercase hex digest")
+        if not isinstance(row.get("beta"), bool):
+            errors.append(f"{label} beta must be a boolean")
+        availability_evidence = row.get("availability_evidence")
+        if not isinstance(availability_evidence, dict):
+            errors.append(f"{label} availability_evidence must be an object")
+        else:
+            availability_missing = sorted(availability_required - set(availability_evidence))
+            availability_extra = sorted(set(availability_evidence) - availability_allowed)
+            if availability_missing:
+                errors.append(f"{label} availability_evidence missing fields: {', '.join(availability_missing)}")
+            if availability_extra:
+                errors.append(f"{label} availability_evidence has non-schema fields: {', '.join(availability_extra)}")
+            if availability_evidence.get("status") not in availability_statuses:
+                errors.append(f"{label} availability_evidence.status has invalid value")
+            source_fields = availability_evidence.get("source_fields")
+            if not isinstance(source_fields, list) or any(not isinstance(item, str) or not item.strip() for item in source_fields):
+                errors.append(f"{label} availability_evidence.source_fields must be a string list")
+            if not isinstance(availability_evidence.get("verified_absent_reason"), str):
+                errors.append(f"{label} availability_evidence.verified_absent_reason must be a string")
+            if not isinstance(availability_evidence.get("verified_at"), str) or not availability_evidence["verified_at"].strip():
+                errors.append(f"{label} availability_evidence.verified_at must be a nonempty string")
+        quality = row.get("quality")
+        if not isinstance(quality, dict):
+            errors.append(f"{label} quality must be an object")
+        else:
+            quality_missing = sorted(quality_required - set(quality))
+            quality_extra = sorted(set(quality) - quality_allowed)
+            if quality_missing:
+                errors.append(f"{label} quality missing fields: {', '.join(quality_missing)}")
+            if quality_extra:
+                errors.append(f"{label} quality has non-schema fields: {', '.join(quality_extra)}")
+            for field, value in quality.items():
+                if value not in quality_values:
+                    errors.append(f"{label} quality.{field} has invalid status {value!r}")
+        for example_index, example in enumerate(row.get("examples", []) or []):
+            if not isinstance(example, dict):
+                errors.append(f"{label} examples[{example_index}] must be an object")
+                continue
+            example_missing = sorted(example_required - set(example))
+            example_extra = sorted(set(example) - example_allowed)
+            if example_missing:
+                errors.append(f"{label} examples[{example_index}] missing fields: {', '.join(example_missing)}")
+            if example_extra:
+                errors.append(f"{label} examples[{example_index}] has non-schema fields: {', '.join(example_extra)}")
+            if not str(example.get("source_url", "")).startswith("https://"):
+                errors.append(f"{label} examples[{example_index}] has invalid source_url")
+            if example.get("derived_from") not in derived_from_values:
+                errors.append(f"{label} examples[{example_index}] has invalid derived_from")
+            if example.get("example_kind") not in example_kind_values:
+                errors.append(f"{label} examples[{example_index}] has invalid example_kind")
+            if example.get("curation_level") not in curation_levels:
+                errors.append(f"{label} examples[{example_index}] has invalid curation_level")
+            terms = example.get("specificity_terms")
+            if not isinstance(terms, list) or not 3 <= len(terms) <= 8 or any(not isinstance(term, str) or not term.strip() for term in terms):
+                errors.append(f"{label} examples[{example_index}] has invalid specificity_terms")
+            if not isinstance(example.get("verification_focus"), str) or not example["verification_focus"].strip():
+                errors.append(f"{label} examples[{example_index}] missing verification_focus")
+            if example.get("public_safe") is not True:
+                errors.append(f"{label} examples[{example_index}] must be public_safe")
+        for evidence_index, evidence in enumerate(row.get("example_evidence", []) or []):
+            if not isinstance(evidence, dict):
+                errors.append(f"{label} example_evidence[{evidence_index}] must be an object")
+                continue
+            evidence_missing = sorted(evidence_required - set(evidence))
+            evidence_extra = sorted(set(evidence) - evidence_allowed)
+            if evidence_missing:
+                errors.append(f"{label} example_evidence[{evidence_index}] missing fields: {', '.join(evidence_missing)}")
+            if evidence_extra:
+                errors.append(f"{label} example_evidence[{evidence_index}] has non-schema fields: {', '.join(evidence_extra)}")
+            if not evidence.get("source_url") and not evidence.get("source_file"):
+                errors.append(f"{label} example_evidence[{evidence_index}] needs source_url or source_file")
+            if evidence.get("source_url") and not str(evidence.get("source_url")).startswith("https://"):
+                errors.append(f"{label} example_evidence[{evidence_index}] has invalid source_url")
+            if not isinstance(evidence.get("source_kind"), str) or not evidence["source_kind"].strip():
+                errors.append(f"{label} example_evidence[{evidence_index}] missing source_kind")
+            if not isinstance(evidence.get("derived_from"), str) or not evidence["derived_from"].strip():
+                errors.append(f"{label} example_evidence[{evidence_index}] missing derived_from")
+            if evidence.get("public_safe") is not True:
+                errors.append(f"{label} example_evidence[{evidence_index}] must be public_safe")
+    return errors
+
+
+def report_label_values(report: str) -> dict[str, list[str]]:
+    values: dict[str, list[str]] = defaultdict(list)
+    for line in report.splitlines():
+        match = re.fullmatch(r"([A-Za-z][A-Za-z0-9+/ -]*):\s*(.+)", line.strip())
+        if match:
+            values[match.group(1)].append(match.group(2).strip())
+    return values
+
+
 def validate_source_graph_surface(seeds: dict[str, Any], manifest: dict[str, Any]) -> list[str]:
     graph = read_json(state.REPO_ROOT / "generated" / "source-graph.json")
     errors: list[str] = []
@@ -143,6 +297,7 @@ def validate_extraction_coverage_surface(coverage: dict[str, Any]) -> list[str]:
 
 def validate_source_quality_report(coverage: dict[str, Any]) -> list[str]:
     report = (state.REPO_ROOT / "generated" / "source-quality-report.md").read_text(encoding="utf-8")
+    report_values = report_label_values(report)
     errors: list[str] = []
     topic_rows = read_jsonl(state.REPO_ROOT / "generated" / "apple-ai-ml-topic-index.jsonl")
     manifest = read_json(state.REPO_ROOT / "generated" / "apple-doc-crawl-manifest.json")
@@ -239,8 +394,10 @@ def validate_source_quality_report(coverage: dict[str, Any]) -> list[str]:
     if expected_status not in report:
         errors.append("coverage status does not match extraction-coverage.json")
     for label, value in expected_counters.items():
-        if f"{label}: {value}" not in report:
-            errors.append(f"{label} does not match recomputed value {value}")
+        actual_values = report_values.get(label, [])
+        if actual_values != [value]:
+            found = ", ".join(actual_values) if actual_values else "<missing>"
+            errors.append(f"{label} does not match recomputed value {value}; found {found}")
     for label, value in final_content_counters.items():
         if value != 0:
             errors.append(f"{label} is nonzero ({value})")
@@ -342,6 +499,104 @@ def validate_public_safety_surface(current_audit: dict[str, Any]) -> list[str]:
     return errors
 
 
+def _final_counter_key(label: str) -> str:
+    if label == "Rows missing required curation metadata count":
+        return "missing_example_curation_metadata_count"
+    return label.lower().replace(" ", "_")
+
+
+def validate_final_review_report(
+    coverage: dict[str, Any],
+    topic_rows: list[dict[str, Any]],
+    audit: dict[str, Any],
+    final_content_counters: dict[str, int],
+    source_quality_status: str,
+) -> list[str]:
+    path = state.REPO_ROOT / "generated" / "final-review-report.json"
+    errors: list[str] = []
+    try:
+        report = read_json(path)
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"final-review-report.json is unreadable: {exc}"]
+
+    wwdc = read_json(state.REPO_ROOT / "sources" / "wwdc-sources.json")
+    limitation_count = sum(len(row.get("source_limitations", [])) for row in topic_rows)
+    missing_availability = [
+        row for row in topic_rows
+        if row.get("availability_status") == "not-published-in-source"
+    ]
+    verified_missing_availability = [
+        row for row in missing_availability
+        if row.get("availability_evidence", {}).get("status") == "verified-absent"
+        and row.get("availability_evidence", {}).get("verified_absent_reason")
+    ]
+    parser_limitation_count = sum(
+        1
+        for row in topic_rows
+        if row.get("source_metadata", {}).get("parser_limitation")
+        or row.get("source_metadata", {}).get("verified_no_symbol_reason")
+    )
+    schema_versions = {row.get("schema_version") for row in topic_rows}
+    expected_scalars: dict[str, Any] = {
+        "status": "pass",
+        "source_quality_status": source_quality_status,
+        "public_safety_status": audit.get("status"),
+        "coverage_status": coverage.get("status"),
+        "topic_count": len(topic_rows),
+        "topic_schema_version": 5 if schema_versions == {5} else None,
+        "wwdc_session_count": len(wwdc.get("sessions", [])),
+        "example_count": sum(len(row.get("examples", [])) for row in topic_rows),
+        "limitation_count": limitation_count,
+        "verified_limitation_rows": quality_gates.verified_limitation_row_count(topic_rows),
+        "unresolved_limitation_rows": quality_gates.unresolved_limitation_row_count(topic_rows),
+        "verified_missing_availability_count": len(verified_missing_availability),
+        "unresolved_missing_availability_count": len(missing_availability) - len(verified_missing_availability),
+        "parser_limitation_count": parser_limitation_count,
+    }
+    for key, expected in expected_scalars.items():
+        if report.get(key) != expected:
+            errors.append(f"final-review-report.json {key} does not match recomputed value {expected!r}")
+
+    counters = report.get("final_content_counters")
+    if not isinstance(counters, dict):
+        errors.append("final-review-report.json final_content_counters must be an object")
+    else:
+        for label, value in final_content_counters.items():
+            key = _final_counter_key(label)
+            if counters.get(key) != value:
+                errors.append(f"final-review-report.json {key} does not match recomputed value {value}")
+
+    safety = report.get("public_safety_findings")
+    if not isinstance(safety, dict):
+        errors.append("final-review-report.json public_safety_findings must be an object")
+    else:
+        for key in [
+            "raw_apple_docs_committed",
+            "raw_wwdc_transcripts_committed",
+            "apple_images_committed",
+            "large_copied_sample_blocks",
+            "secret_patterns_found",
+        ]:
+            if safety.get(key) != audit.get(key):
+                errors.append(f"final-review-report.json public_safety_findings.{key} is stale")
+
+    tracks = report.get("independent_review_tracks")
+    if not isinstance(tracks, list) or not tracks:
+        errors.append("final-review-report.json independent_review_tracks must be nonempty")
+    else:
+        for track in tracks:
+            name = track.get("name", "<unnamed>") if isinstance(track, dict) else "<invalid>"
+            if not isinstance(track, dict):
+                errors.append("final-review-report.json has invalid review track")
+                continue
+            if track.get("status") != "pass":
+                errors.append(f"final-review-report.json review track {name} is not pass")
+            for key in ("unresolved_p1", "unresolved_p2", "unresolved_p3"):
+                if track.get(key) != 0:
+                    errors.append(f"final-review-report.json review track {name} has {key}={track.get(key)}")
+    return errors
+
+
 def validate_final_handoff_surface() -> list[str]:
     required_prefixes = ("src/", "tests/", "scripts/", "schemas/", "generated/", "docs/", "skills/", "sources/")
     required_names = {"validate_plugin.py", "uv.lock"}
@@ -381,7 +636,9 @@ def validate() -> int:
         state.REPO_ROOT / "generated" / "freshness-diff.md",
         state.REPO_ROOT / "generated" / "source-quality-report.md",
         state.REPO_ROOT / "generated" / "phase-7-review-report.json",
+        state.REPO_ROOT / "generated" / "final-review-report.json",
         state.REPO_ROOT / "docs" / "reviews" / "phase-7-final-audit.md",
+        state.REPO_ROOT / "docs" / "reviews" / "final-release-audit.md",
     ]
     missing = [str(path.relative_to(state.REPO_ROOT)) for path in required if not path.exists()]
     for skill in state.SKILLS:
@@ -414,9 +671,14 @@ def validate() -> int:
         return 1
     try:
         topic_rows = read_jsonl(state.REPO_ROOT / "generated" / "apple-ai-ml-topic-index.jsonl")
-        availability_errors = validate_availability_surface(topic_rows)
+        topic_schema_errors = validate_topic_record_schema(topic_rows)
+        availability_errors = [] if topic_schema_errors else validate_availability_surface(topic_rows)
     except ValueError as exc:
-        availability_errors = [str(exc)]
+        topic_schema_errors = [str(exc)]
+        availability_errors = []
+    if topic_schema_errors:
+        print("Topic index schema is invalid:", *topic_schema_errors, sep="\n- ", file=sys.stderr)
+        return 1
     if availability_errors:
         print("Availability surface is stale:", *availability_errors, sep="\n- ", file=sys.stderr)
         return 1
@@ -455,6 +717,19 @@ def validate() -> int:
     report_errors = validate_source_quality_report(coverage)
     if report_errors:
         print("Source quality report is incomplete:", *report_errors, sep="\n- ", file=sys.stderr)
+        return 1
+    source_quality_report = (state.REPO_ROOT / "generated" / "source-quality-report.md").read_text(encoding="utf-8")
+    source_quality_status_values = report_label_values(source_quality_report).get("Overall quality status", [])
+    source_quality_status = source_quality_status_values[0] if len(source_quality_status_values) == 1 else ""
+    final_report_errors = validate_final_review_report(
+        coverage,
+        topic_rows,
+        audit,
+        quality_gates.final_generated_content_counters(topic_rows, wwdc),
+        source_quality_status,
+    )
+    if final_report_errors:
+        print("Final review report is stale:", *final_report_errors, sep="\n- ", file=sys.stderr)
         return 1
     handoff_errors = validate_final_handoff_surface()
     if handoff_errors:

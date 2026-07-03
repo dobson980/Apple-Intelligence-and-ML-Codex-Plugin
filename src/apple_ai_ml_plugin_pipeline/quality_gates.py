@@ -57,6 +57,40 @@ WEAK_WWDC_CUE_FRAGMENTS = (
     "how bring real content",
     "foundation models apis give",
     "generate content",
+    "lot sample apps",
+    "well bringing visual intelligence",
+    "bringing visual intelligence",
+    "which ever model",
+    "ever model",
+    "data data",
+    "session languagemodelsession",
+    "response await session",
+    "response session",
+    "results await session",
+    "await result await session",
+    "await session",
+    "title app",
+    "think app intents year",
+    "state private showingplayground false",
+    "state private sourceimage",
+    "state private drawing pkdrawing",
+    "people app don",
+    "follow explaining how framework",
+    "through api show how",
+    "talk how framework",
+    "many apps looking ways",
+    "pretty easy foundation models",
+    "over model action new",
+    "only runs when app",
+    "reason model",
+    "session musicunderstandingsession",
+    "results session",
+    "inside session result",
+    "result session",
+    "app xcuiapplication",
+    "count model",
+    "create new session new",
+    "init session",
 )
 FINAL_GENERATED_CONTENT_COUNTER_LABELS = (
     "Boilerplate example count",
@@ -261,7 +295,34 @@ def weak_wwdc_cue_count(wwdc: Any) -> int:
     for session in _wwdc_records(wwdc):
         body = json.dumps(session, sort_keys=True, ensure_ascii=False).lower()
         count += sum(1 for fragment in WEAK_WWDC_CUE_FRAGMENTS if fragment in body)
+        for key in ("content_cues", "concepts"):
+            for value in session.get(key, []) or []:
+                if isinstance(value, str) and weak_wwdc_phrase(value):
+                    count += 1
     return count
+
+
+def weak_wwdc_phrase(value: str) -> bool:
+    phrase = re.sub(r"\s+", " ", value.strip().lower())
+    if not phrase:
+        return False
+    if phrase in {"app intents", "foundation models"}:
+        return False
+    if any(fragment in phrase for fragment in WEAK_WWDC_CUE_FRAGMENTS):
+        return True
+    words = phrase.split()
+    if (
+        phrase.startswith("session ")
+        or phrase.endswith(" session")
+        or re.search(r"\bsession\s+[a-z0-9]*session\b", phrase)
+        or re.search(r"\b(?:await|response|responses|result|results|inside|init|new|create)\s+session\b", phrase)
+    ):
+        return True
+    if any(word in words for word in {"xcuiapplication", "init", "inside", "count"}):
+        return True
+    if phrase in {"count model", "new session", "result session", "results session", "inside session result", "create new session new"}:
+        return True
+    return False
 
 
 def example_missing_required_curation_metadata(example: Any) -> bool:

@@ -12,12 +12,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `foundation-models`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; target Foundation Models session output contract; API `AppIntent`; digest pinned.
 - Takeaways:
-  - `Apple Intelligence Group Lab` maps foundation-models, apple-intelligence work to fixture LanguageModelSession prompt with bounded app context; start implementation by naming th...
-  - For `Apple Intelligence Group Lab`, expect model session returns structured or streamed output or unavailable fallback and assert SystemLanguageModel availability is checked bef...
-  - Bind `Apple Intelligence Group Lab` to Foundation Models session output contract so future prompt, model, or intent changes preserve the same observable behavior.
-  - Keep `Apple Intelligence Group Lab` provenance with indexed local resources, session notes, and the generated digest before expanding beyond the first workflow.
+  - Apple Intelligence Group Lab: fixture LanguageModelSession prompt with bounded app context; route foundation-models, apple-intelligence.
+  - Apple Intelligence Group Lab: expected model session returns structured or streamed output or unavailable fallback.
+  - Apple Intelligence Group Lab: fallback SystemLanguageModel availability is checked before session execution.
+  - Apple Intelligence Group Lab: regression Foundation Models session output contract; keep indexed local resources, session notes, and digest together.
 - Code examples: not indexed
-- Digest: `b5a09dbba1f0fd75122422f0a71c3a85923d30c024dda28278c04d76fd8f522c`
+- Digest: `725209ddc1b153851ee397ec50b5e6a05273746a243e2a9cee4711dbd426a482`
 
 ## Best practices for integrating visual intelligence in your app
 
@@ -29,12 +29,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `visual-intelligence`: fixture visual-intelligence query built from app-provided visual context; expected bounded result or explicit unavailable response; fallback visual intelligence unavailable state returns a bounded response; target visual-intelligence result routing; API `CoreSpotlight`; digest pinned.
 - Takeaways:
-  - `Best practices for integrating visual intelligence in your app` maps visual-intelligence, semantic-content work to fixture visual-intelligence query built from app-provided vis...
-  - For `Best practices for integrating visual intelligence in your app`, expect bounded result or explicit unavailable response and assert visual intelligence unavailable state ret...
-  - Bind `Best practices for integrating visual intelligence in your app` to visual-intelligence result routing so future prompt, model, or intent changes preserve the same observab...
-  - Keep `Best practices for integrating visual intelligence in your app` provenance with indexed local resources, swift examples, and the generated digest before expanding beyond t...
+  - Best practices for integrating visual: fixture visual-intelligence query built from app-provided visual context; route visual-intelligence, semantic-content.
+  - Best practices for integrating visual: expected bounded result or explicit unavailable response.
+  - Best practices for integrating visual: fallback visual intelligence unavailable state returns a bounded response.
+  - Best practices for integrating visual: regression visual-intelligence result routing; keep indexed local resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `81360ba6fc3dab6cf9fadef31da135d1608ddc339e92358b1f72123c64b12e5a`
+- Digest: `785ec907e5f7a028fbcc1dd6c44a71bd4e1a9cc3c883121785e8a98aa4dd8589`
 
 ## Bring an LLM provider to the Foundation Models framework
 
@@ -46,12 +46,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `foundation-models`: fixture custom provider routing a Foundation Models prompt to a selected backend; expected streamed model response or provider-unavailable fallback; fallback selected backend unavailability is reported before prompt execution; target custom Foundation Models provider routing; API `PrivateCloudCompute`; digest pinned.
 - Takeaways:
-  - `Bring an LLM provider to the Foundation Models framework` maps foundation-models, apple-intelligence work to fixture custom provider routing a Foundation Models prompt to a sel...
-  - For `Bring an LLM provider to the Foundation Models framework`, expect streamed model response or provider-unavailable fallback and assert selected backend unavailability is rep...
-  - Bind `Bring an LLM provider to the Foundation Models framework` to custom Foundation Models provider routing so future prompt, model, or intent changes preserve the same observa...
-  - Keep `Bring an LLM provider to the Foundation Models framework` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the firs...
+  - Bring an LLM provider to the Foundation Models: fixture custom provider routing a Foundation Models prompt to a selected backend; route foundation-models, apple-intelligence.
+  - Bring an LLM provider to the Foundation Models: expected streamed model response or provider-unavailable fallback.
+  - Bring an LLM provider to the Foundation Models: fallback selected backend unavailability is reported before prompt execution.
+  - Bring an LLM provider to the Foundation Models: regression custom Foundation Models provider routing; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `9adc6b454c224d480983a2cea045db21404dced2ccf124089cdeb9a5dd9d5844`
+- Digest: `b9484e19ce87816e207ef6ed8a912271cea19c8d737770bcc8d52038bcc69506`
 
 ## Build agentic app experiences with the Foundation Models framework
 
@@ -63,12 +63,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `foundation-models`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; target Foundation Models session output contract; API `Instruments`; digest pinned.
 - Takeaways:
-  - `Build agentic app experiences with the Foundation Models framework` maps foundation-models, apple-intelligence work to fixture LanguageModelSession prompt with bounded app cont...
-  - For `Build agentic app experiences with the Foundation Models framework`, expect model session returns structured or streamed output or unavailable fallback and assert SystemLan...
-  - Bind `Build agentic app experiences with the Foundation Models framework` to Foundation Models session output contract so future prompt, model, or intent changes preserve the sa...
-  - Keep `Build agentic app experiences with the Foundation Models framework` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyon...
+  - Build agentic app experiences with the: fixture LanguageModelSession prompt with bounded app context; route foundation-models, apple-intelligence.
+  - Build agentic app experiences with the: expected model session returns structured or streamed output or unavailable fallback.
+  - Build agentic app experiences with the: fallback SystemLanguageModel availability is checked before session execution.
+  - Build agentic app experiences with the: regression Foundation Models session output contract; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `8bbfd9a205a26df9cde65ad2b33266f3c662b4ac4acf4a7604b85c71899f6207`
+- Digest: `57005e8c7827015857955d0e59b5621275cf531c8904703d1dbd4ce147f34feb`
 
 ## Build AI-powered scripts with the fm CLI and Python SDK
 
@@ -80,12 +80,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `python`: fixture Python SDK or fm CLI session prompt with bounded fixture data; expected script records streamed response or environment-unavailable fallback; fallback missing local model support exits with an explicit unavailable result; target Python Foundation Models automation output; API `apple_fm_sdk`; digest pinned.
 - Takeaways:
-  - `Build AI-powered scripts with the fm CLI and Python SDK` maps python, fm-cli work to fixture Python SDK or fm CLI session prompt with bounded fixture data; start implementation...
-  - For `Build AI-powered scripts with the fm CLI and Python SDK`, expect script records streamed response or environment-unavailable fallback and assert missing local model support...
-  - Bind `Build AI-powered scripts with the fm CLI and Python SDK` to Python Foundation Models automation output so future prompt, model, or intent changes preserve the same observa...
-  - Keep `Build AI-powered scripts with the fm CLI and Python SDK` provenance with linked Apple resources, swift+python examples, and the generated digest before expanding beyond th...
+  - Build AI-powered scripts with the fm CLI and: fixture Python SDK or fm CLI session prompt with bounded fixture data; route python, fm-cli.
+  - Build AI-powered scripts with the fm CLI and: expected script records streamed response or environment-unavailable fallback.
+  - Build AI-powered scripts with the fm CLI and: fallback missing local model support exits with an explicit unavailable result.
+  - Build AI-powered scripts with the fm CLI and: regression Python Foundation Models automation output; keep linked Apple resources, swift+python examples, and digest together.
 - Code examples: present
-- Digest: `8d426ecd7f416d3723d21add9f3d36697ef2a4478879b5b2070c54d2e69df62a`
+- Digest: `3070f58683a1d11ff30be7b8d13299889f7ba687f2e3347c307473cc7af615e9`
 
 ## Build intelligent Siri experiences with App Schemas
 
@@ -97,12 +97,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `app-intents`: fixture AppEntity and AppIntent schema resolution case; expected Siri resolves the entity and invokes the intended action; fallback schema resolution failure returns unavailable or disambiguation handling; target App Schema entity resolution and action invocation; API `AppIntent`; digest pinned.
 - Takeaways:
-  - `Build intelligent Siri experiences with App Schemas` maps app-intents, siri work to fixture AppEntity and AppIntent schema resolution case; start implementation by naming the A...
-  - For `Build intelligent Siri experiences with App Schemas`, expect Siri resolves the entity and invokes the intended action and assert schema resolution failure returns unavailab...
-  - Bind `Build intelligent Siri experiences with App Schemas` to App Schema entity resolution and action invocation so future prompt, model, or intent changes preserve the same obs...
-  - Keep `Build intelligent Siri experiences with App Schemas` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first wor...
+  - Build intelligent Siri experiences with App: fixture AppEntity and AppIntent schema resolution case; route app-intents, siri.
+  - Build intelligent Siri experiences with App: expected Siri resolves the entity and invokes the intended action.
+  - Build intelligent Siri experiences with App: fallback schema resolution failure returns unavailable or disambiguation handling.
+  - Build intelligent Siri experiences with App: regression App Schema entity resolution and action invocation; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `162cd0bde5fb8c743d6c5ad5bc7ea0af467b16819a04e9cf5b5182318845a35f`
+- Digest: `79f541324c73eac8d40eef795f1051f9e96db129ff297db5a8e6981e8dd56362`
 
 ## Build with the new Apple Foundation Model on Private Cloud Compute
 
@@ -114,12 +114,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `safety`: fixture Foundation Models request routed by on-device or Private Cloud policy; expected response records selected execution route or unavailable fallback; fallback unavailable route returns explicit fallback before sending request; target Foundation Models execution-route selection; API `PrivateCloudCompute`; digest pinned.
 - Takeaways:
-  - `Build with the new Apple Foundation Model on Private Cloud Compute` maps safety, privacy work to fixture Foundation Models request routed by on-device or Private Cloud policy;...
-  - For `Build with the new Apple Foundation Model on Private Cloud Compute`, expect response records selected execution route or unavailable fallback and assert unavailable route r...
-  - Bind `Build with the new Apple Foundation Model on Private Cloud Compute` to Foundation Models execution-route selection so future prompt, model, or intent changes preserve the...
-  - Keep `Build with the new Apple Foundation Model on Private Cloud Compute` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyon...
+  - Build with the new Apple Foundation Model on: fixture Foundation Models request routed by on-device or Private Cloud policy; route safety, privacy.
+  - Build with the new Apple Foundation Model on: expected response records selected execution route or unavailable fallback.
+  - Build with the new Apple Foundation Model on: fallback unavailable route returns explicit fallback before sending request.
+  - Build with the new Apple Foundation Model on: regression Foundation Models execution-route selection; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `d62b0f413254fcaae1feb6351e1d6a083d4de233a3c769a84a4ac97485456578`
+- Digest: `e163049e41b2c7084d3c451c866cc2ba34baa0483e4f2b29db56e97ac025bcff`
 
 ## Code Along - Make your app available to Siri
 
@@ -131,12 +131,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `app-intents`: fixture calendar-style App Intent donation and shortcut exposure; expected system surface can discover the action and handle unavailable state; fallback shortcut exposure is hidden or unavailable when app context is missing; target Siri donation and shortcut discoverability; API `AppIntent`; digest pinned.
 - Takeaways:
-  - `Code Along - Make your app available to Siri` maps app-intents, siri work to fixture calendar-style App Intent donation and shortcut exposure; start implementation by naming th...
-  - For `Code Along - Make your app available to Siri`, expect system surface can discover the action and handle unavailable state and assert shortcut exposure is hidden or unavaila...
-  - Bind `Code Along - Make your app available to Siri` to Siri donation and shortcut discoverability so future prompt, model, or intent changes preserve the same observable behavior.
-  - Keep `Code Along - Make your app available to Siri` provenance with linked Apple resources, session notes, and the generated digest before expanding beyond the first workflow.
+  - Code Along - Make your app available to Siri: fixture calendar-style App Intent donation and shortcut exposure; route app-intents, siri.
+  - Code Along - Make your app available to Siri: expected system surface can discover the action and handle unavailable state.
+  - Code Along - Make your app available to Siri: fallback shortcut exposure is hidden or unavailable when app context is missing.
+  - Code Along - Make your app available to Siri: regression Siri donation and shortcut discoverability; keep linked Apple resources, session notes, and digest together.
 - Code examples: not indexed
-- Digest: `39449c8d3e614f803b92951a5eae98767c8d09f9c0f704953a2a24bbbb292e30`
+- Digest: `2d15f5287425f56947ec3aeff35ebb6ee64201f8fd46ce195b944bc4ceb6edc0`
 
 ## Coding Intelligence, Machine Learning & AI Group Lab
 
@@ -148,12 +148,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `foundation-models`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; target Foundation Models session output contract; API `Evaluations`; digest pinned.
 - Takeaways:
-  - `Coding Intelligence, Machine Learning & AI Group Lab` maps foundation-models, apple-intelligence work to fixture LanguageModelSession prompt with bounded app context; start imp...
-  - For `Coding Intelligence, Machine Learning & AI Group Lab`, expect model session returns structured or streamed output or unavailable fallback and assert SystemLanguageModel ava...
-  - Bind `Coding Intelligence, Machine Learning & AI Group Lab` to Foundation Models session output contract so future prompt, model, or intent changes preserve the same observable...
-  - Keep `Coding Intelligence, Machine Learning & AI Group Lab` provenance with indexed local resources, session notes, and the generated digest before expanding beyond the first wo...
+  - Coding Intelligence, Machine Learning & AI: fixture LanguageModelSession prompt with bounded app context; route foundation-models, apple-intelligence.
+  - Coding Intelligence, Machine Learning & AI: expected model session returns structured or streamed output or unavailable fallback.
+  - Coding Intelligence, Machine Learning & AI: fallback SystemLanguageModel availability is checked before session execution.
+  - Coding Intelligence, Machine Learning & AI: regression Foundation Models session output contract; keep indexed local resources, session notes, and digest together.
 - Code examples: not indexed
-- Digest: `373682647eef00a56e50b7c2250982a101fc2ae6e1c2ab9db83d560cd10093b6`
+- Digest: `7c504a19abea9406803cb1bf676c9a0fbf5e1b376223327396e7a92aff5bdfc5`
 
 ## Create high-quality images using Image Playground
 
@@ -165,12 +165,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `vision`: fixture ImagePlaygroundConcept with text or source-image input; expected generation flow is available or hidden behind an availability fallback; fallback Image Playground availability is checked before showing generation controls; target Image Playground concept input availability; API `ImagePlayground`; digest pinned.
 - Takeaways:
-  - `Create high-quality images using Image Playground` maps vision, media work to fixture ImagePlaygroundConcept with text or source-image input; start implementation by naming the...
-  - For `Create high-quality images using Image Playground`, expect generation flow is available or hidden behind an availability fallback and assert Image Playground availability i...
-  - Bind `Create high-quality images using Image Playground` to Image Playground concept input availability so future prompt, model, or intent changes preserve the same observable b...
-  - Keep `Create high-quality images using Image Playground` provenance with indexed local resources, swift examples, and the generated digest before expanding beyond the first work...
+  - Create high-quality images using Image: fixture ImagePlaygroundConcept with text or source-image input; route vision, media.
+  - Create high-quality images using Image: expected generation flow is available or hidden behind an availability fallback.
+  - Create high-quality images using Image: fallback Image Playground availability is checked before showing generation controls.
+  - Create high-quality images using Image: regression Image Playground concept input availability; keep indexed local resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `1cb02b122c7ad72318c44212fa50f6e4afcc9df760c8df95bcc33ea476a79e01`
+- Digest: `6bb6e859b6c8969cc4e1f0b9bf58d0c567477a3a4801bf472e8653c0a21646f7`
 
 ## Create robust evaluations for agentic apps
 
@@ -182,12 +182,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `evaluations`: fixture evaluation dataset row with prompt, tool, and expected rubric fields; expected evaluation metric records pass/fail output with review notes; fallback missing dataset or model access records an unavailable evaluation result; target agentic evaluation metric stability; API `Evaluations`; digest pinned.
 - Takeaways:
-  - `Create robust evaluations for agentic apps` maps evaluations, metrics work to fixture evaluation dataset row with prompt, tool, and expected rubric fields; start implementation...
-  - For `Create robust evaluations for agentic apps`, expect evaluation metric records pass/fail output with review notes and assert missing dataset or model access records an unava...
-  - Bind `Create robust evaluations for agentic apps` to agentic evaluation metric stability so future prompt, model, or intent changes preserve the same observable behavior.
-  - Keep `Create robust evaluations for agentic apps` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow.
+  - Create robust evaluations for agentic apps: fixture evaluation dataset row with prompt, tool, and expected rubric fields; route evaluations, metrics.
+  - Create robust evaluations for agentic apps: expected evaluation metric records pass/fail output with review notes.
+  - Create robust evaluations for agentic apps: fallback missing dataset or model access records an unavailable evaluation result.
+  - Create robust evaluations for agentic apps: regression agentic evaluation metric stability; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `7c16083cb1af09ab1a3fc56fe866532797cd12456bf3fee65772195bb73c5cca`
+- Digest: `a4d3f32e50f8f4986217f8ece13642317bfc4c885eb8b44f94b8aa59f0cd199a`
 
 ## Create UI prototypes using agents in Xcode
 
@@ -199,12 +199,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `foundation-models`: fixture SwiftUI preview generated from a bounded app screen request; expected preview renders with real content fixture or records missing-context fallback; fallback prototype request records missing context instead of fabricating UI data; target Xcode agent SwiftUI preview fixture; API `FoundationModels`; digest pinned.
 - Takeaways:
-  - `Create UI prototypes using agents in Xcode` maps foundation-models, apple-intelligence work to fixture SwiftUI preview generated from a bounded app screen request; start implem...
-  - For `Create UI prototypes using agents in Xcode`, expect preview renders with real content fixture or records missing-context fallback and assert prototype request records missi...
-  - Bind `Create UI prototypes using agents in Xcode` to Xcode agent SwiftUI preview fixture so future prompt, model, or intent changes preserve the same observable behavior.
-  - Keep `Create UI prototypes using agents in Xcode` provenance with indexed local resources, session notes, and the generated digest before expanding beyond the first workflow.
+  - Create UI prototypes using agents in Xcode: fixture SwiftUI preview generated from a bounded app screen request; route foundation-models, apple-intelligence.
+  - Create UI prototypes using agents in Xcode: expected preview renders with real content fixture or records missing-context fallback.
+  - Create UI prototypes using agents in Xcode: fallback prototype request records missing context instead of fabricating UI data.
+  - Create UI prototypes using agents in Xcode: regression Xcode agent SwiftUI preview fixture; keep indexed local resources, session notes, and digest together.
 - Code examples: not indexed
-- Digest: `5f6bb64cef64c009c2a9f55b7e7c75e9b9ec14175650d651675d21dadcf5d61b`
+- Digest: `c35aa44cad0d48c771733be355cb0af2c7200305ab5e81967e6797d4c2c9d8b9`
 
 ## Debug and profile agentic app experiences with Instruments
 
@@ -216,12 +216,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `performance`: fixture LanguageModelSession run captured with Instruments/signposts; expected trace records latency and model-call boundaries; fallback profiling run records unavailable model state without issuing generation; target Instruments trace boundaries for LanguageModelSession; API `Instruments`; digest pinned.
 - Takeaways:
-  - `Debug and profile agentic app experiences with Instruments` maps performance, debugging work to fixture LanguageModelSession run captured with Instruments/signposts; start impl...
-  - For `Debug and profile agentic app experiences with Instruments`, expect trace records latency and model-call boundaries and assert profiling run records unavailable model state...
-  - Bind `Debug and profile agentic app experiences with Instruments` to Instruments trace boundaries for LanguageModelSession so future prompt, model, or intent changes preserve th...
-  - Keep `Debug and profile agentic app experiences with Instruments` provenance with linked Apple resources, session notes, and the generated digest before expanding beyond the fir...
+  - Debug and profile agentic app experiences with: fixture LanguageModelSession run captured with Instruments/signposts; route performance, debugging.
+  - Debug and profile agentic app experiences with: expected trace records latency and model-call boundaries.
+  - Debug and profile agentic app experiences with: fallback profiling run records unavailable model state without issuing generation.
+  - Debug and profile agentic app experiences with: regression Instruments trace boundaries for LanguageModelSession; keep linked Apple resources, session notes, and digest together.
 - Code examples: not indexed
-- Digest: `327f69cb44f722fdd6af41874683f767dfed0e3c994717f5d1d3647acacbe020`
+- Digest: `534e0c770833c1b337469b97713396a00cd4a880ebef8b516a92121fbcf3b85e`
 
 ## Discover new capabilities in the App Intents framework
 
@@ -233,12 +233,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `app-intents`: fixture AppIntent action with AppEntity resolution fixture; expected system surface resolves the action result or unavailable state; fallback unavailable app context is reported before side effects; target App Intent system-surface invocation; API `AppIntent`; digest pinned.
 - Takeaways:
-  - `Discover new capabilities in the App Intents framework` maps app-intents, siri work to fixture AppIntent action with AppEntity resolution fixture; start implementation by namin...
-  - For `Discover new capabilities in the App Intents framework`, expect system surface resolves the action result or unavailable state and assert unavailable app context is reporte...
-  - Bind `Discover new capabilities in the App Intents framework` to App Intent system-surface invocation so future prompt, model, or intent changes preserve the same observable beh...
-  - Keep `Discover new capabilities in the App Intents framework` provenance with linked Apple resources, session notes, and the generated digest before expanding beyond the first w...
+  - Discover new capabilities in the App Intents: fixture AppIntent action with AppEntity resolution fixture; route app-intents, siri.
+  - Discover new capabilities in the App Intents: expected system surface resolves the action result or unavailable state.
+  - Discover new capabilities in the App Intents: fallback unavailable app context is reported before side effects.
+  - Discover new capabilities in the App Intents: regression App Intent system-surface invocation; keep linked Apple resources, session notes, and digest together.
 - Code examples: not indexed
-- Digest: `d139d37fc748e261706da6434e82fab13aa8f380a51dc7341c32a3b9d73db972`
+- Digest: `55e8bf67712e113b342aacb4357d2fce5e82bf3a5c262243473ff169d443b5d5`
 
 ## Dive into Core AI model authoring and optimization
 
@@ -250,12 +250,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS27 relevance is source-backed where Core AI runtime or authoring workflows are discussed.
 - Workflow: Prototype `core-ai`: fixture Core AI model asset loaded with declared input and output contract; expected Core AI inference returns typed output or model-unavailable fallback; fallback missing model asset fails before runtime inference; target Core AI model-loading and inference boundary; API `CoreAI`; digest pinned.
 - Takeaways:
-  - `Dive into Core AI model authoring and optimization` maps core-ai, runtime work to fixture Core AI model asset loaded with declared input and output contract; start implementati...
-  - For `Dive into Core AI model authoring and optimization`, expect Core AI inference returns typed output or model-unavailable fallback and assert missing model asset fails before...
-  - Bind `Dive into Core AI model authoring and optimization` to Core AI model-loading and inference boundary so future prompt, model, or intent changes preserve the same observable...
-  - Keep `Dive into Core AI model authoring and optimization` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first work...
+  - Dive into Core AI model authoring and: fixture Core AI model asset loaded with declared input and output contract; route core-ai, runtime.
+  - Dive into Core AI model authoring and: expected Core AI inference returns typed output or model-unavailable fallback.
+  - Dive into Core AI model authoring and: fallback missing model asset fails before runtime inference.
+  - Dive into Core AI model authoring and: regression Core AI model-loading and inference boundary; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `6e9711160601c56b2d1a58ed60d747f94cbd6d565a5bd7d58030085fd6e72640`
+- Digest: `09a9df1c1c01bbe4fd44e2e15ee842e16858ead26eaed2fc0e20edcbf0d988a8`
 
 ## Explore advanced App Intents features for Siri and Apple Intelligence
 
@@ -267,12 +267,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `app-intents`: fixture AppIntent action with AppEntity resolution fixture; expected system surface resolves the action result or unavailable state; fallback unavailable app context is reported before side effects; target App Intent system-surface invocation; API `AppIntent`; digest pinned.
 - Takeaways:
-  - `Explore advanced App Intents features for Siri and Apple Intelligence` maps app-intents, siri work to fixture AppIntent action with AppEntity resolution fixture; start implemen...
-  - For `Explore advanced App Intents features for Siri and Apple Intelligence`, expect system surface resolves the action result or unavailable state and assert unavailable app con...
-  - Bind `Explore advanced App Intents features for Siri and Apple Intelligence` to App Intent system-surface invocation so future prompt, model, or intent changes preserve the same...
-  - Keep `Explore advanced App Intents features for Siri and Apple Intelligence` provenance with linked Apple resources, swift examples, and the generated digest before expanding be...
+  - Explore advanced App Intents features for Siri: fixture AppIntent action with AppEntity resolution fixture; route app-intents, siri.
+  - Explore advanced App Intents features for Siri: expected system surface resolves the action result or unavailable state.
+  - Explore advanced App Intents features for Siri: fallback unavailable app context is reported before side effects.
+  - Explore advanced App Intents features for Siri: regression App Intent system-surface invocation; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `4e96b7c2f01a75c94a685354e7a256ba0ec9bdb2da8420a5e596ef5c07e2939d`
+- Digest: `01d8b43925fe90bdcbe6ce9dafef5122dd3974d93011ffd1a70b0b085205b513`
 
 ## Improve your prompts by hill-climbing with Evaluations
 
@@ -284,12 +284,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `evaluations`: fixture evaluation dataset row with prompt, tool, and expected rubric fields; expected evaluation metric records pass/fail output with review notes; fallback missing dataset or model access records an unavailable evaluation result; target agentic evaluation metric stability; API `Evaluations`; digest pinned.
 - Takeaways:
-  - `Improve your prompts by hill-climbing with Evaluations` maps evaluations, metrics work to fixture evaluation dataset row with prompt, tool, and expected rubric fields; start im...
-  - For `Improve your prompts by hill-climbing with Evaluations`, expect evaluation metric records pass/fail output with review notes and assert missing dataset or model access reco...
-  - Bind `Improve your prompts by hill-climbing with Evaluations` to agentic evaluation metric stability so future prompt, model, or intent changes preserve the same observable beha...
-  - Keep `Improve your prompts by hill-climbing with Evaluations` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first...
+  - Improve your prompts by hill-climbing with: fixture evaluation dataset row with prompt, tool, and expected rubric fields; route evaluations, metrics.
+  - Improve your prompts by hill-climbing with: expected evaluation metric records pass/fail output with review notes.
+  - Improve your prompts by hill-climbing with: fallback missing dataset or model access records an unavailable evaluation result.
+  - Improve your prompts by hill-climbing with: regression agentic evaluation metric stability; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `469748d9934d59d7050af97399a2e5356e20a209435313d1a63fd979b80c5d16`
+- Digest: `d63b04d185344a8aa14d1ead9a931079b40a94dca8a3c1773f51384a989cf823`
 
 ## Integrate on-device AI models into your app using Core AI
 
@@ -301,12 +301,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS27 relevance is source-backed where Core AI runtime or authoring workflows are discussed.
 - Workflow: Prototype `core-ai`: fixture Core AI model asset loaded with declared input and output contract; expected Core AI inference returns typed output or model-unavailable fallback; fallback missing model asset fails before runtime inference; target Core AI model-loading and inference boundary; API `CoreAI`; digest pinned.
 - Takeaways:
-  - `Integrate on-device AI models into your app using Core AI` maps core-ai, runtime work to fixture Core AI model asset loaded with declared input and output contract; start imple...
-  - For `Integrate on-device AI models into your app using Core AI`, expect Core AI inference returns typed output or model-unavailable fallback and assert missing model asset fails...
-  - Bind `Integrate on-device AI models into your app using Core AI` to Core AI model-loading and inference boundary so future prompt, model, or intent changes preserve the same obs...
-  - Keep `Integrate on-device AI models into your app using Core AI` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the fir...
+  - Integrate on-device AI models into your app: fixture Core AI model asset loaded with declared input and output contract; route core-ai, runtime.
+  - Integrate on-device AI models into your app: expected Core AI inference returns typed output or model-unavailable fallback.
+  - Integrate on-device AI models into your app: fallback missing model asset fails before runtime inference.
+  - Integrate on-device AI models into your app: regression Core AI model-loading and inference boundary; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `98dc97f98ba7e7c296ef5815b78ba17d3fb7b2ccbddc70aa42fa27d09e5bd70e`
+- Digest: `1ebd220e56e486906f94497221a5f14862c0bbc2d7898aba03570a9bf82fe58c`
 
 ## LLM search using Core Spotlight
 
@@ -318,12 +318,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `core-spotlight`: fixture Core Spotlight indexed item query grounded by app-owned content; expected search tool returns cited indexed results or no-result fallback; fallback empty or unavailable index returns a bounded no-result response; target Core Spotlight grounded-search behavior; API `CoreSpotlight`; digest pinned.
 - Takeaways:
-  - `LLM search using Core Spotlight` maps core-spotlight, search work to fixture Core Spotlight indexed item query grounded by app-owned content; start implementation by naming the...
-  - For `LLM search using Core Spotlight`, expect search tool returns cited indexed results or no-result fallback and assert empty or unavailable index returns a bounded no-result r...
-  - Bind `LLM search using Core Spotlight` to Core Spotlight grounded-search behavior so future prompt, model, or intent changes preserve the same observable behavior.
-  - Keep `LLM search using Core Spotlight` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow.
+  - LLM search using Core Spotlight: fixture Core Spotlight indexed item query grounded by app-owned content; route core-spotlight, search.
+  - LLM search using Core Spotlight: expected search tool returns cited indexed results or no-result fallback.
+  - LLM search using Core Spotlight: fallback empty or unavailable index returns a bounded no-result response.
+  - LLM search using Core Spotlight: regression Core Spotlight grounded-search behavior; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `ca5ec963a7b0208c6cdb9e05c072b10767bb009935463d376dc580ea1406a9cb`
+- Digest: `39df24118d78fa825a7bbabcea5123bcb730ca830d37974b646ba7ac4ab5be63`
 
 ## Machine Learning & AI Group Lab
 
@@ -335,12 +335,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `foundation-models`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; target Foundation Models session output contract; API `Evaluations`; digest pinned.
 - Takeaways:
-  - `Machine Learning & AI Group Lab` maps foundation-models, apple-intelligence work to fixture LanguageModelSession prompt with bounded app context; start implementation by naming...
-  - For `Machine Learning & AI Group Lab`, expect model session returns structured or streamed output or unavailable fallback and assert SystemLanguageModel availability is checked...
-  - Bind `Machine Learning & AI Group Lab` to Foundation Models session output contract so future prompt, model, or intent changes preserve the same observable behavior.
-  - Keep `Machine Learning & AI Group Lab` provenance with indexed local resources, session notes, and the generated digest before expanding beyond the first workflow.
+  - Machine Learning & AI Group Lab: fixture LanguageModelSession prompt with bounded app context; route foundation-models, apple-intelligence.
+  - Machine Learning & AI Group Lab: expected model session returns structured or streamed output or unavailable fallback.
+  - Machine Learning & AI Group Lab: fallback SystemLanguageModel availability is checked before session execution.
+  - Machine Learning & AI Group Lab: regression Foundation Models session output contract; keep indexed local resources, session notes, and digest together.
 - Code examples: not indexed
-- Digest: `539de2564ef73f63536cf1864b148f6f4bce7008e6678cadb4716879057c8ff0`
+- Digest: `5bf9bcd8017a94f68d3196a98fd0812719ca243be42834956b8affa7e51925e8`
 
 ## Meet Core AI
 
@@ -352,12 +352,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS27 relevance is source-backed where Core AI runtime or authoring workflows are discussed.
 - Workflow: Prototype `core-ai`: fixture Core AI model asset loaded with declared input and output contract; expected Core AI inference returns typed output or model-unavailable fallback; fallback missing model asset fails before runtime inference; target Core AI model-loading and inference boundary; API `CoreAI`; digest pinned.
 - Takeaways:
-  - `Meet Core AI` maps core-ai, runtime work to fixture Core AI model asset loaded with declared input and output contract; start implementation by naming the API boundary and expe...
-  - For `Meet Core AI`, expect Core AI inference returns typed output or model-unavailable fallback and assert missing model asset fails before runtime inference.
-  - Bind `Meet Core AI` to Core AI model-loading and inference boundary so future prompt, model, or intent changes preserve the same observable behavior.
-  - Keep `Meet Core AI` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow.
+  - Meet Core AI: fixture Core AI model asset loaded with declared input and output contract; route core-ai, runtime.
+  - Meet Core AI: expected Core AI inference returns typed output or model-unavailable fallback.
+  - Meet Core AI: fallback missing model asset fails before runtime inference.
+  - Meet Core AI: regression Core AI model-loading and inference boundary; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `130b72a7cc8be047d8ffed0ccb0271124fb924a9a4f0e4b24194ead9a03ad690`
+- Digest: `6df12cb9bf51deda370039be55dadef6be85214205b828052527f34b5d1bc410`
 
 ## Meet the Evaluations framework
 
@@ -369,12 +369,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `evaluations`: fixture evaluation dataset row with prompt, tool, and expected rubric fields; expected evaluation metric records pass/fail output with review notes; fallback missing dataset or model access records an unavailable evaluation result; target agentic evaluation metric stability; API `Evaluations`; digest pinned.
 - Takeaways:
-  - `Meet the Evaluations framework` maps evaluations, metrics work to fixture evaluation dataset row with prompt, tool, and expected rubric fields; start implementation by naming t...
-  - For `Meet the Evaluations framework`, expect evaluation metric records pass/fail output with review notes and assert missing dataset or model access records an unavailable evalu...
-  - Bind `Meet the Evaluations framework` to agentic evaluation metric stability so future prompt, model, or intent changes preserve the same observable behavior.
-  - Keep `Meet the Evaluations framework` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow.
+  - Meet the Evaluations framework: fixture evaluation dataset row with prompt, tool, and expected rubric fields; route evaluations, metrics.
+  - Meet the Evaluations framework: expected evaluation metric records pass/fail output with review notes.
+  - Meet the Evaluations framework: fallback missing dataset or model access records an unavailable evaluation result.
+  - Meet the Evaluations framework: regression agentic evaluation metric stability; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `ad495dd24fd5ef156507a9cc33f7bc4154fbb804f612c9e69bd0a63d0640c92f`
+- Digest: `37f34cf1e9a780593cade617f24e7ebf4c183da64576e6d57344e07b414a49ea`
 
 ## Meet the Music Understanding framework
 
@@ -386,12 +386,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is limited to the indexed Music Understanding workflow; verify current DocC platform availability before shipping audio analysis code.
 - Workflow: Prototype `audio`: fixture MusicUnderstanding analysis request with bounded audio provider input; expected analysis returns requested music signals or unavailable response; fallback unsupported audio input returns an unavailable analysis result; target Music Understanding analysis output contract; API `MusicUnderstanding`; digest pinned.
 - Takeaways:
-  - `Meet the Music Understanding framework` maps audio, music work to fixture MusicUnderstanding analysis request with bounded audio provider input; start implementation by naming...
-  - For `Meet the Music Understanding framework`, expect analysis returns requested music signals or unavailable response and assert unsupported audio input returns an unavailable a...
-  - Bind `Meet the Music Understanding framework` to Music Understanding analysis output contract so future prompt, model, or intent changes preserve the same observable behavior.
-  - Keep `Meet the Music Understanding framework` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow.
+  - Meet the Music Understanding framework: fixture MusicUnderstanding analysis request with bounded audio provider input; route audio, music.
+  - Meet the Music Understanding framework: expected analysis returns requested music signals or unavailable response.
+  - Meet the Music Understanding framework: fallback unsupported audio input returns an unavailable analysis result.
+  - Meet the Music Understanding framework: regression Music Understanding analysis output contract; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `84d065dc42c8821fec64d6ea9a52c68efedd8a54298b067221aa79ce40ce4722`
+- Digest: `43607538b8b18413c33c74afcbaa3346cee4b46141d3d4f0e8fe4b3a12cc8633`
 
 ## Secure your app - mitigate risks to agentic features
 
@@ -400,32 +400,32 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - Secondary skills: none
 - APIs/concepts: Tool, ToolCall, FoundationModels, MLModel, MLComputePlan, ModelDeployment
 - Resources: https://developer.apple.com/security/
-- OS relevance: OS26+/OS27 relevance is a safety-review workflow for agentic features; verify API-specific availability separately before shipping side effects.
+- OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `safety`: fixture agentic tool request with side-effect and privacy review inputs; expected safety review records allowed action or blocked fallback; fallback unsafe or unavailable tool path is blocked before side effects; target agentic safety and side-effect gating; API `Tool`; digest pinned.
 - Takeaways:
-  - `Secure your app - mitigate risks to agentic features` maps safety, privacy work to fixture agentic tool request with side-effect and privacy review inputs; start implementation...
-  - For `Secure your app - mitigate risks to agentic features`, expect safety review records allowed action or blocked fallback and assert unsafe or unavailable tool path is blocked...
-  - Bind `Secure your app - mitigate risks to agentic features` to agentic safety and side-effect gating so future prompt, model, or intent changes preserve the same observable beha...
-  - Keep `Secure your app - mitigate risks to agentic features` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first wo...
+  - Secure your app - mitigate risks to agentic: fixture agentic tool request with side-effect and privacy review inputs; route safety, privacy.
+  - Secure your app - mitigate risks to agentic: expected safety review records allowed action or blocked fallback.
+  - Secure your app - mitigate risks to agentic: fallback unsafe or unavailable tool path is blocked before side effects.
+  - Secure your app - mitigate risks to agentic: regression agentic safety and side-effect gating; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `94074c995bc6f5e1488d9241b630333d21dd8c3cfe23f33d182021e568225938`
+- Digest: `6e271396740d234fa937f4cbb9f11117c65ce85c82193d2462b7a64da09c6bcf`
 
 ## Validate your App Intents adoption with AppIntentsTesting
 
 - Video: https://developer.apple.com/videos/play/wwdc2026/295/
 - Owning skill: `app-intents-testing`
 - Secondary skills: none
-- APIs/concepts: AppIntentsTesting, AppIntent, AppEntity, AppShortcut
+- APIs/concepts: AppIntentsTesting, AppIntent, AppEntity, AppShortcut, CoreSpotlight, CSSearchableItem
 - Resources: https://developer.apple.com/documentation/AppIntentsTesting/testing-your-app-intents-code, https://developer.apple.com/documentation/AppIntentsTesting
 - OS relevance: OS26+ relevance is limited to App Intents regression workflow coverage; verify current framework availability before expanding system-surface tests.
 - Workflow: Prototype `app-intents`: fixture AppIntent test case with resolved entity and parameter fixtures; expected intent validation reports resolved output or explicit failure details; fallback missing entity fixtures fail without invoking app side effects; target AppIntentsTesting resolution contract; API `AppIntentsTesting`; digest pinned.
 - Takeaways:
-  - `Validate your App Intents adoption with AppIntentsTesting` maps app-intents, testing work to fixture AppIntent test case with resolved entity and parameter fixtures; start impl...
-  - For `Validate your App Intents adoption with AppIntentsTesting`, expect intent validation reports resolved output or explicit failure details and assert missing entity fixtures...
-  - Bind `Validate your App Intents adoption with AppIntentsTesting` to AppIntentsTesting resolution contract so future prompt, model, or intent changes preserve the same observable...
-  - Keep `Validate your App Intents adoption with AppIntentsTesting` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the fir...
+  - Validate your App Intents adoption with: fixture AppIntent test case with resolved entity and parameter fixtures; route app-intents, testing.
+  - Validate your App Intents adoption with: expected intent validation reports resolved output or explicit failure details.
+  - Validate your App Intents adoption with: fallback missing entity fixtures fail without invoking app side effects.
+  - Validate your App Intents adoption with: regression AppIntentsTesting resolution contract; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `7bc4bb223e5c5722253ded0efdba72ef21f6a1f9070a87c35076abe84be1ea3a`
+- Digest: `10c4704656c0a934bc50513be19f220cd898303c39c46656d1c625435d0084d0`
 
 ## What’s new in image understanding
 
@@ -437,12 +437,12 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `vision`: fixture image understanding request with bounded visual input; expected image analysis returns structured observations or unavailable fallback; fallback unsupported image input returns an explicit unavailable result; target image understanding output contract; API `Vision`; digest pinned.
 - Takeaways:
-  - `What’s new in image understanding` maps vision, media work to fixture image understanding request with bounded visual input; start implementation by naming the API boundary and...
-  - For `What’s new in image understanding`, expect image analysis returns structured observations or unavailable fallback and assert unsupported image input returns an explicit una...
-  - Bind `What’s new in image understanding` to image understanding output contract so future prompt, model, or intent changes preserve the same observable behavior.
-  - Keep `What’s new in image understanding` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow.
+  - What’s new in image understanding: fixture image understanding request with bounded visual input; route vision, media.
+  - What’s new in image understanding: expected image analysis returns structured observations or unavailable fallback.
+  - What’s new in image understanding: fallback unsupported image input returns an explicit unavailable result.
+  - What’s new in image understanding: regression image understanding output contract; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `4070963b6c991c0c419a89459d5ef2206e88d4d0df24c53cd281689ca32df9ca`
+- Digest: `63b0a3de55ea293ba9913a7e40f61376b3342ff0146dc7d6b6f50abb8c832c87`
 
 ## What’s new in Shortcuts
 
@@ -454,26 +454,26 @@ Generated from local public-safe WWDC notes, resource links, hashes, and origina
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
 - Workflow: Prototype `app-intents`: fixture AppIntent action with AppEntity resolution fixture; expected system surface resolves the action result or unavailable state; fallback unavailable app context is reported before side effects; target App Intent system-surface invocation; API `AppIntent`; digest pinned.
 - Takeaways:
-  - `What’s new in Shortcuts` maps app-intents, siri work to fixture AppIntent action with AppEntity resolution fixture; start implementation by naming the API boundary and expected...
-  - For `What’s new in Shortcuts`, expect system surface resolves the action result or unavailable state and assert unavailable app context is reported before side effects.
-  - Bind `What’s new in Shortcuts` to App Intent system-surface invocation so future prompt, model, or intent changes preserve the same observable behavior.
-  - Keep `What’s new in Shortcuts` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow.
+  - What’s new in Shortcuts: fixture AppIntent action with AppEntity resolution fixture; route app-intents, siri.
+  - What’s new in Shortcuts: expected system surface resolves the action result or unavailable state.
+  - What’s new in Shortcuts: fallback unavailable app context is reported before side effects.
+  - What’s new in Shortcuts: regression App Intent system-surface invocation; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `2133132b773c4e426f5fc45455f3e911d40ad538d95dcafc729603ef18857389`
+- Digest: `118dd4cdc791a4f361d8c1414ff317881e9e30a998e522deaaf3d17a0d3c7de9`
 
 ## What’s new in the Foundation Models framework
 
 - Video: https://developer.apple.com/videos/play/wwdc2026/241/
 - Owning skill: `foundation-models`
 - Secondary skills: none
-- APIs/concepts: Vision, ImagePlayground, VisualIntelligence, FoundationModels, LanguageModelSession, SystemLanguageModel
+- APIs/concepts: apple_fm_sdk, fm CLI, LanguageModelSession, FoundationModels, SystemLanguageModel, Tool
 - Resources: https://developer.apple.com/documentation/FoundationModels/expanding-generation-with-tool-calling, https://developer.apple.com/documentation/FoundationModels/analyzing-images-with-multimodal-prompting, https://developer.apple.com/documentation/FoundationModels/composing-dynamic-sessions-with-instructions-and-profiles, https://developer.apple.com/documentation/FoundationModels/adding-server-side-intelligence-with-private-cloud-compute
 - OS relevance: OS26+ relevance is source-backed where Apple Intelligence, Foundation Models, App Intents, or media AI workflows are discussed.
-- Workflow: Prototype `foundation-models`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; target Foundation Models session output contract; API `Vision`; digest pinned.
+- Workflow: Prototype `foundation-models`: fixture LanguageModelSession prompt with bounded app context; expected model session returns structured or streamed output or unavailable fallback; fallback SystemLanguageModel availability is checked before session execution; target Foundation Models session output contract; API `apple_fm_sdk`; digest pinned.
 - Takeaways:
-  - `What’s new in the Foundation Models framework` maps foundation-models, apple-intelligence work to fixture LanguageModelSession prompt with bounded app context; start implementa...
-  - For `What’s new in the Foundation Models framework`, expect model session returns structured or streamed output or unavailable fallback and assert SystemLanguageModel availabili...
-  - Bind `What’s new in the Foundation Models framework` to Foundation Models session output contract so future prompt, model, or intent changes preserve the same observable behavior.
-  - Keep `What’s new in the Foundation Models framework` provenance with linked Apple resources, swift examples, and the generated digest before expanding beyond the first workflow.
+  - What’s new in the Foundation Models framework: fixture LanguageModelSession prompt with bounded app context; route foundation-models, apple-intelligence.
+  - What’s new in the Foundation Models framework: expected model session returns structured or streamed output or unavailable fallback.
+  - What’s new in the Foundation Models framework: fallback SystemLanguageModel availability is checked before session execution.
+  - What’s new in the Foundation Models framework: regression Foundation Models session output contract; keep linked Apple resources, swift examples, and digest together.
 - Code examples: present
-- Digest: `4d561c98421d082a5ce39678b5e2aba93e4f6ac18bf9c16ed008217b13861683`
+- Digest: `9b55b72811f39e3dc2619c826ebf8b94752009ca82c0f40f1fedfbc86f412dca`

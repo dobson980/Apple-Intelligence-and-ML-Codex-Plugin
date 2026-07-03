@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-03T18:57:59Z",
+  "status": "pass",
+  "source_quality_status": "pass-with-limits",
+  "public_safety_status": "pass",
+  "coverage_status": "pass",
+  "topic_count": 1606,
+  "topic_schema_version": 5,
+  "wwdc_session_count": 28,
+  "example_count": 1739,
+  "limitation_count": 1456,
+  "verified_limitation_rows": 1463,
+  "unresolved_limitation_rows": 0,
+  "verified_missing_availability_count": 954,
+  "unresolved_missing_availability_count": 0,
+  "parser_limitation_count": 6,
+  "final_content_counters": {
+    "boilerplate_example_count": 0,
+    "repeated_example_structure_count": 0,
+    "weak_fallback_summary_count": 0,
+    "docc_artifact_row_count": 0,
+    "weak_wwdc_cue_count": 0,
+    "missing_example_curation_metadata_count": 0
+  },
+  "public_safety_findings": {
+    "raw_apple_docs_committed": false,
+    "raw_wwdc_transcripts_committed": false,
+    "apple_images_committed": false,
+    "large_copied_sample_blocks": false,
+    "secret_patterns_found": false
+  },
+  "independent_review_tracks": [
+    {
+      "name": "content-quality-red-team",
+      "status": "pass",
+      "unresolved_p1": 0,
+      "unresolved_p2": 0,
+      "unresolved_p3": 0
+    },
+    {
+      "name": "public-safety-audit",
+      "status": "pass",
+      "unresolved_p1": 0,
+      "unresolved_p2": 0,
+      "unresolved_p3": 0
+    },
+    {
+      "name": "pipeline-architecture-audit",
+      "status": "pass",
+      "unresolved_p1": 0,
+      "unresolved_p2": 0,
+      "unresolved_p3": 0
+    },
+    {
+      "name": "skill-forward-test-audit",
+      "status": "pass",
+      "unresolved_p1": 0,
+      "unresolved_p2": 0,
+      "unresolved_p3": 0
+    },
+    {
+      "name": "docs-release-audit",
+      "status": "pass",
+      "unresolved_p1": 0,
+      "unresolved_p2": 0,
+      "unresolved_p3": 0
+    }
+  ],
+  "remaining_limitations": "Verified upstream-source absences only; see generated/source-quality-report.md."
+}

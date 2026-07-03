@@ -1,31 +1,37 @@
 # Source Quality Report
 
-Generated: 2026-07-03T03:57:49Z
+Generated: 2026-07-03T19:45:20Z
 
 Public-safety status: pass
 Overall quality status: pass-with-limits
-Topic rows: 1607
+Topic rows: 1606
 Crawl errors: 0
 Coverage status: pass
-Expected example rows count: 247
-Real examples count: 305
+Expected example rows count: 1507
+Real examples count: 1739
 Rows missing required examples count: 0
-Optional no-example limitation rows count: 1338
+Optional no-example limitation rows count: 0
 Synthetic/template examples count: 0
 Generic WWDC example count: 0
 Generic pitfalls count: 0
 Generic content count: 0
 Invalid symbol/signature count: 0
 Hidden partial rows count: 0
-Verified limitation rows count: 1464
+Verified limitation rows count: 1463
 Unresolved limitation rows count: 0
 Real relationships count: 226
-No-relationship limitation rows count: 1381
-Example limitation rows count: 1338
-Verified missing availability count: 955
+No-relationship limitation rows count: 1380
+Example limitation rows count: 0
+Verified missing availability count: 954
 Unresolved missing availability count: 0
 Symbol extraction count: 1450
 Parser limitation count: 6
+Boilerplate example count: 0
+Repeated example structure count: 0
+Weak fallback summary count: 0
+DocC artifact row count: 0
+Weak WWDC cue count: 0
+Rows missing required curation metadata count: 0
 WWDC quality count: 28/28
 
 ## OS26+/OS27 Focus
@@ -37,42 +43,46 @@ WWDC quality count: 28/28
 
 | Skill | Source roots covered | Topic rows | Rows with availability | Rows with symbols | Rows with examples (real) | Rows with relationships (real) | WWDC sessions mapped | Generic-content count | Limitation count |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `foundation-models` | 8 | 372 | 39 | 331 | 78 | 56 | 7 | 0 | 982 |
-| `core-ai` | 6 | 137 | 14 | 122 | 21 | 18 | 3 | 0 | 373 |
-| `core-ml` | 3 | 574 | 64 | 542 | 81 | 78 | 3 | 0 | 1531 |
-| `python-apple-fm-sdk` | 4 | 18 | 0 | 7 | 16 | 0 | 1 | 0 | 47 |
-| `app-intents-apple-intelligence` | 3 | 346 | 16 | 287 | 41 | 36 | 5 | 0 | 1004 |
-| `visual-intelligence` | 4 | 267 | 3 | 214 | 26 | 25 | 1 | 0 | 800 |
-| `evaluations` | 3 | 190 | 22 | 170 | 48 | 30 | 3 | 0 | 488 |
-| `app-intents-testing` | 2 | 86 | 14 | 82 | 16 | 15 | 1 | 0 | 217 |
-| `music-understanding` | 2 | 66 | 2 | 64 | 17 | 16 | 1 | 0 | 165 |
-| `apple-ai-media-vision` | 5 | 129 | 9 | 125 | 28 | 26 | 2 | 0 | 328 |
-| `image-playground` | 1 | 52 | 6 | 52 | 6 | 6 | 0 | 0 | 138 |
+| `foundation-models` | 8 | 372 | 39 | 331 | 372 | 56 | 7 | 0 | 688 |
+| `core-ai` | 6 | 137 | 14 | 122 | 137 | 18 | 3 | 0 | 257 |
+| `core-ml` | 3 | 573 | 64 | 542 | 573 | 78 | 3 | 0 | 1035 |
+| `python-apple-fm-sdk` | 4 | 18 | 0 | 7 | 18 | 0 | 1 | 0 | 45 |
+| `app-intents-apple-intelligence` | 3 | 346 | 16 | 287 | 346 | 36 | 5 | 0 | 699 |
+| `visual-intelligence` | 4 | 267 | 3 | 214 | 267 | 25 | 1 | 0 | 559 |
+| `evaluations` | 3 | 190 | 22 | 170 | 190 | 30 | 3 | 0 | 346 |
+| `app-intents-testing` | 2 | 86 | 14 | 82 | 86 | 15 | 1 | 0 | 147 |
+| `music-understanding` | 2 | 66 | 2 | 64 | 66 | 16 | 1 | 0 | 116 |
+| `apple-ai-media-vision` | 5 | 129 | 9 | 125 | 129 | 26 | 2 | 0 | 227 |
+| `image-playground` | 1 | 52 | 6 | 52 | 52 | 6 | 0 | 0 | 92 |
 | `core-spotlight-llm-search` | 3 | 3 | 0 | 1 | 3 | 2 | 1 | 0 | 6 |
-| `apple-ai-safety-security` | 2 | 347 | 39 | 323 | 56 | 54 | 2 | 0 | 916 |
-| `apple-ai-performance-debugging` | 4 | 477 | 53 | 445 | 73 | 72 | 1 | 0 | 1265 |
+| `apple-ai-safety-security` | 2 | 347 | 39 | 323 | 347 | 54 | 2 | 0 | 625 |
+| `apple-ai-performance-debugging` | 4 | 477 | 53 | 445 | 477 | 72 | 1 | 0 | 861 |
 | `apple-doc-refresh` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Real examples by skill
 
-- `app-intents-apple-intelligence`: 44
-- `app-intents-testing`: 17
-- `apple-ai-media-vision`: 30
-- `apple-ai-performance-debugging`: 73
-- `apple-ai-safety-security`: 58
-- `core-ai`: 24
-- `core-ml`: 84
+- `app-intents-apple-intelligence`: 367
+- `app-intents-testing`: 87
+- `apple-ai-media-vision`: 134
+- `apple-ai-performance-debugging`: 515
+- `apple-ai-safety-security`: 383
+- `core-ai`: 144
+- `core-ml`: 604
 - `core-spotlight-llm-search`: 4
-- `evaluations`: 66
-- `foundation-models`: 96
-- `image-playground`: 6
-- `music-understanding`: 18
-- `python-apple-fm-sdk`: 32
-- `visual-intelligence`: 27
+- `evaluations`: 222
+- `foundation-models`: 424
+- `image-playground`: 54
+- `music-understanding`: 67
+- `python-apple-fm-sdk`: 34
+- `visual-intelligence`: 287
 
 ## Real examples by source family
 
-- `apple-docc`: 226
+- `apple-docc`: 1654
+- `apple-github`: 3
+- `coreai-optimization`: 1
+- `coreai-torch`: 1
+- `ml-explore-github`: 1
 - `python-apple-fm-sdk`: 30
 - `wwdc`: 49
 
@@ -81,7 +91,7 @@ WWDC quality count: 28/28
 - `beta-mentioned`: 592
 - `deprecated`: 2
 - `metadata-present`: 58
-- `not-published-in-source`: 955
+- `not-published-in-source`: 954
 
 ## Platform Counts
 
@@ -96,7 +106,7 @@ WWDC quality count: 28/28
 
 ## Missing Availability
 
-- Verified missing availability rows: 955
+- Verified missing availability rows: 954
 - Unresolved missing availability rows: 0
 - [Encrypting a Model in Your App](https://developer.apple.com/documentation/coreml/encrypting-a-model-in-your-app) -> `core-ml`
 - [CoreML Enumerations](https://developer.apple.com/documentation/coreml/coreml-enumerations) -> `core-ml`
@@ -142,7 +152,7 @@ WWDC quality count: 28/28
 - `documentation-coreml-model-integration-samples` Model Integration Samples: quality={'summary': 'pass', 'availability': 'limitation', 'examples': 'pass', 'relationships': 'pass', 'symbols': 'limitation'}
 - `documentation-coreml-downloading-and-compiling-a-model-on-the-user-s-device` Downloading and Compiling a Model on the User’s Device: quality={'summary': 'pass', 'availability': 'limitation', 'examples': 'pass', 'relationships': 'pass', 'symbols': 'limitation'}
 - `documentation-coreml-updating-a-model-file-to-a-model-package` Updating a Model File to a Model Package: quality={'summary': 'pass', 'availability': 'limitation', 'examples': 'pass', 'relationships': 'pass', 'symbols': 'limitation'}
-- `documentation-coreml-mlmodelstructureprogramoperation-outputs` outputs: quality={'summary': 'pass', 'availability': 'limitation', 'examples': 'limitation', 'relationships': 'limitation', 'symbols': 'pass'}
+- `documentation-coreml-mlmodelstructureprogramoperation-outputs` outputs: quality={'summary': 'pass', 'availability': 'limitation', 'examples': 'pass', 'relationships': 'limitation', 'symbols': 'pass'}
 
 ## Stale Or Partial Coverage
 

@@ -94,8 +94,8 @@ Carry source type, user consent, generation status, mask edits, prompt concepts,
 
 ## WWDC Corpus Notes
 
-- [Create high-quality images using Image Playground](https://developer.apple.com/videos/play/wwdc2026/375/) - Create high-quality images using Image Playground: public-safe WWDC cues include adopt image playground swiftui; image nil; adopt image playground; state private showingplayground false; create image. Source family: `wwdc`. Digest: `ad9a8c7227102932a07eea0a7098c94dc2bb16fbe071e929004eae177ac42dec`. Example language: `swift`. Files indexed: 2.
-- [What’s new in image understanding](https://developer.apple.com/videos/play/wwdc2026/237/) - What’s new in image understanding: public-safe WWDC cues include generate image caption foundation; generate caption image; response await session; create image-based tool; image imageattachment. Source family: `wwdc`. Digest: `a74370d89f9495a924866fed0c3474478d1f033c5546a48237b155dd8733c51d`. Example language: `swift`. Files indexed: 3.
+- [Create high-quality images using Image Playground](https://developer.apple.com/videos/play/wwdc2026/375/) - Create high-quality images using Image Playground: public-safe WWDC distillation uses fixture ImagePlaygroundConcept with text or source-image input, expected result generation flow is available or hidden behind an availability fallback, and fallback assertion Image Playground availability is checked before showing generation controls. Source family: `wwdc`. Digest: `5ddca5387082d9a133e91db20dc48d2a2f5a998d2d202b635d4601b2c7498147`. Example language: `swift`. Files indexed: 2.
+- [What’s new in image understanding](https://developer.apple.com/videos/play/wwdc2026/237/) - What’s new in image understanding: public-safe WWDC distillation uses fixture image understanding request with bounded visual input, expected result image analysis returns structured observations or unavailable fallback, and fallback assertion unsupported image input returns an explicit unavailable result. Source family: `wwdc`. Digest: `2ae5bc8e0a20e02ef5e1d622f2bce0eb585d13091ff1f945b15464a182d5a909`. Example language: `swift`. Files indexed: 3.
 
 ## Public-Safe Use
 

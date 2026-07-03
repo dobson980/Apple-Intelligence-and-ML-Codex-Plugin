@@ -27,13 +27,15 @@ PYTHONPATH=. .venv/bin/python tests/test_plugin_contract.py
 .venv/bin/python -m apple_ai_ml_plugin_pipeline --contract-smoke
 .venv/bin/python validate_plugin.py .
 for d in skills/*; do .venv/bin/python scripts/quick_validate.py "$d"; done
+.venv/bin/python /Users/tomdobson/.codex/skills/robust-docs/scripts/audit_doc_system.py . --json
+git status --short --ignored
 ```
 
 `APPLE_WWDC_CORPUS` must point at the reviewed local WWDC corpus folder when WWDC session metadata is refreshed. Use `.venv/bin/python scripts/apple_doc_pipeline.py all` for a cached local refresh. Without `--force-refresh`, the pipeline reuses ignored `.cache/` files where present.
 
 ## Generated Outputs
 
-- `generated/apple-ai-ml-topic-index.jsonl` - schema v4 topic rows with evidence, source-backed examples, explicit optional limitations, and quality fields.
+- `generated/apple-ai-ml-topic-index.jsonl` - schema v5 topic rows with evidence, curated source-backed examples, explicit optional limitations, curation metadata, and quality fields.
 - `generated/apple-ai-ml-availability.jsonl` - availability mirror with verified limitation evidence.
 - `generated/source-quality-report.md` - pass/pass-with-limits/fail quality scorecard, limitation counters, and blocker list.
 - `generated/coverage-report.md` - source-root and per-skill coverage summary.
@@ -44,7 +46,8 @@ for d in skills/*; do .venv/bin/python scripts/quick_validate.py "$d"; done
 
 - `generated/extraction-coverage.json` reports `status: "pass"`.
 - `generated/source-quality-report.md` reports `Public-safety status: pass` and either `Overall quality status: pass` or `Overall quality status: pass-with-limits`.
-- `generated/source-quality-report.md` reports zero synthetic/template examples, zero generic pitfalls, zero invalid symbols/signatures, zero hidden partial rows, and zero unresolved limitation rows.
+- `generated/source-quality-report.md` reports zero synthetic/template examples, zero boilerplate examples, zero repeated example structures, zero weak fallback summaries, zero DocC artifact rows, zero weak WWDC cues, zero rows missing example curation metadata, zero generic pitfalls, zero invalid symbols/signatures, zero hidden partial rows, and zero unresolved limitation rows.
+- Current committed final counters: 1,606 topic rows, 1,739 real examples, 28/28 WWDC quality rows, 1,463 verified limitation rows, 954 verified missing-availability rows, 6 parser limitations, and 0 unresolved limitations.
 - Missing availability rows have `availability_evidence.status: "verified-absent"`, a reviewed reason, and `quality.availability: "limitation"`.
 - `generated/source-graph.json` has `raw_cache_committed: false` and no fetch errors.
 - `generated/apple-ai-ml-topic-index.jsonl` and `generated/apple-ai-ml-availability.jsonl` have matching row counts and canonical IDs.
@@ -62,7 +65,7 @@ Add public source roots to `sources/apple-doc-seeds.json` with title, URL, endpo
 
 ## Add WWDC Sessions
 
-Place reviewed local session files under the folder referenced by `APPLE_WWDC_CORPUS`. Keep raw transcripts out of the repository. Rerun the force-refresh command, then confirm `sources/wwdc-sources.json` has curated takeaways, APIs/concepts, resource links, `public_safe_workflows`, code-oriented `public_safe_code_examples` only when code files exist, OS relevance, and digest hashes for the session.
+Place reviewed local session files under the folder referenced by `APPLE_WWDC_CORPUS`. Keep raw transcripts out of the repository. Rerun the force-refresh command, then confirm `sources/wwdc-sources.json` has curated `workflow_fixture`, `expected_result`, `fallback_assertion`, `regression_target`, `weak_cue_reviewed: true`, takeaways, APIs/concepts, resource links, `public_safe_workflows`, code-oriented `public_safe_code_examples` only when code files exist, OS relevance, and digest hashes for the session.
 
 ## Handle OS26+/OS27 Beta Drift
 

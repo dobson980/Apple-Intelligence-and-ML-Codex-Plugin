@@ -15,8 +15,9 @@ This project is not affiliated with Apple.
 - Start with `README.md` for repo purpose, layout, and the happy-path commands.
 - Use `AGENTS.md` for agent operating constraints and public-repo-safety rules.
 - Use `docs/runbooks/source-refresh.md` when refreshing Apple source metadata, WWDC distillations, generated references, or skill assets.
+- Use `docs/reviews/final-release-audit.md` for the current release audit, final quality counters, independent review tracks, and verification matrix.
 - Use `docs/superpowers/plans/2026-07-01-apple-intelligence-ml-plugin.md` for the original implementation scaffold.
-- Use `docs/superpowers/plans/2026-07-02-apple-ai-ml-plugin-phase-6-final-audit.md` for current completion gates, final audit-proof quality semantics, and acceptance gates.
+- Use `docs/superpowers/plans/2026-07-02-apple-ai-ml-plugin-phase-6-final-audit.md` only as the superseded Phase 6 quality-semantics snapshot.
 - Use `docs/superpowers/plans/2026-07-02-apple-ai-ml-plugin-completion.md` only as the superseded pre-Phase-6 completion snapshot.
 
 ## Fact Plane

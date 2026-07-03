@@ -8,7 +8,7 @@
 > **Canonical sources:** `scripts/apple_doc_pipeline.py`, `tests/test_plugin_contract.py`, `tests/test_pipeline_contracts.py`, `tests/test_pipeline_quality_regressions.py`, `generated/extraction-coverage.json`
 > **Change triggers:** pipeline extraction changes, new source families, skill set changes, generated fact-surface changes
 
-This is a superseded Phase 5 completion snapshot. Use `docs/superpowers/plans/2026-07-02-apple-ai-ml-plugin-phase-6-final-audit.md` and `generated/source-quality-report.md` for current Phase 6 quality status.
+This is a superseded Phase 5 completion snapshot. Use `docs/reviews/final-release-audit.md` and `generated/source-quality-report.md` for current release readiness.
 
 ## Superseded Status Snapshot
 

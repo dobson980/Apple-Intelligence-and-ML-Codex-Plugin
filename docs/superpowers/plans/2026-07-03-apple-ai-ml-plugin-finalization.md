@@ -1,5 +1,12 @@
 # Apple AI/ML Plugin Finalization Plan
 
+> **Type:** Finalization implementation plan
+> **For:** Maintainers completing the Apple Intelligence and ML Codex Plugin release pass
+> **Answers:** What work converts Phase 7 from mechanical validation to final content-quality audit proof
+> **Prerequisites:** Phase 7 generated state, local WWDC corpus, and the source refresh pipeline
+> **Not covered:** Apple upstream API changes after the final refresh
+> **Canonical sources:** `generated/source-quality-report.md`, `generated/final-review-report.json`, `docs/reviews/final-release-audit.md`
+
 Date: 2026-07-03
 Status: active
 Supersedes: `docs/reviews/phase-7-final-audit.md`

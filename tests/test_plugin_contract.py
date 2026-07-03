@@ -1,8 +1,11 @@
 from __future__ import annotations
 
 import json
+import inspect
 import re
+import shutil
 import subprocess
+import tempfile
 import tomllib
 from collections import Counter
 from pathlib import Path
@@ -98,14 +101,42 @@ def schema_required_and_allowed(path: str) -> tuple[set[str], set[str]]:
     return required, allowed
 
 
-def run_validate() -> subprocess.CompletedProcess[str]:
+def run_validate(cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         ["python3", "scripts/apple_doc_pipeline.py", "validate"],
-        cwd=repo_root(),
+        cwd=cwd or repo_root(),
         text=True,
         capture_output=True,
         check=False,
     )
+
+
+def copy_validation_repo(tmp_path: Path) -> Path:
+    target = tmp_path / "repo"
+    shutil.copytree(
+        repo_root(),
+        target,
+        ignore=shutil.ignore_patterns(".git", ".venv", ".cache", "__pycache__", ".pytest_cache"),
+    )
+    subprocess.run(["git", "init"], cwd=target, check=True, text=True, capture_output=True)
+    subprocess.run(["git", "add", "."], cwd=target, check=True, text=True, capture_output=True)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.email=tests@example.invalid",
+            "-c",
+            "user.name=Test Fixture",
+            "commit",
+            "-m",
+            "fixture",
+        ],
+        cwd=target,
+        check=True,
+        text=True,
+        capture_output=True,
+    )
+    return target
 
 
 def test_plugin_manifest_contract() -> None:
@@ -497,64 +528,56 @@ def test_wwdc_manifest_summaries_are_content_derived_and_public_safe() -> None:
     assert repeated == []
 
 
-def test_validate_fails_when_availability_surface_is_stale() -> None:
-    path = repo_root() / "generated" / "apple-ai-ml-availability.jsonl"
+def test_validate_fails_when_availability_surface_is_stale(tmp_path: Path) -> None:
+    repo = copy_validation_repo(tmp_path)
+    path = repo / "generated" / "apple-ai-ml-availability.jsonl"
     original = path.read_text(encoding="utf-8")
     lines = [line for line in original.splitlines() if line.strip()]
     path.write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
-    try:
-        result = run_validate()
-        assert result.returncode != 0
-        assert "Availability surface is stale" in result.stderr
-    finally:
-        path.write_text(original, encoding="utf-8")
+    result = run_validate(repo)
+    assert result.returncode != 0
+    assert "Availability surface is stale" in result.stderr
 
 
-def test_validate_fails_when_availability_row_content_is_stale() -> None:
-    path = repo_root() / "generated" / "apple-ai-ml-availability.jsonl"
+def test_validate_fails_when_availability_row_content_is_stale(tmp_path: Path) -> None:
+    repo = copy_validation_repo(tmp_path)
+    path = repo / "generated" / "apple-ai-ml-availability.jsonl"
     original = path.read_text(encoding="utf-8")
     rows = [json.loads(line) for line in original.splitlines() if line.strip()]
     rows[0]["title"] = "Plausible But Stale Availability Title"
     rows[0]["source_url"] = "https://developer.apple.com/documentation/stale-but-plausible"
     rows[0]["semantic_hash"] = "a" * 64
     path.write_text("\n".join(json.dumps(row, sort_keys=True) for row in rows) + "\n", encoding="utf-8")
-    try:
-        result = run_validate()
-        assert result.returncode != 0
-        assert "Availability surface is stale" in result.stderr
-    finally:
-        path.write_text(original, encoding="utf-8")
+    result = run_validate(repo)
+    assert result.returncode != 0
+    assert "Availability surface is stale" in result.stderr
 
 
-def test_validate_fails_when_wwdc_extraction_index_is_stale() -> None:
-    path = repo_root() / "generated" / "wwdc-extraction-index.jsonl"
+def test_validate_fails_when_wwdc_extraction_index_is_stale(tmp_path: Path) -> None:
+    repo = copy_validation_repo(tmp_path)
+    path = repo / "generated" / "wwdc-extraction-index.jsonl"
     original = path.read_text(encoding="utf-8")
     lines = [line for line in original.splitlines() if line.strip()]
     path.write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
-    try:
-        result = run_validate()
-        assert result.returncode != 0
-        assert "WWDC extraction index is stale" in result.stderr
-    finally:
-        path.write_text(original, encoding="utf-8")
+    result = run_validate(repo)
+    assert result.returncode != 0
+    assert "WWDC extraction index is stale" in result.stderr
 
 
-def test_validate_fails_when_wwdc_extraction_row_content_is_stale() -> None:
+def test_validate_fails_when_wwdc_extraction_row_content_is_stale(tmp_path: Path) -> None:
     from apple_ai_ml_plugin_pipeline.validation import wwdc_digest_for_row
 
-    path = repo_root() / "generated" / "wwdc-extraction-index.jsonl"
+    repo = copy_validation_repo(tmp_path)
+    path = repo / "generated" / "wwdc-extraction-index.jsonl"
     original = path.read_text(encoding="utf-8")
     rows = [json.loads(line) for line in original.splitlines() if line.strip()]
     rows[0]["title"] = "Plausible But Stale WWDC Session"
     rows[0]["owning_skill"] = "foundation-models"
     rows[0]["digest_hash"] = wwdc_digest_for_row(rows[0])
     path.write_text("\n".join(json.dumps(row, sort_keys=True) for row in rows) + "\n", encoding="utf-8")
-    try:
-        result = run_validate()
-        assert result.returncode != 0
-        assert "WWDC extraction index is stale" in result.stderr
-    finally:
-        path.write_text(original, encoding="utf-8")
+    result = run_validate(repo)
+    assert result.returncode != 0
+    assert "WWDC extraction index is stale" in result.stderr
 
 
 def test_extraction_coverage_reports_partial_when_discovered_topics_exceed_parsed_topics() -> None:
@@ -722,90 +745,55 @@ def test_extraction_coverage_uses_longest_source_root_match() -> None:
     assert by_root["https://developer.apple.com/documentation/fakekit/feature"]["parsed"] == 1
 
 
-def test_validate_fails_when_source_graph_seed_ownership_is_stale() -> None:
-    path = repo_root() / "generated" / "source-graph.json"
+def test_validate_fails_when_source_graph_seed_ownership_is_stale(tmp_path: Path) -> None:
+    repo = copy_validation_repo(tmp_path)
+    path = repo / "generated" / "source-graph.json"
     original = path.read_text(encoding="utf-8")
     graph = json.loads(original)
     image_playground = next(root for root in graph["roots"] if root["title"] == "Image Playground")
     image_playground["skills"] = ["apple-ai-media-vision"]
     path.write_text(json.dumps(graph, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    try:
-        result = run_validate()
-        assert result.returncode != 0
-        assert "Source graph is stale" in result.stderr
-    finally:
-        path.write_text(original, encoding="utf-8")
+    result = run_validate(repo)
+    assert result.returncode != 0
+    assert "Source graph is stale" in result.stderr
 
 
-def test_validate_recomputes_public_safety_scan() -> None:
-    marker = repo_root() / "temporary-secret-scan.txt"
+def test_validate_recomputes_public_safety_scan(tmp_path: Path) -> None:
+    repo = copy_validation_repo(tmp_path)
+    marker = repo / "temporary-secret-scan.txt"
     marker.write_text("api_" + 'key = "' + "12345678901234567890" + '"\n', encoding="utf-8")
-    try:
-        result = subprocess.run(
-            ["python3", "scripts/apple_doc_pipeline.py", "validate"],
-            cwd=repo_root(),
-            text=True,
-            capture_output=True,
-            check=False,
-        )
-        assert result.returncode != 0
-        assert "Copyright audit did not pass" in result.stderr
-    finally:
-        marker.unlink(missing_ok=True)
+    result = run_validate(repo)
+    assert result.returncode != 0
+    assert "Copyright audit did not pass" in result.stderr
 
 
-def test_validate_requires_generated_fact_surfaces() -> None:
-    path = repo_root() / "generated" / "source-quality-report.md"
-    original = path.read_text(encoding="utf-8")
+def test_validate_requires_generated_fact_surfaces(tmp_path: Path) -> None:
+    repo = copy_validation_repo(tmp_path)
+    path = repo / "generated" / "source-quality-report.md"
     path.unlink()
-    try:
-        result = subprocess.run(
-            ["python3", "scripts/apple_doc_pipeline.py", "validate"],
-            cwd=repo_root(),
-            text=True,
-            capture_output=True,
-            check=False,
-        )
-        assert result.returncode != 0
-        assert "source-quality-report.md" in result.stderr
-    finally:
-        path.write_text(original, encoding="utf-8")
+    result = run_validate(repo)
+    assert result.returncode != 0
+    assert "source-quality-report.md" in result.stderr
 
 
-def test_validate_fails_when_coverage_report_is_stale() -> None:
-    path = repo_root() / "generated" / "coverage-report.md"
+def test_validate_fails_when_coverage_report_is_stale(tmp_path: Path) -> None:
+    repo = copy_validation_repo(tmp_path)
+    path = repo / "generated" / "coverage-report.md"
     original = path.read_text(encoding="utf-8")
     path.write_text(original.replace("topics", "stale-topics", 1), encoding="utf-8")
-    try:
-        result = subprocess.run(
-            ["python3", "scripts/apple_doc_pipeline.py", "validate"],
-            cwd=repo_root(),
-            text=True,
-            capture_output=True,
-            check=False,
-        )
-        assert result.returncode != 0
-        assert "Coverage report is stale" in result.stderr
-    finally:
-        path.write_text(original, encoding="utf-8")
+    result = run_validate(repo)
+    assert result.returncode != 0
+    assert "Coverage report is stale" in result.stderr
 
 
-def test_validate_fails_when_source_quality_headline_counter_is_stale() -> None:
-    path = repo_root() / "generated" / "source-quality-report.md"
+def test_validate_fails_when_source_quality_headline_counter_is_stale(tmp_path: Path) -> None:
+    repo = copy_validation_repo(tmp_path)
+    path = repo / "generated" / "source-quality-report.md"
     original = path.read_text(encoding="utf-8")
     path.write_text(original.replace("Real relationships count:", "Real relationships count: 999999 #", 1), encoding="utf-8")
-    try:
-        result = subprocess.run(
-            ["python3", "scripts/apple_doc_pipeline.py", "validate"],
-            cwd=repo_root(),
-            text=True,
-            capture_output=True,
-            check=False,
-        )
-        assert result.returncode != 0
-        assert "Real relationships count" in result.stderr
-    finally:
-        path.write_text(original, encoding="utf-8")
+    result = run_validate(repo)
+    assert result.returncode != 0
+    assert "Real relationships count" in result.stderr
 
 
 def test_script_source_family_keeps_wwdc_videos_distinct() -> None:
@@ -879,7 +867,12 @@ if __name__ == "__main__":
     for name, value in sorted(globals().items()):
         if name.startswith("test_") and callable(value):
             try:
-                value()
+                signature = inspect.signature(value)
+                if "tmp_path" in signature.parameters:
+                    with tempfile.TemporaryDirectory(prefix=f"{name}-") as tmp_dir:
+                        value(tmp_path=Path(tmp_dir))
+                else:
+                    value()
             except Exception as exc:  # noqa: BLE001 - compact dependency-free runner.
                 failures.append(f"{name}: {exc}")
     if failures:

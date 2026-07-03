@@ -48,6 +48,40 @@ WEAK_WWDC_CUE_FRAGMENTS = (
     "how bring real content",
     "foundation models apis give",
     "generate content",
+    "lot sample apps",
+    "well bringing visual intelligence",
+    "bringing visual intelligence",
+    "which ever model",
+    "ever model",
+    "data data",
+    "session languagemodelsession",
+    "response await session",
+    "response session",
+    "results await session",
+    "await result await session",
+    "await session",
+    "title app",
+    "session musicunderstandingsession",
+    "results session",
+    "inside session result",
+    "result session",
+    "app xcuiapplication",
+    "count model",
+    "create new session new",
+    "init session",
+    "think app intents year",
+    "state private showingplayground false",
+    "state private sourceimage",
+    "state private drawing pkdrawing",
+    "people app don",
+    "follow explaining how framework",
+    "through api show how",
+    "talk how framework",
+    "many apps looking ways",
+    "pretty easy foundation models",
+    "over model action new",
+    "only runs when app",
+    "reason model",
 )
 FINAL_COUNTER_LABELS = (
     "Boilerplate example count",
@@ -122,7 +156,9 @@ def copy_validation_subset(tmp_path: Path) -> Path:
         "generated/apple-ai-ml-topic-index.jsonl",
         "generated/apple-doc-crawl-manifest.json",
         "generated/source-quality-report.md",
+        "generated/final-review-report.json",
         "sources/wwdc-sources.json",
+        "schemas/topic-record.schema.json",
     ]:
         destination = target / rel
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -214,6 +250,18 @@ def test_wwdc_workflows_are_human_readable() -> None:
     assert offenders == [], f"{len(offenders)} weak WWDC cues found: {offenders[:30]}"
 
 
+def test_wwdc_takeaways_are_not_pretruncated() -> None:
+    generated_rows = read_jsonl(WWDC_INDEX)
+    offenders = []
+    for row in generated_rows:
+        title = str(row.get("title") or "<untitled>")
+        for index, takeaway in enumerate(row.get("takeaways", [])):
+            if isinstance(takeaway, str) and "..." in takeaway:
+                offenders.append(f"{title} takeaways[{index}] contains ellipsis truncation")
+
+    assert offenders == [], f"{len(offenders)} pretruncated WWDC takeaways found: {offenders[:30]}"
+
+
 def test_quality_report_exposes_final_counters() -> None:
     report = SOURCE_QUALITY_REPORT.read_text(encoding="utf-8")
 
@@ -246,6 +294,115 @@ def test_validate_fails_on_final_quality_counter_regression(tmp_path: Path, monk
     errors = validation.validate_source_quality_report(read_json(EXTRACTION_COVERAGE))
 
     assert any("Boilerplate example count" in error for error in errors), errors
+
+
+def test_topic_record_schema_validation_rejects_v5_regressions() -> None:
+    from apple_ai_ml_plugin_pipeline import validation
+
+    row = topic_rows()[0]
+    cases = []
+
+    wrong_version = dict(row)
+    wrong_version["schema_version"] = 4
+    cases.append(wrong_version)
+
+    extra_field = dict(row)
+    extra_field["unexpected_field"] = True
+    cases.append(extra_field)
+
+    missing_evidence = dict(row)
+    missing_evidence.pop("example_evidence", None)
+    cases.append(missing_evidence)
+
+    bad_quality = dict(row)
+    bad_quality["quality"] = dict(row.get("quality", {}), examples="partial")
+    cases.append(bad_quality)
+
+    extra_quality = dict(row)
+    extra_quality["quality"] = dict(row.get("quality", {}), hidden="pass")
+    cases.append(extra_quality)
+
+    missing_quality = dict(row)
+    missing_quality["quality"] = dict(row.get("quality", {}))
+    missing_quality["quality"].pop("symbols", None)
+    cases.append(missing_quality)
+
+    bad_example = dict(row)
+    bad_example["examples"] = [dict(row["examples"][0], curation_level="generic")]
+    cases.append(bad_example)
+
+    bad_example_enum = dict(row)
+    bad_example_enum["examples"] = [dict(row["examples"][0], derived_from="generic-source")]
+    cases.append(bad_example_enum)
+
+    bad_example_url = dict(row)
+    bad_example_url["examples"] = [dict(row["examples"][0], source_url="file:///tmp/example")]
+    cases.append(bad_example_url)
+
+    bad_availability = dict(row)
+    bad_availability["availability_evidence"] = dict(row["availability_evidence"], status="unknown")
+    cases.append(bad_availability)
+
+    bad_evidence = dict(row)
+    bad_evidence["example_evidence"] = [dict(row["example_evidence"][0], public_safe=False)]
+    cases.append(bad_evidence)
+
+    for field, value in {
+        "canonical_id": "Bad Slug",
+        "source_url": "file:///tmp/source",
+        "source_root": "http://developer.apple.com/documentation/coreml",
+        "primary_skill": "Bad Skill",
+        "semantic_hash": "z" * 64,
+        "content_hash": "1" * 63,
+        "availability_status": "unknown",
+        "extraction_status": "unknown",
+        "beta": "false",
+    }.items():
+        candidate = dict(row)
+        candidate[field] = value
+        cases.append(candidate)
+
+    bad_tags = dict(row)
+    bad_tags["tags"] = ["Bad Tag"]
+    cases.append(bad_tags)
+
+    bad_secondary = dict(row)
+    bad_secondary["secondary_skills"] = ["foundation-models", "foundation-models"]
+    cases.append(bad_secondary)
+
+    for candidate in cases:
+        assert validation.validate_topic_record_schema([candidate])
+
+
+def test_final_review_report_validation_rejects_stale_counts(tmp_path: Path, monkeypatch: Any) -> None:
+    from apple_ai_ml_plugin_pipeline import pipeline_state, quality_gates, validation
+
+    temp_repo = copy_validation_subset(tmp_path)
+    report_path = temp_repo / "generated" / "final-review-report.json"
+    report = read_json(report_path)
+    report["topic_count"] += 1
+    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    rows = topic_rows()
+    wwdc = read_json(WWDC_SOURCES)
+    monkeypatch.setattr(pipeline_state, "REPO_ROOT", temp_repo)
+
+    errors = validation.validate_final_review_report(
+        read_json(EXTRACTION_COVERAGE),
+        rows,
+        {
+            "status": "pass",
+            "raw_apple_docs_committed": False,
+            "raw_wwdc_transcripts_committed": False,
+            "apple_images_committed": False,
+            "large_copied_sample_blocks": False,
+            "secret_patterns_found": False,
+        },
+        quality_gates.final_generated_content_counters(rows, wwdc),
+        "pass-with-limits",
+    )
+
+    assert any("topic_count" in error for error in errors), errors
 
 
 def test_wwdc_sessions_have_final_review_metadata() -> None:

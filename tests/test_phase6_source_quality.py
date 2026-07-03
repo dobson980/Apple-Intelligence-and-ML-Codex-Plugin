@@ -110,28 +110,24 @@ def test_phase6_examples_are_source_backed_or_explicit_limitations() -> None:
     examples = [example for row in rows for example in row.get("examples", [])]
     limitation_rows = [row for row in rows if row.get("quality", {}).get("examples") == "limitation"]
 
-    assert limitation_rows, "fixture should expose rows without source-backed examples as limitations"
+    assert limitation_rows == [], "final fixture should fail generation instead of emitting example limitations"
     for row in rows:
         for example in row.get("examples", []):
             body = f"{example.get('title', '')} {example.get('summary', '')}"
             assert not any(phrase in body for phrase in PHASE5_SYNTHETIC_PHRASES)
-        if row.get("quality", {}).get("examples") == "pass":
-            assert row.get("example_evidence"), row["canonical_id"]
-            for item in row["example_evidence"]:
-                assert item.get("public_safe") is True
-                assert item.get("derived_from") in {
-                    "docc-article-discussion",
-                    "docc-resource-link",
-                    "python-sdk-sphinx-page",
-                    "reviewed-python-sdk-playbook",
-                    "wwdc-public-safe-distillation",
-                    "reviewed-skill-playbook",
-                }
-        else:
-            assert row.get("examples") == []
-            assert row.get("example_evidence") == []
-    if not examples:
-        assert all(row.get("quality", {}).get("examples") == "limitation" for row in rows)
+        assert row.get("quality", {}).get("examples") == "pass", row["canonical_id"]
+        assert row.get("example_evidence"), row["canonical_id"]
+        for item in row["example_evidence"]:
+            assert item.get("public_safe") is True
+            assert item.get("derived_from") in {
+                "docc-article-discussion",
+                "docc-resource-link",
+                "python-sdk-sphinx-page",
+                "reviewed-python-sdk-playbook",
+                "wwdc-public-safe-distillation",
+                "reviewed-skill-playbook",
+            }
+    assert examples, "final fixture should contain curated examples"
 
 
 def test_phase6_wwdc_rows_use_play_urls_and_non_generic_summaries() -> None:

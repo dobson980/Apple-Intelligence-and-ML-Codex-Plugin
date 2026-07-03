@@ -1,5 +1,7 @@
 # Phase 6 Final Audit-Proof Completion Plan
 
+> Superseded by `docs/reviews/final-release-audit.md` for current release readiness. This file remains as the historical Phase 6 quality-semantics plan.
+
 > **Type:** Implementation plan
 > **For:** Apple Intelligence and ML Codex Plugin source-quality hardening
 > **Answers:** How Phase 6 replaces false-positive quality coverage with auditable pass-with-limits semantics

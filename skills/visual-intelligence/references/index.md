@@ -98,7 +98,7 @@ When semantic content and text search can reach the same entity, share identifie
 
 ## WWDC Corpus Notes
 
-- [Best practices for integrating visual intelligence in your app](https://developer.apple.com/videos/play/wwdc2026/297/) - Best practices for integrating visual intelligence in your app: public-safe WWDC cues include build something visual intelligence; since visual intelligence was; well bringing visual intelligence; how bring app experience; want create app helps. Source family: `wwdc`. Digest: `f4ea88478291192a95ba7113534601e9ea3be50adfda2567ee7fa224587cf8c6`. Example language: `swift`. Files indexed: 2.
+- [Best practices for integrating visual intelligence in your app](https://developer.apple.com/videos/play/wwdc2026/297/) - Best practices for integrating visual intelligence in your app: public-safe WWDC distillation uses fixture visual-intelligence query built from app-provided visual context, expected result bounded result or explicit unavailable response, and fallback assertion visual intelligence unavailable state returns a bounded response. Source family: `wwdc`. Digest: `e77df8ff099692eea02dcb0ea492df502f3bfad76ac8fd32e8d2a8347f10b656`. Example language: `swift`. Files indexed: 2.
 
 ## Public-Safe Use
 

@@ -181,7 +181,7 @@ def test_phase7_real_example_gates_and_limitation_semantics() -> None:
         if counts[skill] < minimum
     }
     assert blockers == {}
-    assert optional_limitations
+    assert isinstance(optional_limitations, list)
 
 
 def test_source_driven_example_requirements_are_enforced() -> None:

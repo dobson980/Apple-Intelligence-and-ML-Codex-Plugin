@@ -2,10 +2,10 @@
   "discovered_root_count": 19,
   "error_roots": [],
   "expected_root_count": 19,
-  "generated_at": "2026-07-03T03:57:48Z",
+  "generated_at": "2026-07-03T19:45:20Z",
   "known_limitations": [],
   "missing_roots": [],
-  "parsed_topic_count": 1607,
+  "parsed_topic_count": 1606,
   "partial_roots": [],
   "source_roots": [
     {
@@ -14,7 +14,7 @@
       "expected": 1,
       "missing": false,
       "parsed": 60,
-      "parsed_topic_rows": 441,
+      "parsed_topic_rows": 440,
       "partial": false,
       "skills": [
         "core-ml"

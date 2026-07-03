@@ -92,7 +92,7 @@ Expose result confidence, platform availability, and partial-result status to do
 
 ## WWDC Corpus Notes
 
-- [Meet the Music Understanding framework](https://developer.apple.com/videos/play/wwdc2026/253/) - Meet the Music Understanding framework: public-safe WWDC cues include init session; session await musicunderstandingsession; results await session; inside session result; streaming api loudness. Source family: `wwdc`. Digest: `5917b1365435f6db264743853d3501d16935645474345b869e44b6dcfb322531`. Example language: `swift`. Files indexed: 3.
+- [Meet the Music Understanding framework](https://developer.apple.com/videos/play/wwdc2026/253/) - Meet the Music Understanding framework: public-safe WWDC distillation uses fixture MusicUnderstanding analysis request with bounded audio provider input, expected result analysis returns requested music signals or unavailable response, and fallback assertion unsupported audio input returns an unavailable analysis result. Source family: `wwdc`. Digest: `b380889a9b26bd45e7943fac80bd2d0a9a17ae0533b91df6911d2eea598a5221`. Example language: `swift`. Files indexed: 3.
 
 ## Public-Safe Use
 

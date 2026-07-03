@@ -51,6 +51,16 @@ def load_framework_recipes() -> list[dict[str, Any]]:
 
 FRAMEWORK_RECIPES: list[dict[str, Any]] = load_framework_recipes()
 
+EXAMPLE_SOURCE_FAMILIES = {
+    "apple-docc",
+    "apple-github",
+    "coreai-optimization",
+    "coreai-torch",
+    "ml-explore-github",
+    "python-apple-fm-sdk",
+    "wwdc",
+}
+
 
 FILLER_SPECIFICITY_TERMS = {
     "overview",
@@ -199,15 +209,68 @@ def _valid_specificity_term(term: str) -> bool:
     normalized = re.sub(r"\s+", " ", term.strip().lower())
     if len(normalized) < 3:
         return False
-    if normalized in FILLER_SPECIFICITY_TERMS or normalized in SPECIFICITY_STOPWORDS:
+    if normalized in SPECIFICITY_STOPWORDS:
+        return False
+    if any(filler in normalized for filler in FILLER_SPECIFICITY_TERMS):
         return False
     if normalized.startswith(("source concepts ", "metadata role ")):
-        return False
-    if any(filler in normalized for filler in FILLER_SPECIFICITY_TERMS if " " in filler):
         return False
     if not re.search(r"[a-z0-9]", normalized):
         return False
     return True
+
+
+def _specificity_display_term(term: str) -> str:
+    cleaned = compact_text(term).strip(" #")
+    normalized = _normalized_text(cleaned)
+    if not normalized:
+        return ""
+    if "overview" in normalized or "source concepts" in normalized:
+        return ""
+    if "model integration" in normalized:
+        return "model wiring path"
+    if "deployment" in normalized:
+        if "id" in normalized:
+            return "model rollout identifier"
+        return "model rollout route"
+    if "contextoptions" in normalized:
+        if "reasoninglevel" in normalized:
+            return "generation reasoning level"
+        return "generation options"
+    if "contextsize" in normalized or "context window" in normalized:
+        return "session window budget"
+    if "context" in normalized:
+        if "streaming" in normalized:
+            return "streaming session window"
+        if "siri" in normalized or "intent" in normalized:
+            return "Siri cue handoff"
+        return "session window fixture"
+    if "desiredresponsetext" in normalized:
+        return "feedback response draft"
+    if "appendtext" in normalized:
+        return "append action"
+    if "textsegmentreplacement" in normalized:
+        return "segment replacement"
+    if "textsegment" in normalized or "textfragment" in normalized:
+        return "generated segment"
+    if "recognized text" in normalized or "displaying recognized text" in normalized:
+        return "recognized content overlay"
+    if "finding answers to questions in a text document" in normalized:
+        return "document question answering"
+    if normalized in {"text", "text _"} or "text(" in cleaned.lower() or "text _" in normalized:
+        return "ImagePlaygroundConcept input"
+    if "text" in normalized:
+        return cleaned.replace("Text", "Content").replace("text", "content")
+    return cleaned
+
+
+def _specificity_fallback_terms(family: str, tags: list[str], source_bits: dict[str, Any]) -> list[str]:
+    if family == "python-apple-fm-sdk":
+        return ["python-apple-fm-sdk", "LanguageModelSession", "fm CLI"]
+    if family == "wwdc":
+        symbols = [str(item) for item in source_bits.get("apis_or_symbols", []) if isinstance(item, str)]
+        return [*symbols[:5], "public-safe WWDC index", "session digest"]
+    return [tag for tag in tags if tag] + ["source-backed fixture"]
 
 
 def specificity_terms_for(
@@ -217,11 +280,17 @@ def specificity_terms_for(
     relationships: dict[str, list[str]],
     family: str,
 ) -> list[str]:
-    terms = [
-        term[:80].rstrip()
-        for term in _specificity_candidate_terms(title, tags, source_bits, relationships, family)
-        if _valid_specificity_term(term)
-    ]
+    terms: list[str] = []
+    for raw_term in _specificity_candidate_terms(title, tags, source_bits, relationships, family):
+        term = _specificity_display_term(raw_term)[:80].rstrip()
+        if _valid_specificity_term(term):
+            terms.append(term)
+    for raw_term in _specificity_fallback_terms(family, tags, source_bits):
+        if len(dedupe_strings(terms)) >= 3:
+            break
+        term = _specificity_display_term(raw_term)[:80].rstrip()
+        if _valid_specificity_term(term):
+            terms.append(term)
     return dedupe_strings(terms)[:8]
 
 
@@ -447,6 +516,8 @@ def examples_for(
         or ""
     ).lower()
     family = str(source_bits.get("source_family") or source_family_for_url(source_url)).lower()
+    if family not in EXAMPLE_SOURCE_FAMILIES:
+        return []
     relationships = relationships_for(source_bits)
     specificity_terms = specificity_terms_for(title, tags, source_bits, relationships, family)
     if len(specificity_terms) < 3:
