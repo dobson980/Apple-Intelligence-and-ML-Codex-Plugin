@@ -11,6 +11,14 @@ from ._records import record_for_source
 from .io_utils import compact_text, dedupe_strings, read_json, sha256_text, slugify, write_json, write_text
 from .normalization import topic_row
 
+CURATED_WORKFLOW_FIELD_NAMES = (
+    "workflow_fixture",
+    "expected_result",
+    "fallback_assertion",
+    "regression_target",
+)
+
+
 def classify_session(title: str) -> tuple[str, list[str]]:
     lower = title.lower()
     if "appintentstesting" in lower or "validate your app intents" in lower:
@@ -49,6 +57,8 @@ def load_or_build_wwdc_sources() -> dict[str, Any]:
             session.get("apis_or_symbols")
             and session.get("concepts")
             and session.get("resource_links")
+            and all(isinstance(session.get(field), str) and session[field].strip() for field in CURATED_WORKFLOW_FIELD_NAMES)
+            and session.get("weak_cue_reviewed") is True
             and session.get("public_safe_workflows")
             and (
                 session.get("example_language") in {None, "", "none"}
@@ -91,7 +101,18 @@ def build_wwdc_sources() -> dict[str, Any]:
         content_cues = content_cues_from_text(read_public_safe_session_text(source_paths), [title, *tags])
         apis_or_symbols = wwdc_apis_or_symbols(normalized_title, tags, content_cues)
         concepts = wwdc_concepts(normalized_title, tags, content_cues)
-        takeaways = takeaways_from_cues(normalized_title, tags, content_cues, resource_urls, example_language)
+        review_fields = curated_workflow_review_fields(normalized_title, tags, apis_or_symbols, concepts)
+        takeaways = takeaways_from_cues(
+            normalized_title,
+            tags,
+            content_cues,
+            resource_urls,
+            example_language,
+            workflow_fixture=review_fields["workflow_fixture"],
+            expected_result=review_fields["expected_result"],
+            fallback_assertion=review_fields["fallback_assertion"],
+            regression_target=review_fields["regression_target"],
+        )
         example_files = [
             item["path"]
             for item in files
@@ -110,7 +131,16 @@ def build_wwdc_sources() -> dict[str, Any]:
             resource_links = [
                 {"local_file": fallback["path"], "kind": "local-public-safe-index"}
             ]
-        public_safe_examples = public_safe_code_examples(normalized_title, example_language, example_files, apis_or_symbols)
+        public_safe_examples = public_safe_code_examples(
+            normalized_title,
+            example_language,
+            example_files,
+            apis_or_symbols,
+            workflow_fixture=review_fields["workflow_fixture"],
+            expected_result=review_fields["expected_result"],
+            fallback_assertion=review_fields["fallback_assertion"],
+            regression_target=review_fields["regression_target"],
+        )
         public_safe_workflows = public_safe_workflows_for(
             normalized_title,
             tags,
@@ -118,6 +148,10 @@ def build_wwdc_sources() -> dict[str, Any]:
             resource_urls,
             apis_or_symbols,
             example_language,
+            workflow_fixture=review_fields["workflow_fixture"],
+            expected_result=review_fields["expected_result"],
+            fallback_assertion=review_fields["fallback_assertion"],
+            regression_target=review_fields["regression_target"],
         )
         session_record = {
             "title": normalized_title,
@@ -130,14 +164,26 @@ def build_wwdc_sources() -> dict[str, Any]:
             "resource_urls": resource_urls,
             "resource_links": resource_links,
             "video_url": WWDC_SESSION_URLS.get(normalized_title, ""),
-            "transcript_summary": session_summary_from_cues(normalized_title, content_cues, takeaways),
-            "wwdc_summary": session_summary_from_cues(normalized_title, content_cues, takeaways),
+            "transcript_summary": session_summary_from_review_fields(
+                normalized_title,
+                review_fields["workflow_fixture"],
+                review_fields["expected_result"],
+                review_fields["fallback_assertion"],
+            ),
+            "wwdc_summary": session_summary_from_review_fields(
+                normalized_title,
+                review_fields["workflow_fixture"],
+                review_fields["expected_result"],
+                review_fields["fallback_assertion"],
+            ),
             "content_cues": content_cues,
             "apis_or_symbols": apis_or_symbols,
             "concepts": concepts,
             "takeaways": takeaways,
             "public_safe_workflows": public_safe_workflows,
             "public_safe_code_examples": public_safe_examples,
+            **review_fields,
+            "weak_cue_reviewed": True,
             "os_relevance": wwdc_os_relevance(normalized_title, tags, concepts),
             "example_language": example_language,
             "example_files": example_files,
@@ -166,6 +212,8 @@ def build_wwdc_sources() -> dict[str, Any]:
                     "takeaways": session_record["takeaways"],
                     "public_safe_workflows": session_record["public_safe_workflows"],
                     "public_safe_code_examples": session_record["public_safe_code_examples"],
+                    **{field: session_record[field] for field in CURATED_WORKFLOW_FIELD_NAMES},
+                    "weak_cue_reviewed": session_record["weak_cue_reviewed"],
                 },
                 sort_keys=True,
                 ensure_ascii=True,
@@ -359,6 +407,62 @@ WWDC_LOW_VALUE_PATTERNS = [
     ]
 ]
 
+WWDC_WEAK_CUE_FRAGMENTS = (
+    "since visual intelligence was",
+    "opening framework nearly any",
+    "app intents foundation make",
+    "take existing app make",
+    "image nil",
+    "how bring real content",
+    "foundation models apis give",
+    "generate content",
+)
+
+CURATED_WORKFLOW_OVERRIDES = {
+    "Best practices for integrating visual intelligence in your app": {
+        "workflow_fixture": "visual-intelligence query built from app-provided visual context",
+        "expected_result": "bounded result or explicit unavailable response",
+        "fallback_assertion": "visual intelligence unavailable state returns a bounded response",
+        "regression_target": "visual-intelligence result routing",
+    },
+    "Bring an LLM provider to the Foundation Models framework": {
+        "workflow_fixture": "custom provider routing a Foundation Models prompt to a selected backend",
+        "expected_result": "streamed model response or provider-unavailable fallback",
+        "fallback_assertion": "selected backend unavailability is reported before prompt execution",
+        "regression_target": "custom Foundation Models provider routing",
+    },
+    "Build intelligent Siri experiences with App Schemas": {
+        "workflow_fixture": "AppEntity and AppIntent schema resolution case",
+        "expected_result": "Siri resolves the entity and invokes the intended action",
+        "fallback_assertion": "schema resolution failure returns unavailable or disambiguation handling",
+        "regression_target": "App Schema entity resolution and action invocation",
+    },
+    "Code Along - Make your app available to Siri": {
+        "workflow_fixture": "calendar-style App Intent donation and shortcut exposure",
+        "expected_result": "system surface can discover the action and handle unavailable state",
+        "fallback_assertion": "shortcut exposure is hidden or unavailable when app context is missing",
+        "regression_target": "Siri donation and shortcut discoverability",
+    },
+    "Create high-quality images using Image Playground": {
+        "workflow_fixture": "ImagePlaygroundConcept with text or source-image input",
+        "expected_result": "generation flow is available or hidden behind an availability fallback",
+        "fallback_assertion": "Image Playground availability is checked before showing generation controls",
+        "regression_target": "Image Playground concept input availability",
+    },
+    "Create UI prototypes using agents in Xcode": {
+        "workflow_fixture": "SwiftUI preview generated from a bounded app screen request",
+        "expected_result": "preview renders with real content fixture or records missing-context fallback",
+        "fallback_assertion": "prototype request records missing context instead of fabricating UI data",
+        "regression_target": "Xcode agent SwiftUI preview fixture",
+    },
+    "Debug and profile agentic app experiences with Instruments": {
+        "workflow_fixture": "LanguageModelSession run captured with Instruments/signposts",
+        "expected_result": "trace records latency and model-call boundaries",
+        "fallback_assertion": "profiling run records unavailable model state without issuing generation",
+        "regression_target": "Instruments trace boundaries for LanguageModelSession",
+    },
+}
+
 WWDC_SESSION_URLS = {
     "Apple Intelligence Group Lab": "https://developer.apple.com/videos/play/wwdc2026/8011/",
     "Best practices for integrating visual intelligence in your app": "https://developer.apple.com/videos/play/wwdc2026/297/",
@@ -501,6 +605,8 @@ def content_cues_from_text(text: str, fallback_terms: list[str]) -> list[str]:
 
 
 def is_low_value_wwdc_cue(phrase: str) -> bool:
+    if any(fragment in phrase for fragment in WWDC_WEAK_CUE_FRAGMENTS):
+        return True
     if any(pattern.search(phrase) for pattern in WWDC_LOW_VALUE_PATTERNS):
         return True
     technical_markers = {
@@ -535,6 +641,109 @@ def is_low_value_wwdc_cue(phrase: str) -> bool:
     return not bool(set(phrase.split()) & technical_markers)
 
 
+def curated_workflow_review_fields(
+    title: str,
+    tags: list[str],
+    symbols: list[str],
+    concepts: list[str],
+) -> dict[str, Any]:
+    override = CURATED_WORKFLOW_OVERRIDES.get(title)
+    if override:
+        return {**override, "weak_cue_reviewed": True}
+
+    session_text = " ".join([title, *tags]).lower()
+    api = symbols[0] if symbols else "the mapped API"
+    secondary = symbols[1] if len(symbols) > 1 else api
+    if "appintentstesting" in session_text or "validate your app intents" in session_text:
+        fixture = "AppIntent test case with resolved entity and parameter fixtures"
+        expected = "intent validation reports resolved output or explicit failure details"
+        fallback = "missing entity fixtures fail without invoking app side effects"
+        target = "AppIntentsTesting resolution contract"
+    elif "app-intents" in session_text or "app intent" in session_text or "siri" in session_text or "shortcut" in session_text or "app schema" in session_text:
+        fixture = "AppIntent action with AppEntity resolution fixture"
+        expected = "system surface resolves the action result or unavailable state"
+        fallback = "unavailable app context is reported before side effects"
+        target = "App Intent system-surface invocation"
+    elif "visual-intelligence" in session_text or "visual intelligence" in session_text:
+        fixture = "visual-intelligence query with bounded app entity results"
+        expected = "IntentValueQuery returns ranked results or unavailable response"
+        fallback = "visual query unavailability returns a bounded fallback"
+        target = "Visual Intelligence entity-result routing"
+    elif "python" in session_text or "fm cli" in session_text:
+        fixture = "Python SDK or fm CLI session prompt with bounded fixture data"
+        expected = "script records streamed response or environment-unavailable fallback"
+        fallback = "missing local model support exits with an explicit unavailable result"
+        target = "Python Foundation Models automation output"
+    elif "private cloud" in session_text:
+        fixture = "Foundation Models request routed by on-device or Private Cloud policy"
+        expected = "response records selected execution route or unavailable fallback"
+        fallback = "unavailable route returns explicit fallback before sending request"
+        target = "Foundation Models execution-route selection"
+    elif "secure" in session_text or "risk" in session_text or "privacy" in session_text or "safety" in session_text:
+        fixture = "agentic tool request with side-effect and privacy review inputs"
+        expected = "safety review records allowed action or blocked fallback"
+        fallback = "unsafe or unavailable tool path is blocked before side effects"
+        target = "agentic safety and side-effect gating"
+    elif "image playground" in session_text or "image-playground" in session_text:
+        fixture = "ImagePlaygroundConcept input with reviewed generation context"
+        expected = "Image Playground presents generated media or unavailable state"
+        fallback = "generation controls stay hidden when Image Playground is unavailable"
+        target = "Image Playground availability and output review"
+    elif "image" in session_text or "vision" in session_text or "media" in session_text:
+        fixture = "image understanding request with bounded visual input"
+        expected = "image analysis returns structured observations or unavailable fallback"
+        fallback = "unsupported image input returns an explicit unavailable result"
+        target = "image understanding output contract"
+    elif "evaluation" in session_text or "hill-climbing" in session_text:
+        fixture = "evaluation dataset row with prompt, tool, and expected rubric fields"
+        expected = "evaluation metric records pass/fail output with review notes"
+        fallback = "missing dataset or model access records an unavailable evaluation result"
+        target = "agentic evaluation metric stability"
+    elif "instruments" in session_text or "profile" in session_text or "debug" in session_text:
+        fixture = f"{secondary} run with signpost and latency capture"
+        expected = "trace records latency, tool-call boundaries, and unavailable state"
+        fallback = "profiling path records unavailable model state without model execution"
+        target = "model-call profiling boundary"
+    elif "core spotlight" in session_text or "spotlight" in session_text or "search" in session_text:
+        fixture = "Core Spotlight indexed item query grounded by app-owned content"
+        expected = "search tool returns cited indexed results or no-result fallback"
+        fallback = "empty or unavailable index returns a bounded no-result response"
+        target = "Core Spotlight grounded-search behavior"
+    elif "music" in session_text:
+        fixture = "MusicUnderstanding analysis request with bounded audio provider input"
+        expected = "analysis returns requested music signals or unavailable response"
+        fallback = "unsupported audio input returns an unavailable analysis result"
+        target = "Music Understanding analysis output contract"
+    elif "core ai" in session_text:
+        fixture = "Core AI model asset loaded with declared input and output contract"
+        expected = "Core AI inference returns typed output or model-unavailable fallback"
+        fallback = "missing model asset fails before runtime inference"
+        target = "Core AI model-loading and inference boundary"
+    elif "core ml" in session_text:
+        fixture = "Core ML model request with declared input and compute constraints"
+        expected = "model prediction returns typed output or compute-unavailable fallback"
+        fallback = "unsupported compute path reports unavailable prediction state"
+        target = "Core ML prediction contract"
+    elif "foundation-models" in session_text or "foundation models" in session_text or "apple-intelligence" in session_text:
+        fixture = "LanguageModelSession prompt with bounded app context"
+        expected = "model session returns structured or streamed output or unavailable fallback"
+        fallback = "SystemLanguageModel availability is checked before session execution"
+        target = "Foundation Models session output contract"
+    else:
+        fixture = f"{api} workflow fixture with bounded input and source-backed context"
+        expected = f"{api} returns typed output or explicit unavailable fallback"
+        fallback = f"{api} unavailable path is asserted before user-visible output"
+        target = f"{api} workflow regression"
+
+    return {
+        "workflow_fixture": fixture,
+        "expected_result": expected,
+        "fallback_assertion": fallback,
+        "regression_target": target,
+        "weak_cue_reviewed": True,
+    }
+
+
 def collapse_repeated_words(words: list[str]) -> list[str]:
     output: list[str] = []
     for word in words:
@@ -546,8 +755,9 @@ def collapse_repeated_words(words: list[str]) -> list[str]:
 
 def wwdc_apis_or_symbols(title: str, tags: list[str], cues: list[str]) -> list[str]:
     text = " ".join([title, *tags, *cues]).lower()
+    symbols: list[str] = []
     if "core ai" in text:
-        return [
+        symbols.extend([
             "CoreAI",
             "AIModel",
             "AIModelAsset",
@@ -556,7 +766,36 @@ def wwdc_apis_or_symbols(title: str, tags: list[str], cues: list[str]) -> list[s
             "AIModelCache",
             "coreai-build",
             "Core ML",
-        ]
+        ])
+    elif "appintentstesting" in text or "validate your app intents" in text:
+        symbols.extend(["AppIntentsTesting", "AppIntent", "AppEntity"])
+    elif "app-intents" in text or "app intent" in text or "siri" in text or "shortcut" in text or "app schema" in text:
+        symbols.extend(["AppIntent", "AppEntity", "AppShortcut"])
+    elif "python" in text or "fm cli" in text:
+        symbols.extend(["apple_fm_sdk", "fm CLI", "LanguageModelSession"])
+    elif "evaluation" in text or "hill-climbing" in text:
+        symbols.extend(["Evaluations", "Dataset", "Metric"])
+    elif "core spotlight" in text or "spotlight" in text or "search" in text:
+        symbols.extend(["CoreSpotlight", "CSSearchableItem", "IntentValueQuery"])
+    elif "private cloud" in text:
+        symbols.extend(["PrivateCloudCompute", "FoundationModels", "LanguageModelSession"])
+    elif "image playground" in text or "image-playground" in text:
+        symbols.extend(["ImagePlayground", "ImagePlaygroundConcept", "Vision"])
+    elif "visual-intelligence" in text or "visual intelligence" in text:
+        symbols.extend(["VisualIntelligence", "IntentValueQuery"])
+    elif "image" in text or "vision" in text or "media" in text:
+        symbols.extend(["Vision", "ImagePlayground", "VisualIntelligence"])
+    elif "music" in text:
+        symbols.extend(["MusicUnderstanding", "MusicAnalysis"])
+    elif "instruments" in text or "profile" in text or "debug" in text:
+        symbols.extend(["Instruments", "os_signpost", "LanguageModelSession"])
+    elif "secure" in text or "risk" in text or "privacy" in text or "safety" in text:
+        symbols.extend(["Tool", "ToolCall", "FoundationModels"])
+    elif "core ml" in text:
+        symbols.extend(["MLModel", "MLComputePlan", "ModelDeployment"])
+    elif "foundation-models" in text or "foundation models" in text or "apple-intelligence" in text:
+        symbols.extend(["FoundationModels", "LanguageModelSession", "SystemLanguageModel"])
+
     mapping = {
         "foundation": ["FoundationModels", "LanguageModelSession", "SystemLanguageModel"],
         "guided": ["@Generable", "Guide", "GeneratedContent"],
@@ -574,7 +813,6 @@ def wwdc_apis_or_symbols(title: str, tags: list[str], cues: list[str]) -> list[s
         "private cloud": ["PrivateCloudCompute", "FoundationModels"],
         "instruments": ["Instruments", "os_signpost"],
     }
-    symbols: list[str] = []
     for key, values in mapping.items():
         if key in text:
             symbols.extend(values)
@@ -602,30 +840,53 @@ def public_safe_workflows_for(
     resource_urls: list[str],
     symbols: list[str],
     example_language: str,
+    *,
+    workflow_fixture: str | None = None,
+    expected_result: str | None = None,
+    fallback_assertion: str | None = None,
+    regression_target: str | None = None,
 ) -> list[str]:
-    primary = cues[0] if cues else title
-    secondary = cues[1] if len(cues) > 1 else (symbols[0] if symbols else "the main API")
     api = symbols[0] if symbols else "the mapped API"
-    resource_note = "linked public resources" if resource_urls else "the local public-safe index"
-    language_note = f" and the {example_language} file outline" if example_language != "none" else ""
+    if not all([workflow_fixture, expected_result, fallback_assertion, regression_target]):
+        review_fields = curated_workflow_review_fields(title, tags, symbols, cues)
+        workflow_fixture = workflow_fixture or review_fields["workflow_fixture"]
+        expected_result = expected_result or review_fields["expected_result"]
+        fallback_assertion = fallback_assertion or review_fields["fallback_assertion"]
+        regression_target = regression_target or review_fields["regression_target"]
     return [
         (
-            f"Plan a `{tags[0] if tags else 'apple-ai'}` prototype for {primary}: choose `{api}`, define one fixture from {resource_note}{language_note}, "
-            f"capture the expected result for {secondary}, add an unavailable-path assertion, and store the source digest beside the regression."
+            f"Prototype `{tags[0] if tags else 'apple-ai'}`: fixture {workflow_fixture}; "
+            f"expected {expected_result}; fallback {fallback_assertion}; target {regression_target}; "
+            f"API `{api}`; digest pinned."
         )
     ]
 
 
-def public_safe_code_examples(title: str, language: str, files: list[str], symbols: list[str]) -> list[str]:
+def public_safe_code_examples(
+    title: str,
+    language: str,
+    files: list[str],
+    symbols: list[str],
+    *,
+    workflow_fixture: str | None = None,
+    expected_result: str | None = None,
+    fallback_assertion: str | None = None,
+    regression_target: str | None = None,
+) -> list[str]:
     if language == "none" or not files:
         return []
     primary = symbols[0] if symbols else "the primary API"
-    secondary = symbols[1] if len(symbols) > 1 else "the failure path"
     file_note = ", ".join(Path(item).name for item in files[:2])
+    if not all([workflow_fixture, expected_result, fallback_assertion, regression_target]):
+        review_fields = curated_workflow_review_fields(title, [], symbols, [])
+        workflow_fixture = workflow_fixture or review_fields["workflow_fixture"]
+        expected_result = expected_result or review_fields["expected_result"]
+        fallback_assertion = fallback_assertion or review_fields["fallback_assertion"]
+        regression_target = regression_target or review_fields["regression_target"]
     return [
         (
-            f"Use the {language} file outline ({file_note}) to smoke-test `{primary}` with one controlled input, "
-            f"one expected result, and one explicit fallback assertion for `{secondary}`."
+            f"Use {language} outline ({file_note}) to test `{primary}`: fixture {workflow_fixture}; "
+            f"expected {expected_result}; fallback {fallback_assertion}; regression {regression_target}."
         )
     ]
 
@@ -645,17 +906,31 @@ def wwdc_os_relevance(title: str, tags: list[str], concepts: list[str]) -> str:
     return "OS26+/OS27 relevance is limited to concept mapping in this indexed session; verify API-specific DocC availability before implementation."
 
 
-def takeaways_from_cues(title: str, tags: list[str], cues: list[str], resource_urls: list[str], example_language: str) -> list[str]:
-    primary = cues[0] if cues else "the session concepts"
-    secondary = cues[1] if len(cues) > 1 else "implementation constraints"
-    tertiary = cues[2] if len(cues) > 2 else primary
+def takeaways_from_cues(
+    title: str,
+    tags: list[str],
+    cues: list[str],
+    resource_urls: list[str],
+    example_language: str,
+    *,
+    workflow_fixture: str | None = None,
+    expected_result: str | None = None,
+    fallback_assertion: str | None = None,
+    regression_target: str | None = None,
+) -> list[str]:
+    if not all([workflow_fixture, expected_result, fallback_assertion, regression_target]):
+        review_fields = curated_workflow_review_fields(title, tags, [], cues)
+        workflow_fixture = workflow_fixture or review_fields["workflow_fixture"]
+        expected_result = expected_result or review_fields["expected_result"]
+        fallback_assertion = fallback_assertion or review_fields["fallback_assertion"]
+        regression_target = regression_target or review_fields["regression_target"]
     tag_text = ", ".join(tags[:2]) if tags else "Apple AI"
     resource_note = "linked Apple resources" if resource_urls else "indexed local resources"
     examples_note = f"{example_language} examples" if example_language != "none" else "session notes"
     takeaways = [
-        f"`{title}` maps {tag_text} work to {primary}; start implementation by naming the API boundary and expected user-visible result.",
-        f"For `{title}`, use {secondary} as the first fixture input and capture a success case, unavailable-path result, and fallback message.",
-        f"Bind `{title}` and {tertiary} to one regression so future prompt, model, or intent changes preserve the same observable behavior.",
+        f"`{title}` maps {tag_text} work to fixture {workflow_fixture}; start implementation by naming the API boundary and expected user-visible result.",
+        f"For `{title}`, expect {expected_result} and assert {fallback_assertion}.",
+        f"Bind `{title}` to {regression_target} so future prompt, model, or intent changes preserve the same observable behavior.",
         f"Keep `{title}` provenance with {resource_note}, {examples_note}, and the generated digest before expanding beyond the first workflow.",
     ]
     return [item[:177].rstrip() + "..." if len(item) > 180 else item for item in takeaways]
@@ -664,6 +939,18 @@ def takeaways_from_cues(title: str, tags: list[str], cues: list[str], resource_u
 def session_summary_from_cues(title: str, cues: list[str], takeaways: list[str]) -> str:
     cue_text = "; ".join(cues[:5])
     return compact_text(f"{title}: public-safe WWDC cues include {cue_text}.")
+
+
+def session_summary_from_review_fields(
+    title: str,
+    workflow_fixture: str,
+    expected_result: str,
+    fallback_assertion: str,
+) -> str:
+    return compact_text(
+        f"{title}: public-safe WWDC distillation uses fixture {workflow_fixture}, "
+        f"expected result {expected_result}, and fallback assertion {fallback_assertion}."
+    )
 
 
 def classify_examples(files: list[str]) -> str:

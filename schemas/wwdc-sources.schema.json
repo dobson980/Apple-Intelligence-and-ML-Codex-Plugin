@@ -83,6 +83,11 @@
         "takeaways",
         "apis_or_symbols",
         "concepts",
+        "workflow_fixture",
+        "expected_result",
+        "fallback_assertion",
+        "regression_target",
+        "weak_cue_reviewed",
         "public_safe_workflows",
         "public_safe_code_examples",
         "digest_hash",
@@ -172,6 +177,29 @@
           "minItems": 1,
           "uniqueItems": true,
           "items": { "type": "string", "minLength": 2, "maxLength": 120 }
+        },
+        "workflow_fixture": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "expected_result": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "fallback_assertion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "regression_target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "weak_cue_reviewed": {
+          "const": true
         },
         "public_safe_workflows": {
           "type": "array",

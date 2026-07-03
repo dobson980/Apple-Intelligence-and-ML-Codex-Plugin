@@ -55,6 +55,145 @@ def test_wwdc_records_use_wwdc_source_family() -> None:
     assert field(records[0], "source_family") == "wwdc"
 
 
+def test_wwdc_schema_requires_curated_workflow_review_fields() -> None:
+    from pathlib import Path
+
+    schema = json.loads(Path("schemas/wwdc-sources.schema.json").read_text(encoding="utf-8"))
+    session_schema = schema["$defs"]["session"]
+    required = set(session_schema["required"])
+
+    for name in (
+        "workflow_fixture",
+        "expected_result",
+        "fallback_assertion",
+        "regression_target",
+        "weak_cue_reviewed",
+    ):
+        assert name in required
+
+    for name in ("workflow_fixture", "expected_result", "fallback_assertion", "regression_target"):
+        assert session_schema["properties"][name]["type"] == "string"
+        assert session_schema["properties"][name]["minLength"] == 1
+
+    assert session_schema["properties"]["weak_cue_reviewed"]["const"] is True
+
+
+def test_wwdc_workflows_and_examples_use_curated_fields_not_cues() -> None:
+    from apple_ai_ml_plugin_pipeline import wwdc
+
+    weak_cues = ["since visual intelligence was", "opening framework nearly any"]
+    workflow = wwdc.public_safe_workflows_for(
+        "Best practices for integrating visual intelligence in your app",
+        ["visual-intelligence"],
+        weak_cues,
+        [],
+        ["VisualIntelligence", "IntentValueQuery"],
+        "swift",
+        workflow_fixture="visual-intelligence query built from app-provided visual context",
+        expected_result="bounded result or explicit unavailable response",
+        fallback_assertion="visual intelligence reports unavailable before showing the query surface",
+        regression_target="visual intelligence result routing",
+    )[0]
+    example = wwdc.public_safe_code_examples(
+        "Best practices for integrating visual intelligence in your app",
+        "swift",
+        ["Code Examples.swift"],
+        ["VisualIntelligence", "IntentValueQuery"],
+        workflow_fixture="visual-intelligence query built from app-provided visual context",
+        expected_result="bounded result or explicit unavailable response",
+        fallback_assertion="visual intelligence reports unavailable before showing the query surface",
+        regression_target="visual intelligence result routing",
+    )[0]
+
+    rendered = f"{workflow}\n{example}"
+    assert "visual-intelligence query built from app-provided visual context" in rendered
+    assert "bounded result or explicit unavailable response" in rendered
+    assert "visual intelligence reports unavailable before showing the query surface" in rendered
+    assert "visual intelligence result routing" in rendered
+    assert not any(cue in rendered for cue in weak_cues)
+
+
+def test_wwdc_extraction_rows_include_curated_workflow_fields() -> None:
+    from apple_ai_ml_plugin_pipeline.reports import wwdc_extraction_digest_fields
+
+    row = wwdc_extraction_digest_fields(
+        {
+            "title": "Debug and profile agentic app experiences with Instruments",
+            "owning_skill": "apple-ai-performance-debugging",
+            "secondary_skills": [],
+            "tags": ["performance", "debugging"],
+            "resource_urls": ["https://developer.apple.com/documentation/FoundationModels/analyzing-the-runtime-performance-of-your-foundation-models-app"],
+            "resource_links": [
+                {
+                    "kind": "apple-resource",
+                    "url": "https://developer.apple.com/documentation/FoundationModels/analyzing-the-runtime-performance-of-your-foundation-models-app",
+                }
+            ],
+            "video_url": "https://developer.apple.com/videos/play/wwdc2026/243/",
+            "content_cues": ["foundation models apis give", "generate content"],
+            "apis_or_symbols": ["FoundationModels", "LanguageModelSession"],
+            "concepts": ["performance", "debugging"],
+            "takeaways": ["Profile model calls with explicit fixtures and fallback assertions."],
+            "public_safe_workflows": ["workflow"],
+            "public_safe_code_examples": [],
+            "workflow_fixture": "LanguageModelSession run captured with Instruments/signposts",
+            "expected_result": "trace records latency and model-call boundaries",
+            "fallback_assertion": "profiling records unavailable model state without running generation",
+            "regression_target": "instrumented model-call latency boundary",
+            "weak_cue_reviewed": True,
+            "os_relevance": "OS26+ performance workflow relevance.",
+            "example_language": "none",
+            "file_count": 2,
+        }
+    )
+
+    assert row["workflow_fixture"] == "LanguageModelSession run captured with Instruments/signposts"
+    assert row["expected_result"] == "trace records latency and model-call boundaries"
+    assert row["fallback_assertion"] == "profiling records unavailable model state without running generation"
+    assert row["regression_target"] == "instrumented model-call latency boundary"
+    assert row["weak_cue_reviewed"] is True
+
+
+def test_wwdc_symbols_prioritize_session_framework_over_generic_model_cues() -> None:
+    from apple_ai_ml_plugin_pipeline import wwdc
+
+    cases = [
+        (
+            "Build intelligent Siri experiences with App Schemas",
+            ["app-intents", "siri", "shortcuts"],
+            ["foundation models", "schema resolution"],
+            "AppIntent",
+        ),
+        (
+            "Create high-quality images using Image Playground",
+            ["vision", "media"],
+            ["visual intelligence", "image playground"],
+            "ImagePlayground",
+        ),
+        (
+            "Create robust evaluations for agentic apps",
+            ["evaluations", "metrics"],
+            ["tool calling", "agentic apps"],
+            "Evaluations",
+        ),
+        (
+            "Build AI-powered scripts with the fm CLI and Python SDK",
+            ["python", "fm-cli"],
+            ["foundation models", "streaming"],
+            "apple_fm_sdk",
+        ),
+        (
+            "LLM search using Core Spotlight",
+            ["core-spotlight", "search"],
+            ["foundation models", "tool"],
+            "CoreSpotlight",
+        ),
+    ]
+
+    for title, tags, cues, expected_primary in cases:
+        assert wwdc.wwdc_apis_or_symbols(title, tags, cues)[0] == expected_primary
+
+
 def test_short_source_text_gets_schema_safe_summary_length() -> None:
     from apple_ai_ml_plugin_pipeline.wwdc import extract_wwdc_records
 
@@ -497,7 +636,8 @@ def test_wwdc_distillation_avoids_placeholder_cues_and_has_three_takeaways() -> 
     assert not any("session cue" in cue for cue in cues)
     assert len(takeaways) >= 3
     assert all(20 <= len(item) <= 220 for item in takeaways)
-    assert any("schema mapping" in item or "repair loop" in item for item in takeaways)
+    assert any("LanguageModelSession prompt" in item for item in takeaways)
+    assert any("SystemLanguageModel availability" in item for item in takeaways)
 
 
 def test_dedupe_prefers_richer_crawled_topic_rows_over_shallow_references() -> None:
