@@ -115,9 +115,9 @@ def requires_real_example(row: dict[str, Any]) -> bool:
     )
 
 
-def test_schema_v4_requires_source_backed_example_metadata() -> None:
+def test_schema_v5_requires_source_backed_example_metadata() -> None:
     schema = read_json(SCHEMA)
-    assert schema["properties"]["schema_version"]["const"] == 4
+    assert schema["properties"]["schema_version"]["const"] == 5
     example = schema["$defs"]["example"]
     assert example["required"] == [
         "title",
@@ -133,7 +133,7 @@ def test_schema_v4_requires_source_backed_example_metadata() -> None:
 
     rows = topic_rows()
     assert rows
-    assert {row.get("schema_version") for row in rows} == {4}
+    assert {row.get("schema_version") for row in rows} == {5}
     for row in rows:
         for example_row in examples(row):
             assert set(example_row) >= set(example["required"]), row["canonical_id"]

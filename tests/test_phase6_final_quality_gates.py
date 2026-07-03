@@ -59,14 +59,14 @@ def real_relationship_count(row: dict[str, object]) -> int:
     )
 
 
-def test_phase6_schema_v4_uses_explicit_limitation_not_partial() -> None:
+def test_phase6_schema_v5_uses_explicit_limitation_not_partial() -> None:
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
 
-    assert schema["properties"]["schema_version"]["const"] == 4
+    assert schema["properties"]["schema_version"]["const"] == 5
     assert schema["$defs"]["qualityStatus"]["enum"] == ["pass", "limitation", "fail"]
 
     topic_rows = rows()
-    assert {row.get("schema_version") for row in topic_rows} == {4}
+    assert {row.get("schema_version") for row in topic_rows} == {5}
     for row in topic_rows:
         quality = row.get("quality")
         assert isinstance(quality, dict), row.get("canonical_id")

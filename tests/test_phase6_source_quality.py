@@ -71,7 +71,7 @@ def rows_for_skill(rows: list[dict[str, Any]], slug: str) -> list[dict[str, Any]
 def test_phase6_rows_carry_source_evidence_and_limitation_quality_status() -> None:
     rows = topic_rows()
 
-    assert {row.get("schema_version") for row in rows} == {4}
+    assert {row.get("schema_version") for row in rows} == {5}
     for row in rows:
         assert row.get("summary_evidence"), f"{row['canonical_id']} missing summary evidence"
         availability_evidence = row.get("availability_evidence")

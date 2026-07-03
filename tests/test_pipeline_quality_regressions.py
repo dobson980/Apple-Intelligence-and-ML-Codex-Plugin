@@ -528,7 +528,7 @@ def test_phase6_topic_rows_include_evidence_for_source_derived_content() -> None
         "https://developer.apple.com/documentation/fakekit",
     )
 
-    assert row["schema_version"] == 4
+    assert row["schema_version"] == 5
     assert {"abstract", "discussion", "topicSections"} <= set(row["summary_evidence"])
     assert row["availability_evidence"]["source_fields"] == ["metadata.platforms"]
     assert row["examples"]

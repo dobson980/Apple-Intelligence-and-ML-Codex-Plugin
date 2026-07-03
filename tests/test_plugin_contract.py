@@ -369,7 +369,7 @@ def test_topic_index_rows_match_topic_record_schema_contract() -> None:
         assert isinstance(row["relationships"], dict)
 
 
-def test_phase6_topic_record_schema_requires_evidence_and_quality_fields() -> None:
+def test_phase6_topic_record_schema_v5_requires_evidence_and_quality_fields() -> None:
     schema = load_json("schemas/topic-record.schema.json")
     required = set(schema["required"])
     properties = set(schema["properties"])
@@ -381,7 +381,7 @@ def test_phase6_topic_record_schema_requires_evidence_and_quality_fields() -> No
         "quality",
     }
 
-    assert schema["properties"]["schema_version"]["const"] == 4
+    assert schema["properties"]["schema_version"]["const"] == 5
     assert schema["$defs"]["qualityStatus"]["enum"] == ["pass", "limitation", "fail"]
     assert phase6_fields <= required
     assert phase6_fields <= properties
