@@ -110,6 +110,31 @@ def should_include_ref_url(ref_url: str, seed: dict[str, Any]) -> bool:
     return ref_path == seed_path or ref_path.startswith(seed_path + "/")
 
 
+NON_TOPIC_ARTIFACT_TITLE_RE = re.compile(r"^(?:Figure|Fig\.?|Table|Listing|Image)\s*\d+\b", re.IGNORECASE)
+MEDIA_ONLY_ARTIFACT_ANCHOR_RE = re.compile(
+    r"^(?:figure|fig|image|media|video|listing|table)[-_]?\d+$",
+    re.IGNORECASE,
+)
+NON_TOPIC_ARTIFACT_KINDS = {"figure", "image", "listing", "media", "table", "video"}
+
+
+def is_non_topic_artifact(title: str, source_bits: Any) -> bool:
+    normalized_title = str(title or "").strip()
+    if NON_TOPIC_ARTIFACT_TITLE_RE.search(normalized_title):
+        return True
+    if not isinstance(source_bits, dict):
+        return False
+
+    raw_metadata = source_bits.get("metadata") if isinstance(source_bits.get("metadata"), dict) else {}
+    kind = str(source_bits.get("kind") or source_bits.get("role") or raw_metadata.get("role") or "").strip().lower()
+    if kind in NON_TOPIC_ARTIFACT_KINDS:
+        return True
+
+    ref_url = str(source_bits.get("url") or "")
+    fragment = urllib.parse.urlparse(ref_url).fragment
+    return bool(fragment and MEDIA_ONLY_ARTIFACT_ANCHOR_RE.fullmatch(fragment))
+
+
 def parse_docc_cache(path: Path, seed: dict[str, Any], crawl_endpoint: str | None = None) -> list[dict[str, Any]]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -141,6 +166,8 @@ def parse_docc_cache(path: Path, seed: dict[str, Any], crawl_endpoint: str | Non
         if not should_include_ref_url(ref_url, seed):
             continue
         title = str(ref.get("title") or title_from_slug(ref_url))
+        if is_non_topic_artifact(title, ref):
+            continue
         kind = str(ref.get("kind") or ref.get("role") or "symbol")
         row = topic_row(ref_url, title, kind, seed_skill, seed.get("skills", []), seed_tags, ref, seed["url"])
         sig = signature_from_reference(ref)

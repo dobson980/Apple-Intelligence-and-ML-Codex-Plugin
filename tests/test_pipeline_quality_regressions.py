@@ -260,6 +260,71 @@ def test_script_normalize_parses_discovered_child_docc_caches(tmp_path, monkeypa
     assert {row["source_url"] for row in rows} >= {root_url, child_url, nested_url}
 
 
+def test_parse_docc_cache_filters_non_topic_artifact_references(tmp_path) -> None:
+    from apple_ai_ml_plugin_pipeline import normalization as pipeline
+
+    root_url = "https://developer.apple.com/documentation/fakekit"
+    cache_path = tmp_path / "fakekit.json"
+    cache_path.write_text(
+        json.dumps(
+            {
+                "metadata": {"title": "FakeKit", "role": "collection"},
+                "url": root_url,
+                "references": {
+                    "doc://example/FakeKit/Figure2": {
+                        "title": "Figure 2",
+                        "kind": "figure",
+                        "url": "/documentation/fakekit#figure-2",
+                    },
+                    "doc://example/FakeKit/Table1": {
+                        "title": "Table 1",
+                        "kind": "table",
+                        "url": "/documentation/fakekit#table-1",
+                    },
+                    "doc://example/FakeKit/Image1": {
+                        "title": "Image 1",
+                        "kind": "image",
+                        "url": "/documentation/fakekit#image-1",
+                    },
+                    "doc://example/FakeKit/Listing3": {
+                        "title": "Listing 3",
+                        "kind": "listing",
+                        "url": "/documentation/fakekit#listing-3",
+                    },
+                    "doc://example/FakeKit/FakeSession": {
+                        "title": "FakeSession",
+                        "kind": "symbol",
+                        "url": "/documentation/fakekit/fakesession",
+                    },
+                    "doc://example/FakeKit/ChoosingAFakeModel": {
+                        "title": "Choosing a fake model",
+                        "kind": "article",
+                        "url": "/documentation/fakekit/choosing-a-fake-model",
+                    },
+                },
+            },
+            sort_keys=True,
+        ),
+        encoding="utf-8",
+    )
+
+    rows = pipeline.parse_docc_cache(
+        cache_path,
+        {
+            "title": "FakeKit",
+            "url": root_url,
+            "endpoint": "https://developer.apple.com/tutorials/data/documentation/fakekit.json",
+            "skills": ["foundation-models"],
+            "tags": ["fakekit"],
+        },
+    )
+
+    titles = {row["title"] for row in rows}
+
+    assert titles >= {"FakeKit", "FakeSession", "Choosing a fake model"}
+    assert titles.isdisjoint({"Figure 2", "Table 1", "Image 1", "Listing 3"})
+
+
 def test_docc_topic_row_uses_source_content_instead_of_generic_defaults() -> None:
     from apple_ai_ml_plugin_pipeline import normalization as pipeline
 
