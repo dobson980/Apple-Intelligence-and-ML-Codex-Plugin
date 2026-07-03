@@ -160,6 +160,7 @@ def validate_source_quality_report(coverage: dict[str, Any]) -> list[str]:
             or session.get("public_safe_code_examples")
         )
     )
+    final_content_counters = quality_gates.final_generated_content_counters(topic_rows, wwdc)
     expected_overall = quality_gates.overall_quality_status(
         rows=topic_rows,
         audit_status=str(audit["status"]),
@@ -167,6 +168,7 @@ def validate_source_quality_report(coverage: dict[str, Any]) -> list[str]:
         wwdc_quality_count=wwdc_quality_count,
         wwdc_session_count=len(wwdc.get("sessions", [])),
         crawl_error_count=int(manifest.get("error_count", 0)),
+        final_content_counters=final_content_counters,
     )
     missing_availability = [
         row for row in topic_rows
@@ -228,6 +230,7 @@ def validate_source_quality_report(coverage: dict[str, Any]) -> list[str]:
         "Unresolved missing availability count": str(len(missing_availability) - len(verified_missing_availability)),
         "Symbol extraction count": str(symbol_extraction_count),
         "Parser limitation count": str(parser_limitation_count),
+        **{label: str(value) for label, value in final_content_counters.items()},
         "WWDC quality count": f"{wwdc_quality_count}/{len(wwdc.get('sessions', []))}",
     }
     expected_status = f"Coverage status: {coverage.get('status')}"
@@ -238,6 +241,9 @@ def validate_source_quality_report(coverage: dict[str, Any]) -> list[str]:
     for label, value in expected_counters.items():
         if f"{label}: {value}" not in report:
             errors.append(f"{label} does not match recomputed value {value}")
+    for label, value in final_content_counters.items():
+        if value != 0:
+            errors.append(f"{label} is nonzero ({value})")
     if "Overall quality status: fail" in report:
         errors.append("source quality report failed")
     for label in [
@@ -252,6 +258,7 @@ def validate_source_quality_report(coverage: dict[str, Any]) -> list[str]:
         "Hidden partial rows count:",
         "Verified limitation rows count:",
         "Unresolved limitation rows count:",
+        *[f"{label}:" for label in quality_gates.FINAL_GENERATED_CONTENT_COUNTER_LABELS],
     ]:
         if label not in report:
             errors.append(f"{label.rstrip(':')} is missing")

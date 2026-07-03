@@ -2,12 +2,15 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.parse
+from collections import Counter
 from typing import Any
 
 from .source_normalization import is_valid_python_signature, is_valid_python_symbol
 
 
 QUALITY_VALUES = {"pass", "limitation", "fail"}
+EXAMPLE_CURATION_LEVELS = {"manual", "framework-recipe", "wwdc-curated", "python-sdk-curated"}
 SYNTHETIC_EXAMPLE_PHRASES = (
     "Build a focused workflow around",
     "Build the smallest SDK workflow",
@@ -27,6 +30,41 @@ GENERIC_SUMMARY_PATTERNS = (
     re.compile(r"\bsupports\b.+\bimplementation decisions involving\b", re.IGNORECASE),
     re.compile(r"\bis a\b.+\bsource for\b.+\bimplementation decisions\b", re.IGNORECASE),
     re.compile(r"\bdistills\b.+\buse\b.+\bto connect\b.+\bimplementation decisions\b", re.IGNORECASE),
+)
+BOILERPLATE_EXAMPLE_PHRASES = (
+    "source discussion to scope a focused",
+    "declaration and source sections",
+    "write the smallest call-site check",
+    "Add an availability note, one failure path, and a review checkpoint",
+    "Create a small Python script for",
+)
+WEAK_FALLBACK_SUMMARY_PHRASES = (
+    "has captured source concepts",
+    "has captured source tags",
+    "is a captured documentation source",
+)
+DOCC_ARTIFACT_TITLE_RE = re.compile(r"^(?:Figure|Table|Listing|Image)\s*\d+\b", re.IGNORECASE)
+MEDIA_ONLY_ANCHOR_RE = re.compile(
+    r"^(?:figure|fig|image|media|video|listing|table)[-_]?\d+$",
+    re.IGNORECASE,
+)
+WEAK_WWDC_CUE_FRAGMENTS = (
+    "since visual intelligence was",
+    "opening framework nearly any",
+    "app intents foundation make",
+    "take existing app make",
+    "image nil",
+    "how bring real content",
+    "foundation models apis give",
+    "generate content",
+)
+FINAL_GENERATED_CONTENT_COUNTER_LABELS = (
+    "Boilerplate example count",
+    "Repeated example structure count",
+    "Weak fallback summary count",
+    "DocC artifact row count",
+    "Weak WWDC cue count",
+    "Rows missing required curation metadata count",
 )
 LIMITATION_REASONS = {
     "article-without-per-topic-availability",
@@ -63,6 +101,27 @@ SWIFT_SIGNATURE_PREFIXES = (
     "typealias ",
     "var ",
 )
+
+
+def _row_list(rows: Any) -> list[dict[str, Any]]:
+    if isinstance(rows, dict):
+        return [rows]
+    if isinstance(rows, list):
+        return [row for row in rows if isinstance(row, dict)]
+    return []
+
+
+def _example_rows(rows: Any) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+    examples: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    for row in _row_list(rows):
+        for example in row.get("examples", []):
+            if isinstance(example, dict):
+                examples.append((row, example))
+    return examples
+
+
+def _compact_lower(value: str) -> str:
+    return re.sub(r"\s+", " ", value).strip().lower()
 
 
 def is_valid_non_python_symbol(symbol: str) -> bool:
@@ -129,6 +188,125 @@ def is_synthetic_example(example: Any) -> bool:
 
 def synthetic_example_count(row: dict[str, Any]) -> int:
     return sum(1 for example in row.get("examples", []) if is_synthetic_example(example))
+
+
+def boilerplate_example_count(rows: Any) -> int:
+    count = 0
+    for _row, example in _example_rows(rows):
+        body = json.dumps(example, sort_keys=True, ensure_ascii=False)
+        if any(phrase in body for phrase in BOILERPLATE_EXAMPLE_PHRASES):
+            count += 1
+    return count
+
+
+def normalized_example_structure(row: dict[str, Any], example: dict[str, Any]) -> str:
+    summary = str(example.get("summary", ""))
+    opening = re.split(r"(?<=[.!?])\s+|;\s+", summary, maxsplit=1)[0]
+    opening = re.sub(r"`[^`]+`", " <term> ", opening)
+    opening = re.sub(r"https?://\S+", " <url> ", opening)
+    opening = re.sub(r"\b[A-Z][A-Za-z0-9_.]*(?:[A-Z][A-Za-z0-9_.]*)\b", " <term> ", opening)
+    for value in [
+        row.get("title", ""),
+        row.get("canonical_id", ""),
+        row.get("primary_skill", ""),
+        str(example.get("title", "")).removeprefix("Use ").removesuffix(" source workflow"),
+    ]:
+        for token in re.split(r"[^A-Za-z0-9]+", str(value)):
+            if len(token) >= 3:
+                opening = re.sub(rf"\b{re.escape(token)}\b", " <term> ", opening, flags=re.IGNORECASE)
+    opening = re.sub(r"\b\d+(?:\.\d+)?\b", " <number> ", opening)
+    words = re.findall(r"<[^>]+>|[a-z0-9]+", _compact_lower(opening))
+    return " ".join(words[:18])
+
+
+def repeated_example_structure_count(rows: Any, *, threshold: int = 4) -> int:
+    structures = Counter(
+        structure
+        for row, example in _example_rows(rows)
+        if (structure := normalized_example_structure(row, example))
+    )
+    return sum(count for count in structures.values() if count >= threshold)
+
+
+def weak_fallback_summary_count(rows: Any) -> int:
+    count = 0
+    for row in _row_list(rows):
+        summary = _compact_lower(str(row.get("summary", "")))
+        if any(phrase in summary for phrase in WEAK_FALLBACK_SUMMARY_PHRASES):
+            count += 1
+    return count
+
+
+def media_only_anchor(row: dict[str, Any]) -> str:
+    source_url = str(row.get("source_url", ""))
+    fragment = urllib.parse.urlparse(source_url).fragment
+    if fragment and MEDIA_ONLY_ANCHOR_RE.fullmatch(fragment):
+        return fragment
+    canonical_id = str(row.get("canonical_id", ""))
+    match = re.search(r"(?:^|-)(figure|fig|image|media|video|listing|table)-\d+$", canonical_id, re.IGNORECASE)
+    return match.group(0) if match else ""
+
+
+def docc_artifact_row_count(rows: Any) -> int:
+    count = 0
+    for row in _row_list(rows):
+        if row.get("source_family") != "apple-docc":
+            continue
+        title = str(row.get("title", ""))
+        if DOCC_ARTIFACT_TITLE_RE.search(title) or media_only_anchor(row):
+            count += 1
+    return count
+
+
+def _wwdc_records(wwdc: Any) -> list[dict[str, Any]]:
+    if isinstance(wwdc, dict):
+        sessions = wwdc.get("sessions", [])
+        return [session for session in sessions if isinstance(session, dict)]
+    if isinstance(wwdc, list):
+        return [session for session in wwdc if isinstance(session, dict)]
+    return []
+
+
+def weak_wwdc_cue_count(wwdc: Any) -> int:
+    count = 0
+    for session in _wwdc_records(wwdc):
+        body = json.dumps(session, sort_keys=True, ensure_ascii=False).lower()
+        count += sum(1 for fragment in WEAK_WWDC_CUE_FRAGMENTS if fragment in body)
+    return count
+
+
+def example_missing_required_curation_metadata(example: Any) -> bool:
+    if not isinstance(example, dict):
+        return True
+    curation_level = example.get("curation_level")
+    if curation_level not in EXAMPLE_CURATION_LEVELS:
+        return True
+    verification_focus = example.get("verification_focus")
+    if not isinstance(verification_focus, str) or not verification_focus.strip():
+        return True
+    specificity_terms = example.get("specificity_terms")
+    if not isinstance(specificity_terms, list) or not 3 <= len(specificity_terms) <= 8:
+        return True
+    return any(not isinstance(term, str) or not term.strip() for term in specificity_terms)
+
+
+def missing_example_curation_metadata_count(rows: Any) -> int:
+    return sum(
+        1
+        for row in _row_list(rows)
+        if any(example_missing_required_curation_metadata(example) for example in row.get("examples", []))
+    )
+
+
+def final_generated_content_counters(rows: Any, wwdc: Any | None = None) -> dict[str, int]:
+    return {
+        "Boilerplate example count": boilerplate_example_count(rows),
+        "Repeated example structure count": repeated_example_structure_count(rows),
+        "Weak fallback summary count": weak_fallback_summary_count(rows),
+        "DocC artifact row count": docc_artifact_row_count(rows),
+        "Weak WWDC cue count": weak_wwdc_cue_count(wwdc),
+        "Rows missing required curation metadata count": missing_example_curation_metadata_count(rows),
+    }
 
 
 def generic_pitfall_count(row: dict[str, Any]) -> int:
@@ -292,7 +470,9 @@ def overall_quality_status(
     wwdc_quality_count: int,
     wwdc_session_count: int,
     crawl_error_count: int,
+    final_content_counters: dict[str, int] | None = None,
 ) -> str:
+    content_counters = final_content_counters or final_generated_content_counters(rows)
     blockers = (
         audit_status != "pass"
         or crawl_error_count > 0
@@ -304,6 +484,7 @@ def overall_quality_status(
         or hidden_partial_row_count(rows) > 0
         or unresolved_limitation_row_count(rows) > 0
         or wwdc_quality_count != wwdc_session_count
+        or any(value > 0 for value in content_counters.values())
     )
     if blockers:
         return "fail"

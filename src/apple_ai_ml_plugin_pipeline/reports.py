@@ -487,6 +487,7 @@ def write_source_quality_report(rows: list[dict[str, Any]], crawl_result: dict[s
     generic_wwdc_examples = generic_wwdc_example_count(wwdc)
     failing_quality_rows = [row for row in rows if quality_gates.row_has_failure(row)]
     generic_rows = [row for row in rows if generic_content_count(row)]
+    final_content_counters = quality_gates.final_generated_content_counters(rows, wwdc)
     overall_status = quality_gates.overall_quality_status(
         rows=rows,
         audit_status=str(audit["status"]),
@@ -494,6 +495,7 @@ def write_source_quality_report(rows: list[dict[str, Any]], crawl_result: dict[s
         wwdc_quality_count=wwdc_quality_count,
         wwdc_session_count=len(wwdc.get("sessions", [])),
         crawl_error_count=len(crawl_result.get("errors", [])),
+        final_content_counters=final_content_counters,
     )
     if (
         real_examples == 0
@@ -538,6 +540,10 @@ def write_source_quality_report(rows: list[dict[str, Any]], crawl_result: dict[s
         f"Unresolved missing availability count: {unresolved_missing_availability}",
         f"Symbol extraction count: {symbol_extraction_count}",
         f"Parser limitation count: {parser_limitation_count}",
+        *[
+            f"{label}: {value}"
+            for label, value in final_content_counters.items()
+        ],
         f"WWDC quality count: {wwdc_quality_count}/{len(wwdc.get('sessions', []))}",
         "",
         "## OS26+/OS27 Focus",

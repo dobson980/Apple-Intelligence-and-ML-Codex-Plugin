@@ -34,6 +34,7 @@ DERIVED_FROM = {
     "wwdc-public-safe-distillation",
     "reviewed-skill-playbook",
 }
+CURATION_LEVELS = {"manual", "framework-recipe", "wwdc-curated", "python-sdk-curated"}
 MIN_REAL_EXAMPLES_BY_SKILL = {
     "foundation-models": 30,
     "core-ml": 25,
@@ -126,10 +127,17 @@ def test_schema_v5_requires_source_backed_example_metadata() -> None:
         "derived_from",
         "example_kind",
         "owning_skill",
+        "curation_level",
+        "specificity_terms",
+        "verification_focus",
         "public_safe",
     ]
     assert set(example["properties"]["example_kind"]["enum"]) == EXAMPLE_KINDS
     assert set(example["properties"]["derived_from"]["enum"]) == DERIVED_FROM
+    assert set(example["properties"]["curation_level"]["enum"]) == CURATION_LEVELS
+    assert example["properties"]["specificity_terms"]["minItems"] == 3
+    assert example["properties"]["specificity_terms"]["maxItems"] == 8
+    assert example["properties"]["verification_focus"]["minLength"] == 1
 
     rows = topic_rows()
     assert rows
@@ -140,6 +148,9 @@ def test_schema_v5_requires_source_backed_example_metadata() -> None:
             assert example_row["example_kind"] in EXAMPLE_KINDS, row["canonical_id"]
             assert example_row["derived_from"] in DERIVED_FROM, row["canonical_id"]
             assert example_row["owning_skill"] in row_skills(row), row["canonical_id"]
+            assert example_row["curation_level"] in CURATION_LEVELS, row["canonical_id"]
+            assert 3 <= len(example_row["specificity_terms"]) <= 8, row["canonical_id"]
+            assert example_row["verification_focus"].strip(), row["canonical_id"]
             assert example_row["public_safe"] is True, row["canonical_id"]
 
 

@@ -213,7 +213,7 @@ def topic_row(
         ensure_ascii=True,
     )
     return {
-        "schema_version": 4,
+        "schema_version": 5,
         "canonical_id": canonical_id,
         "title": title,
         "source_url": canonical_source,

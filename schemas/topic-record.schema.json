@@ -42,7 +42,7 @@
   "properties": {
     "schema_version": {
       "type": "integer",
-      "const": 4
+      "const": 5
     },
     "canonical_id": {
       "type": "string",
@@ -200,7 +200,18 @@
     "example": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["title", "summary", "source_url", "derived_from", "example_kind", "owning_skill", "public_safe"],
+      "required": [
+        "title",
+        "summary",
+        "source_url",
+        "derived_from",
+        "example_kind",
+        "owning_skill",
+        "curation_level",
+        "specificity_terms",
+        "verification_focus",
+        "public_safe"
+      ],
       "properties": {
         "title": { "type": "string", "minLength": 1 },
         "summary": { "type": "string", "minLength": 20 },
@@ -235,6 +246,17 @@
           "type": "string",
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         },
+        "curation_level": {
+          "type": "string",
+          "enum": ["manual", "framework-recipe", "wwdc-curated", "python-sdk-curated"]
+        },
+        "specificity_terms": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "verification_focus": { "type": "string", "minLength": 1 },
         "public_safe": { "type": "boolean", "const": true }
       }
     },
