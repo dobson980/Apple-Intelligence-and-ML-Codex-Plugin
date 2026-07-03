@@ -42,7 +42,7 @@
   "properties": {
     "schema_version": {
       "type": "integer",
-      "const": 5
+      "const": 6
     },
     "canonical_id": {
       "type": "string",
@@ -210,6 +210,10 @@
         "curation_level",
         "specificity_terms",
         "verification_focus",
+        "recipe_key",
+        "recipe_skills",
+        "recipe_source_families",
+        "domain_match_reason",
         "public_safe"
       ],
       "properties": {
@@ -257,6 +261,25 @@
           "items": { "type": "string", "minLength": 1 }
         },
         "verification_focus": { "type": "string", "minLength": 1 },
+        "recipe_key": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "recipe_skills": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "recipe_source_families": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "domain_match_reason": {
+          "type": "string",
+          "enum": ["primary-skill", "secondary-skill", "explicit-cross-skill", "manual-curation"]
+        },
         "public_safe": { "type": "boolean", "const": true }
       }
     },

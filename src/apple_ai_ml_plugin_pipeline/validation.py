@@ -42,6 +42,18 @@ def _schema_error_label(row: dict[str, Any], index: int) -> str:
     return str(row.get("canonical_id") or f"row {index + 1}")
 
 
+def _recipe_index() -> dict[str, dict[str, Any]]:
+    try:
+        data = read_json(state.REPO_ROOT / "sources" / "example-recipes.json")
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {
+        str(recipe.get("key")): recipe
+        for recipe in data.get("recipes", [])
+        if isinstance(recipe, dict) and isinstance(recipe.get("key"), str)
+    }
+
+
 def validate_topic_record_schema(rows: list[dict[str, Any]]) -> list[str]:
     schema = read_json(state.REPO_ROOT / "schemas" / "topic-record.schema.json")
     required = set(schema.get("required", []))
@@ -66,9 +78,11 @@ def validate_topic_record_schema(rows: list[dict[str, Any]]) -> list[str]:
     curation_levels = set(example_schema.get("properties", {}).get("curation_level", {}).get("enum", []))
     derived_from_values = set(example_schema.get("properties", {}).get("derived_from", {}).get("enum", []))
     example_kind_values = set(example_schema.get("properties", {}).get("example_kind", {}).get("enum", []))
+    domain_match_values = set(example_schema.get("properties", {}).get("domain_match_reason", {}).get("enum", []))
     evidence_schema = schema.get("$defs", {}).get("exampleEvidence", {})
     evidence_required = set(evidence_schema.get("required", []))
     evidence_allowed = set(evidence_schema.get("properties", {}))
+    recipe_index = _recipe_index()
     errors: list[str] = []
 
     for index, row in enumerate(rows):
@@ -158,6 +172,23 @@ def validate_topic_record_schema(rows: list[dict[str, Any]]) -> list[str]:
                 errors.append(f"{label} examples[{example_index}] has invalid specificity_terms")
             if not isinstance(example.get("verification_focus"), str) or not example["verification_focus"].strip():
                 errors.append(f"{label} examples[{example_index}] missing verification_focus")
+            recipe_key = example.get("recipe_key")
+            recipe = recipe_index.get(str(recipe_key or ""))
+            if not recipe:
+                errors.append(f"{label} examples[{example_index}] has unknown recipe_key {recipe_key!r}")
+            else:
+                if example.get("recipe_skills") != recipe.get("skills", []):
+                    errors.append(f"{label} examples[{example_index}] recipe_skills do not match {recipe_key}")
+                if example.get("recipe_source_families") != recipe.get("source_families", []):
+                    errors.append(f"{label} examples[{example_index}] recipe_source_families do not match {recipe_key}")
+            if example.get("domain_match_reason") not in domain_match_values:
+                errors.append(f"{label} examples[{example_index}] has invalid domain_match_reason")
+            elif example.get("domain_match_reason") == "manual-curation" and not (
+                row.get("example_curation_note")
+                or row.get("curation_note")
+                or row.get("source_metadata", {}).get("example_curation_note")
+            ):
+                errors.append(f"{label} examples[{example_index}] manual-curation needs example_curation_note")
             if example.get("public_safe") is not True:
                 errors.append(f"{label} examples[{example_index}] must be public_safe")
         for evidence_index, evidence in enumerate(row.get("example_evidence", []) or []):
@@ -543,7 +574,7 @@ def validate_final_review_report(
         "public_safety_status": audit.get("status"),
         "coverage_status": coverage.get("status"),
         "topic_count": len(topic_rows),
-        "topic_schema_version": 5 if schema_versions == {5} else None,
+        "topic_schema_version": 6 if schema_versions == {6} else None,
         "wwdc_session_count": len(wwdc.get("sessions", [])),
         "example_count": sum(len(row.get("examples", [])) for row in topic_rows),
         "limitation_count": limitation_count,
@@ -585,12 +616,59 @@ def validate_final_review_report(
         errors.append("final-review-report.json independent_review_tracks must be nonempty")
     else:
         for track in tracks:
-            name = track.get("name", "<unnamed>") if isinstance(track, dict) else "<invalid>"
             if not isinstance(track, dict):
                 errors.append("final-review-report.json has invalid review track")
                 continue
+            name = str(track.get("track") or track.get("name") or "<unnamed>")
             if track.get("status") != "pass":
                 errors.append(f"final-review-report.json review track {name} is not pass")
+            for required_key in (
+                "track",
+                "status",
+                "reviewer",
+                "reviewed_at",
+                "commands",
+                "sampled_rows",
+                "sampled_files",
+                "findings",
+                "remediations",
+                "residual_risk",
+                "unresolved_p1",
+                "unresolved_p2",
+                "unresolved_p3",
+            ):
+                if required_key not in track:
+                    errors.append(f"final-review-report.json review track {name} missing {required_key}")
+            commands = track.get("commands")
+            if not isinstance(commands, list) or not commands or any(not isinstance(command, str) or not command.strip() for command in commands):
+                errors.append(f"final-review-report.json review track {name} has no runnable commands")
+            sampled_rows = track.get("sampled_rows")
+            sampled_files = track.get("sampled_files")
+            sample_count = (
+                len(sampled_rows) if isinstance(sampled_rows, list) else 0
+            ) + (
+                len(sampled_files) if isinstance(sampled_files, list) else 0
+            )
+            if track.get("row_based") is not False and sample_count < 5:
+                errors.append(f"final-review-report.json review track {name} has insufficient samples")
+            if not isinstance(track.get("residual_risk"), str) or not track["residual_risk"].strip():
+                errors.append(f"final-review-report.json review track {name} missing residual_risk")
+            findings = track.get("findings")
+            if not isinstance(findings, list):
+                errors.append(f"final-review-report.json review track {name} findings must be a list")
+            else:
+                for finding_index, finding in enumerate(findings):
+                    if not isinstance(finding, dict):
+                        errors.append(f"final-review-report.json review track {name} finding {finding_index} is invalid")
+                        continue
+                    disposition = finding.get("disposition")
+                    if disposition not in {"fixed", "accepted-limit", "not-reproducible"}:
+                        errors.append(f"final-review-report.json review track {name} finding {finding_index} has invalid disposition")
+                    if disposition == "accepted-limit" and "upstream Apple source" not in str(finding.get("reason", "")):
+                        errors.append(f"final-review-report.json review track {name} finding {finding_index} accepted-limit lacks upstream Apple source reason")
+            remediations = track.get("remediations")
+            if not isinstance(remediations, list):
+                errors.append(f"final-review-report.json review track {name} remediations must be a list")
             for key in ("unresolved_p1", "unresolved_p2", "unresolved_p3"):
                 if track.get(key) != 0:
                     errors.append(f"final-review-report.json review track {name} has {key}={track.get(key)}")

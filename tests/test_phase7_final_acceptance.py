@@ -116,9 +116,9 @@ def requires_real_example(row: dict[str, Any]) -> bool:
     )
 
 
-def test_schema_v5_requires_source_backed_example_metadata() -> None:
+def test_schema_v6_requires_source_backed_example_metadata() -> None:
     schema = read_json(SCHEMA)
-    assert schema["properties"]["schema_version"]["const"] == 5
+    assert schema["properties"]["schema_version"]["const"] == 6
     example = schema["$defs"]["example"]
     assert example["required"] == [
         "title",
@@ -130,6 +130,10 @@ def test_schema_v5_requires_source_backed_example_metadata() -> None:
         "curation_level",
         "specificity_terms",
         "verification_focus",
+        "recipe_key",
+        "recipe_skills",
+        "recipe_source_families",
+        "domain_match_reason",
         "public_safe",
     ]
     assert set(example["properties"]["example_kind"]["enum"]) == EXAMPLE_KINDS
@@ -141,7 +145,7 @@ def test_schema_v5_requires_source_backed_example_metadata() -> None:
 
     rows = topic_rows()
     assert rows
-    assert {row.get("schema_version") for row in rows} == {5}
+    assert {row.get("schema_version") for row in rows} == {6}
     for row in rows:
         for example_row in examples(row):
             assert set(example_row) >= set(example["required"]), row["canonical_id"]
@@ -151,6 +155,12 @@ def test_schema_v5_requires_source_backed_example_metadata() -> None:
             assert example_row["curation_level"] in CURATION_LEVELS, row["canonical_id"]
             assert 3 <= len(example_row["specificity_terms"]) <= 8, row["canonical_id"]
             assert example_row["verification_focus"].strip(), row["canonical_id"]
+            assert example_row["domain_match_reason"] in {
+                "primary-skill",
+                "secondary-skill",
+                "explicit-cross-skill",
+                "manual-curation",
+            }, row["canonical_id"]
             assert example_row["public_safe"] is True, row["canonical_id"]
 
 

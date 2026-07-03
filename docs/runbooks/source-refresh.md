@@ -23,6 +23,7 @@ export APPLE_WWDC_CORPUS="/path/to/Foundation Models and CoreML"
 .venv/bin/python scripts/apple_doc_pipeline.py --force-refresh all
 .venv/bin/python scripts/apple_doc_pipeline.py validate
 .venv/bin/python -m pytest -q
+PYTHONWARNINGS=error::DeprecationWarning .venv/bin/python -m pytest -q
 PYTHONPATH=. .venv/bin/python tests/test_plugin_contract.py
 .venv/bin/python -m apple_ai_ml_plugin_pipeline --contract-smoke
 .venv/bin/python validate_plugin.py .
@@ -35,7 +36,7 @@ git status --short --ignored
 
 ## Generated Outputs
 
-- `generated/apple-ai-ml-topic-index.jsonl` - schema v5 topic rows with evidence, curated source-backed examples, explicit optional limitations, curation metadata, and quality fields.
+- `generated/apple-ai-ml-topic-index.jsonl` - schema v6 topic rows with evidence, recipe provenance, domain match reasons, curated source-backed examples, explicit optional limitations, curation metadata, and quality fields.
 - `generated/apple-ai-ml-availability.jsonl` - availability mirror with verified limitation evidence.
 - `generated/source-quality-report.md` - pass/pass-with-limits/fail quality scorecard, limitation counters, and blocker list.
 - `generated/coverage-report.md` - source-root and per-skill coverage summary.

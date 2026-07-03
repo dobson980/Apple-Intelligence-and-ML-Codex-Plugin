@@ -90,6 +90,12 @@ FINAL_COUNTER_LABELS = (
     "DocC artifact row count",
     "Weak WWDC cue count",
     "Rows missing required curation metadata count",
+    "Semantic recipe mismatch count",
+    "Cross-domain recipe leakage count",
+    "Invalid cross-skill example count",
+    "Missing recipe provenance count",
+    "Repeated example title over threshold count",
+    "Repeated example opening over threshold count",
 )
 REQUIRED_WWDC_REVIEW_FIELDS = (
     "workflow_fixture",
@@ -150,6 +156,10 @@ def media_only_anchor(row: dict[str, Any]) -> str:
     return match.group(0) if match else ""
 
 
+def recipes() -> list[dict[str, Any]]:
+    return read_json(ROOT / "sources" / "example-recipes.json")["recipes"]
+
+
 def copy_validation_subset(tmp_path: Path) -> Path:
     target = tmp_path / "repo"
     for rel in [
@@ -158,12 +168,45 @@ def copy_validation_subset(tmp_path: Path) -> Path:
         "generated/source-quality-report.md",
         "generated/final-review-report.json",
         "sources/wwdc-sources.json",
+        "sources/example-recipes.json",
         "schemas/topic-record.schema.json",
     ]:
         destination = target / rel
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / rel, destination)
     return target
+
+
+def test_example_recipes_declare_domain_eligibility_metadata() -> None:
+    required = {
+        "key",
+        "skills",
+        "allowed_primary_skills",
+        "allowed_secondary_skills",
+        "source_families",
+        "forbidden_primary_skills",
+        "cross_skill_allowed",
+        "requires_any_term",
+        "repeatable_title",
+    }
+    issues = []
+    for recipe in recipes():
+        label = recipe.get("key", "<missing-key>")
+        missing = sorted(required - set(recipe))
+        if missing:
+            issues.append(f"{label} missing {', '.join(missing)}")
+            continue
+        if recipe.get("cross_skill_allowed") is not False and recipe.get("cross_skill_allowed") is not True:
+            issues.append(f"{label} cross_skill_allowed must be boolean")
+        if recipe.get("repeatable_title") is not False:
+            issues.append(f"{label} must not use repeatable_title in the final recipe set")
+        for field in ("skills", "allowed_primary_skills", "allowed_secondary_skills", "source_families", "forbidden_primary_skills", "requires_any_term"):
+            if not isinstance(recipe.get(field), list) or any(not isinstance(item, str) or not item for item in recipe[field]):
+                issues.append(f"{label} {field} must be a string list")
+        if label.startswith("music-understanding") and "media" in {str(item).lower() for item in recipe.get("keywords", [])}:
+            issues.append(f"{label} uses broad media keyword")
+
+    assert issues == [], f"{len(issues)} recipe metadata issues found: {issues[:30]}"
 
 
 def test_no_boilerplate_examples() -> None:
@@ -202,6 +245,50 @@ def test_examples_have_specificity_metadata() -> None:
                     issues.append(f"{label} uses filler specificity term {term!r}")
 
     assert issues == [], f"{len(issues)} example curation metadata issues found: {issues[:30]}"
+
+
+def test_examples_include_recipe_provenance_and_domain_reason() -> None:
+    recipe_by_key = {recipe["key"]: recipe for recipe in recipes()}
+    issues = []
+    allowed_reasons = {"primary-skill", "secondary-skill", "explicit-cross-skill", "manual-curation"}
+    for row, index, example in example_rows():
+        label = f"{row['canonical_id']} examples[{index}]"
+        recipe_key = example.get("recipe_key")
+        if recipe_key not in recipe_by_key:
+            issues.append(f"{label} has unknown recipe_key {recipe_key!r}")
+            continue
+        recipe = recipe_by_key[recipe_key]
+        if example.get("recipe_skills") != recipe.get("skills"):
+            issues.append(f"{label} recipe_skills do not match {recipe_key}")
+        if example.get("recipe_source_families") != recipe.get("source_families", []):
+            issues.append(f"{label} recipe_source_families do not match {recipe_key}")
+        reason = example.get("domain_match_reason")
+        if reason not in allowed_reasons:
+            issues.append(f"{label} has invalid domain_match_reason {reason!r}")
+        if reason == "manual-curation" and not row.get("source_metadata", {}).get("example_curation_note"):
+            issues.append(f"{label} manual-curation missing row curation note")
+
+    assert issues == [], f"{len(issues)} example provenance issues found: {issues[:30]}"
+
+
+def test_known_cross_domain_recipe_leakage_rows_are_clean() -> None:
+    protected_ids = {
+        "videos-play-wwdc2026-237",
+        "documentation-vision-understanding-images-and-video",
+        "videos-play-wwdc2026-319",
+    }
+    blocked_terms = ("music understanding", "audio fixture", "tempo", "beat", "loudness", "decode fallback")
+    offenders = []
+    for row in topic_rows():
+        text = json.dumps(row.get("examples", []), ensure_ascii=False).lower()
+        title = str(row.get("title", ""))
+        protected = row.get("canonical_id") in protected_ids or title == "What’s new in image understanding"
+        if row.get("primary_skill") == "apple-ai-media-vision" and "music-understanding" not in set(row.get("secondary_skills", [])):
+            protected = True
+        if protected and any(term in text for term in blocked_terms):
+            offenders.append(f"{row.get('canonical_id')}: {title}")
+
+    assert offenders == [], f"{len(offenders)} cross-domain recipe leaks found: {offenders[:20]}"
 
 
 def test_no_weak_fallback_summaries() -> None:
@@ -296,7 +383,125 @@ def test_validate_fails_on_final_quality_counter_regression(tmp_path: Path, monk
     assert any("Boilerplate example count" in error for error in errors), errors
 
 
-def test_topic_record_schema_validation_rejects_v5_regressions() -> None:
+def test_semantic_quality_counters_catch_recipe_mismatches_and_repetition() -> None:
+    from apple_ai_ml_plugin_pipeline import quality_gates
+
+    example = {
+        "title": "Analyze an audio fixture with Music Understanding signals",
+        "summary": (
+            "Analyze Music Understanding tempo output from an audio fixture. "
+            "Fixture/input: one short audio fixture with expected tempo metadata."
+        ),
+        "source_url": "https://developer.apple.com/videos/play/wwdc2026/237/",
+        "derived_from": "wwdc-public-safe-distillation",
+        "example_kind": "api-smoke-test",
+        "owning_skill": "apple-ai-media-vision",
+        "curation_level": "wwdc-curated",
+        "specificity_terms": ["What’s new in image understanding", "Vision", "VisualIntelligence"],
+        "verification_focus": "audio fixture, signal confidence, and decode fallback",
+        "public_safe": True,
+        "recipe_key": "music-understanding-audio-analysis",
+        "recipe_skills": ["music-understanding"],
+        "recipe_source_families": [],
+        "domain_match_reason": "primary-skill",
+    }
+    rows = [
+        {
+            "canonical_id": "videos-play-wwdc2026-237",
+            "title": "What’s new in image understanding",
+            "primary_skill": "apple-ai-media-vision",
+            "secondary_skills": [],
+            "source_family": "wwdc",
+            "tags": ["vision", "media"],
+            "examples": [dict(example)],
+            "source_metadata": {},
+        }
+    ]
+    repeated_rows = [
+        {
+            "canonical_id": f"row-{index}",
+            "title": f"LanguageModelSession topic {index}",
+            "primary_skill": "foundation-models",
+            "secondary_skills": [],
+            "source_family": "apple-docc",
+            "tags": ["foundation-models"],
+            "examples": [
+                {
+                    **example,
+                    "title": "Validate guided generation with a typed fixture",
+                    "summary": "Validate guided generation for LanguageModelSession output. Fixture/input: typed prompt.",
+                    "recipe_key": "foundation-models-guided-generation",
+                    "recipe_skills": ["foundation-models", "python-apple-fm-sdk"],
+                    "recipe_source_families": [],
+                    "domain_match_reason": "primary-skill",
+                }
+            ],
+            "source_metadata": {},
+        }
+        for index in range(51)
+    ]
+
+    counters = quality_gates.final_generated_content_counters(rows + repeated_rows, {"sessions": []})
+
+    assert counters["Semantic recipe mismatch count"] >= 1
+    assert counters["Cross-domain recipe leakage count"] >= 1
+    assert counters["Invalid cross-skill example count"] >= 1
+    assert counters["Repeated example title over threshold count"] >= 1
+    assert counters["Repeated example opening over threshold count"] >= 1
+
+
+def test_semantic_leakage_gate_ignores_audio_domain_and_safety_primary_matches() -> None:
+    from apple_ai_ml_plugin_pipeline import quality_gates
+
+    rows = [
+        {
+            "canonical_id": "documentation-appintents-app-schema-domain-audio",
+            "title": "Audio",
+            "primary_skill": "app-intents-apple-intelligence",
+            "secondary_skills": ["visual-intelligence"],
+            "source_family": "apple-docc",
+            "tags": ["siri", "shortcuts"],
+            "source_metadata": {},
+            "examples": [
+                {
+                    "title": "Adopt an App Schema with a mapped-domain fixture for Audio",
+                    "summary": "Make siri observable first when validating `Audio`. Fixture/input: one app noun and action mapped to the selected system schema.",
+                    "recipe_key": "app-intents-app-schema",
+                    "recipe_skills": ["app-intents-apple-intelligence"],
+                    "recipe_source_families": [],
+                    "domain_match_reason": "primary-skill",
+                }
+            ],
+        },
+        {
+            "canonical_id": "videos-play-wwdc2026-347",
+            "title": "Secure your app - mitigate risks to agentic features",
+            "primary_skill": "apple-ai-safety-security",
+            "secondary_skills": [],
+            "source_family": "wwdc",
+            "tags": ["safety"],
+            "source_metadata": {},
+            "examples": [
+                {
+                    "title": "Check private data boundaries with a redacted prompt fixture",
+                    "summary": "Fixture/input: one prompt or visual context containing private fields marked for redaction.",
+                    "recipe_key": "safety-private-data-boundary",
+                    "recipe_skills": [
+                        "apple-ai-safety-security",
+                        "foundation-models",
+                        "visual-intelligence",
+                    ],
+                    "recipe_source_families": [],
+                    "domain_match_reason": "primary-skill",
+                }
+            ],
+        },
+    ]
+
+    assert quality_gates.cross_domain_recipe_leakage_count(rows) == 0
+
+
+def test_topic_record_schema_validation_rejects_v6_regressions() -> None:
     from apple_ai_ml_plugin_pipeline import validation
 
     row = topic_rows()[0]
@@ -338,6 +543,15 @@ def test_topic_record_schema_validation_rejects_v5_regressions() -> None:
     bad_example_url = dict(row)
     bad_example_url["examples"] = [dict(row["examples"][0], source_url="file:///tmp/example")]
     cases.append(bad_example_url)
+
+    missing_recipe_key = dict(row)
+    missing_recipe_key["examples"] = [dict(row["examples"][0])]
+    missing_recipe_key["examples"][0].pop("recipe_key", None)
+    cases.append(missing_recipe_key)
+
+    bad_domain_reason = dict(row)
+    bad_domain_reason["examples"] = [dict(row["examples"][0], domain_match_reason="keyword-only")]
+    cases.append(bad_domain_reason)
 
     bad_availability = dict(row)
     bad_availability["availability_evidence"] = dict(row["availability_evidence"], status="unknown")
@@ -403,6 +617,53 @@ def test_final_review_report_validation_rejects_stale_counts(tmp_path: Path, mon
     )
 
     assert any("topic_count" in error for error in errors), errors
+
+
+def test_final_review_report_validation_requires_evidence_backed_tracks(tmp_path: Path, monkeypatch: Any) -> None:
+    from apple_ai_ml_plugin_pipeline import pipeline_state, quality_gates, validation
+
+    temp_repo = copy_validation_subset(tmp_path)
+    report_path = temp_repo / "generated" / "final-review-report.json"
+    report = read_json(report_path)
+    report["independent_review_tracks"] = [
+        {
+            "track": "empty-pass-track",
+            "status": "pass",
+            "reviewer": "codex",
+            "reviewed_at": "2026-07-03T00:00:00Z",
+            "commands": [],
+            "sampled_rows": [],
+            "sampled_files": [],
+            "findings": [],
+            "remediations": [],
+            "residual_risk": "",
+            "unresolved_p1": 0,
+            "unresolved_p2": 0,
+            "unresolved_p3": 0,
+        }
+    ]
+    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    rows = topic_rows()
+    wwdc = read_json(WWDC_SOURCES)
+    monkeypatch.setattr(pipeline_state, "REPO_ROOT", temp_repo)
+
+    errors = validation.validate_final_review_report(
+        read_json(EXTRACTION_COVERAGE),
+        rows,
+        {
+            "status": "pass",
+            "raw_apple_docs_committed": False,
+            "raw_wwdc_transcripts_committed": False,
+            "apple_images_committed": False,
+            "large_copied_sample_blocks": False,
+            "secret_patterns_found": False,
+        },
+        quality_gates.final_generated_content_counters(rows, wwdc),
+        "pass-with-limits",
+    )
+
+    assert any("review track empty-pass-track" in error for error in errors), errors
 
 
 def test_wwdc_sessions_have_final_review_metadata() -> None:

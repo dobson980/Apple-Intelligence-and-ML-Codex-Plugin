@@ -195,7 +195,12 @@ def topic_row(
     relationships = relationships_for(source_bits)
     api_signatures = api_signatures_for(source_bits)
     symbols = symbols_for(title, source_bits)
-    examples = examples_for(title, canonical_source, tags, source_bits, skill)
+    example_source_bits = dict(source_bits) if isinstance(source_bits, dict) else source_bits
+    if isinstance(example_source_bits, dict):
+        example_source_bits.setdefault("primary_skill", skill)
+        example_source_bits.setdefault("owning_skill", skill)
+        example_source_bits.setdefault("secondary_skills", [item for item in skills if item != skill])
+    examples = examples_for(title, canonical_source, tags, example_source_bits, skill)
     summary_evidence = summary_evidence_for(source_bits)
     relationship_evidence = relationship_evidence_for(relationships)
     example_evidence = example_evidence_for(examples, source_bits, canonical_source)
@@ -240,7 +245,7 @@ def topic_row(
         ensure_ascii=True,
     )
     return {
-        "schema_version": 5,
+        "schema_version": 6,
         "canonical_id": canonical_id,
         "title": title,
         "source_url": canonical_source,

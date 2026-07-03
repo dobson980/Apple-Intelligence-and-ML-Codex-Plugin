@@ -139,7 +139,7 @@ def record_for_source(
         )
     )
     return {
-        "schema_version": 5,
+        "schema_version": 6,
         "canonical_id": canonical_id,
         "source_url": canonical_url,
         "source_family": source_family_for_url(canonical_url),

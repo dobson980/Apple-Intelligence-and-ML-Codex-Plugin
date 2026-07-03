@@ -1,6 +1,6 @@
 # Source Quality Report
 
-Generated: 2026-07-03T19:45:20Z
+Generated: 2026-07-03T21:45:43Z
 
 Public-safety status: pass
 Overall quality status: pass-with-limits
@@ -8,7 +8,7 @@ Topic rows: 1606
 Crawl errors: 0
 Coverage status: pass
 Expected example rows count: 1507
-Real examples count: 1739
+Real examples count: 1738
 Rows missing required examples count: 0
 Optional no-example limitation rows count: 0
 Synthetic/template examples count: 0
@@ -32,6 +32,12 @@ Weak fallback summary count: 0
 DocC artifact row count: 0
 Weak WWDC cue count: 0
 Rows missing required curation metadata count: 0
+Semantic recipe mismatch count: 0
+Cross-domain recipe leakage count: 0
+Invalid cross-skill example count: 0
+Missing recipe provenance count: 0
+Repeated example title over threshold count: 0
+Repeated example opening over threshold count: 0
 WWDC quality count: 28/28
 
 ## OS26+/OS27 Focus
@@ -63,22 +69,22 @@ WWDC quality count: 28/28
 
 - `app-intents-apple-intelligence`: 367
 - `app-intents-testing`: 87
-- `apple-ai-media-vision`: 134
-- `apple-ai-performance-debugging`: 515
-- `apple-ai-safety-security`: 383
+- `apple-ai-media-vision`: 135
+- `apple-ai-performance-debugging`: 513
+- `apple-ai-safety-security`: 381
 - `core-ai`: 144
 - `core-ml`: 604
 - `core-spotlight-llm-search`: 4
 - `evaluations`: 222
-- `foundation-models`: 424
+- `foundation-models`: 422
 - `image-playground`: 54
 - `music-understanding`: 67
 - `python-apple-fm-sdk`: 34
-- `visual-intelligence`: 287
+- `visual-intelligence`: 288
 
 ## Real examples by source family
 
-- `apple-docc`: 1654
+- `apple-docc`: 1653
 - `apple-github`: 3
 - `coreai-optimization`: 1
 - `coreai-torch`: 1

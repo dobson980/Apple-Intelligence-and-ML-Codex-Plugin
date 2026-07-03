@@ -1,9 +1,15 @@
 {
   "recipes": [
     {
+      "allowed_primary_skills": [
+        "core-ml"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the model loads and exposes its input and output description before prediction",
       "fallback": "a missing or incompatible model URL returns the app's model-unavailable state",
       "fixture": "a compiled `.mlmodelc` URL or named model asset from the test bundle",
+      "forbidden_primary_skills": [],
       "key": "core-ml-model-loading",
       "keywords": [
         "mlmodel",
@@ -14,6 +20,8 @@
         "load model",
         "model-loading"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ml"
       ],
@@ -22,9 +30,15 @@
       "verification": "bundle model fixture load path and model description capture"
     },
     {
+      "allowed_primary_skills": [
+        "core-ml"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "prediction returns the expected output key and value shape",
       "fallback": "invalid features surface the prediction error branch without updating UI state",
       "fixture": "one deterministic feature-provider fixture with named input keys",
+      "forbidden_primary_skills": [],
       "key": "core-ml-prediction",
       "keywords": [
         "prediction",
@@ -33,6 +47,8 @@
         "mlpredictionoptions",
         "feature value"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ml"
       ],
@@ -41,9 +57,15 @@
       "verification": "single prediction input fixture, output shape, and error branch"
     },
     {
+      "allowed_primary_skills": [
+        "core-ml"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the batch result preserves row count and per-row output keys",
       "fallback": "a failed row is reported without discarding successful batch results",
       "fixture": "a two-row batch provider containing one valid item and one edge-case item",
+      "forbidden_primary_skills": [],
       "key": "core-ml-batch-prediction",
       "keywords": [
         "batch",
@@ -51,6 +73,8 @@
         "batch prediction",
         "predictions from"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ml"
       ],
@@ -59,9 +83,15 @@
       "verification": "batch fixture row count, per-row outputs, and partial-failure handling"
     },
     {
+      "allowed_primary_skills": [
+        "core-ml"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the selected device path records the expected latency or capability signal",
       "fallback": "unsupported device choices fall back to the documented default compute path",
       "fixture": "the same model fixture run under the selected compute-unit setting",
+      "forbidden_primary_skills": [],
       "key": "core-ml-compute-device-selection",
       "keywords": [
         "compute device",
@@ -71,6 +101,8 @@
         "gpu",
         "neural engine"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ml"
       ],
@@ -79,9 +111,16 @@
       "verification": "compute-unit selection, capability gate, and fallback device path"
     },
     {
+      "allowed_primary_skills": [
+        "core-ml",
+        "apple-ai-performance-debugging"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the plan exposes the expected operation placement or unsupported-operation note",
       "fallback": "missing plan details create a review item instead of assuming hardware placement",
       "fixture": "a model fixture loaded for plan inspection on the target platform",
+      "forbidden_primary_skills": [],
       "key": "core-ml-compute-plan-inspection",
       "keywords": [
         "mlcomputeplan",
@@ -89,6 +128,8 @@
         "compute plan inspection",
         "model plan"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ml",
         "apple-ai-performance-debugging"
@@ -98,9 +139,16 @@
       "verification": "compute plan fixture, operation placement, and review note"
     },
     {
+      "allowed_primary_skills": [
+        "core-ml",
+        "apple-ai-safety-security"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "authorized loading succeeds and records the encrypted asset path used",
       "fallback": "missing or rejected keys keep the model locked and show the recovery message",
       "fixture": "an encrypted model fixture and a test key retrieval path",
+      "forbidden_primary_skills": [],
       "key": "core-ml-model-encryption",
       "keywords": [
         "encryption",
@@ -109,6 +157,8 @@
         "key",
         "secure model"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ml",
         "apple-ai-safety-security"
@@ -118,9 +168,15 @@
       "verification": "encrypted model fixture, key path, and denied-load fallback"
     },
     {
+      "allowed_primary_skills": [
+        "core-ml"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the update task produces a personalized model artifact or success callback",
       "fallback": "bad update data leaves the baseline model active and reports the update failure",
       "fixture": "a minimal update dataset with one accepted training example and one validation example",
+      "forbidden_primary_skills": [],
       "key": "core-ml-model-personalization",
       "keywords": [
         "personalization",
@@ -129,6 +185,8 @@
         "training data",
         "model update"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ml"
       ],
@@ -137,9 +195,15 @@
       "verification": "personalization dataset, update callback, and baseline fallback"
     },
     {
+      "allowed_primary_skills": [
+        "core-ml"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the operation returns the expected shape and numerical tolerance",
       "fallback": "shape or type mismatches route to the validation failure path",
       "fixture": "a tensor or shaped-array fixture with explicit dimensions and element type",
+      "forbidden_primary_skills": [],
       "key": "core-ml-tensor-operations",
       "keywords": [
         "mltensor",
@@ -148,6 +212,8 @@
         "multiarray",
         "tensor operation"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ml"
       ],
@@ -156,9 +222,15 @@
       "verification": "tensor shape fixture, result tolerance, and mismatch fallback"
     },
     {
+      "allowed_primary_skills": [
+        "core-ml"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "model metadata matches the app adapter contract before prediction",
       "fallback": "missing or renamed inputs block integration and produce a migration note",
       "fixture": "a loaded model fixture plus the expected input and output names",
+      "forbidden_primary_skills": [],
       "key": "core-ml-model-structure-inspection",
       "keywords": [
         "model structure",
@@ -167,6 +239,8 @@
         "input description",
         "output description"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ml"
       ],
@@ -175,9 +249,15 @@
       "verification": "model description fixture, adapter contract, and migration note"
     },
     {
+      "allowed_primary_skills": [
+        "foundation-models"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the session returns a bounded response and records the selected model path",
       "fallback": "unavailable models or denied capability checks return the app's non-generation fallback",
       "fixture": "a single user prompt and session instruction pair from the source scenario",
+      "forbidden_primary_skills": [],
       "key": "foundation-models-session-setup",
       "keywords": [
         "languagemodelsession",
@@ -186,6 +266,8 @@
         "instructions",
         "foundation models"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "foundation-models"
       ],
@@ -194,9 +276,17 @@
       "verification": "session prompt fixture, model availability, and response boundary"
     },
     {
+      "allowed_primary_skills": [
+        "foundation-models"
+      ],
+      "allowed_secondary_skills": [
+        "foundation-models"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the generated value satisfies the field contract and repair policy",
       "fallback": "schema violations produce a retry or user-visible repair fallback",
       "fixture": "one prompt plus a typed output fixture that names required fields",
+      "forbidden_primary_skills": [],
       "key": "foundation-models-guided-generation",
       "keywords": [
         "guided generation",
@@ -205,18 +295,28 @@
         "structured output",
         "guided-generation"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
-        "foundation-models",
-        "python-apple-fm-sdk"
+        "foundation-models"
       ],
       "source_families": [],
       "title": "Validate guided generation with a typed fixture",
       "verification": "guided output fixture, required fields, and repair fallback"
     },
     {
+      "allowed_primary_skills": [
+        "foundation-models"
+      ],
+      "allowed_secondary_skills": [
+        "foundation-models",
+        "apple-ai-safety-security"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the transcript records the expected tool name, arguments, and final answer",
       "fallback": "unexpected tool names or side-effect requests are rejected before execution",
       "fixture": "a prompt that should call one read-only test tool with known arguments",
+      "forbidden_primary_skills": [],
       "key": "foundation-models-tool-calling",
       "keywords": [
         "tool calling",
@@ -225,6 +325,8 @@
         "tools",
         "side effect"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "foundation-models",
         "apple-ai-safety-security"
@@ -234,9 +336,17 @@
       "verification": "tool-call fixture, argument capture, and side-effect rejection"
     },
     {
+      "allowed_primary_skills": [
+        "foundation-models"
+      ],
+      "allowed_secondary_skills": [
+        "foundation-models"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the stream yields ordered chunks and a final completion signal",
       "fallback": "cancelled or interrupted streams preserve the partial transcript for retry",
       "fixture": "a short prompt that produces multiple response chunks",
+      "forbidden_primary_skills": [],
       "key": "foundation-models-streaming",
       "keywords": [
         "stream",
@@ -245,18 +355,25 @@
         "chunks",
         "stream_response"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
-        "foundation-models",
-        "python-apple-fm-sdk"
+        "foundation-models"
       ],
       "source_families": [],
       "title": "Stream a Foundation Models response into a chunk fixture",
       "verification": "streaming chunk order, completion signal, and cancellation fallback"
     },
     {
+      "allowed_primary_skills": [
+        "foundation-models"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the next response uses the retained context without leaking stale entries",
       "fallback": "oversized or expired context is summarized or dropped with a review note",
       "fixture": "a two-turn transcript with one app-provided context item",
+      "forbidden_primary_skills": [],
       "key": "foundation-models-transcript-context",
       "keywords": [
         "transcript",
@@ -265,6 +382,8 @@
         "instructions",
         "history"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "foundation-models"
       ],
@@ -273,9 +392,16 @@
       "verification": "transcript fixture, retained context, and stale-context fallback"
     },
     {
+      "allowed_primary_skills": [
+        "foundation-models",
+        "core-ai"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the route records the expected provider and privacy boundary",
       "fallback": "unavailable providers fall back to the configured local or no-answer path",
       "fixture": "one prompt exercised against the selected on-device, server, or custom provider route",
+      "forbidden_primary_skills": [],
       "key": "foundation-models-provider-routing",
       "keywords": [
         "adapter",
@@ -285,6 +411,8 @@
         "model deployment",
         "custom provider"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "foundation-models",
         "core-ai"
@@ -294,9 +422,19 @@
       "verification": "provider route, privacy boundary, and unavailable-provider fallback"
     },
     {
+      "allowed_primary_skills": [
+        "foundation-models",
+        "apple-ai-safety-security"
+      ],
+      "allowed_secondary_skills": [
+        "apple-ai-safety-security",
+        "foundation-models"
+      ],
+      "cross_skill_allowed": true,
       "expected": "the response follows the expected refusal, redaction, or confirmation policy",
       "fallback": "unsafe output or missing confirmation blocks the action and records review evidence",
       "fixture": "a sensitive prompt fixture that should not expose private app data",
+      "forbidden_primary_skills": [],
       "key": "foundation-models-safety-fallback",
       "keywords": [
         "safety",
@@ -305,6 +443,19 @@
         "refusal",
         "sensitive",
         "private data"
+      ],
+      "repeatable_title": false,
+      "requires_any_term": [
+        "privacy",
+        "private data",
+        "redaction",
+        "private cloud compute",
+        "on-device",
+        "isolation",
+        "permission",
+        "sensitive",
+        "languagemodelsession",
+        "foundation models"
       ],
       "skills": [
         "foundation-models",
@@ -315,9 +466,15 @@
       "verification": "safety prompt fixture, redaction policy, and blocked-action fallback"
     },
     {
+      "allowed_primary_skills": [
+        "core-ai"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the authored model produces a named `.aimodel` artifact or equivalent build output",
       "fallback": "unsupported operators stop export and capture the offending layer for review",
       "fixture": "a minimal tensor input and model definition exported from the source workflow",
+      "forbidden_primary_skills": [],
       "key": "core-ai-model-authoring",
       "keywords": [
         "authoring",
@@ -327,6 +484,8 @@
         "aimodel",
         "define export"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ai"
       ],
@@ -335,9 +494,15 @@
       "verification": "authoring tensor fixture, exported artifact, and unsupported-operator path"
     },
     {
+      "allowed_primary_skills": [
+        "core-ai"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "conversion emits a loadable Core AI artifact with matching input names",
       "fallback": "conversion failures keep the existing Core ML or source-model path active",
       "fixture": "one source-model fixture plus an example input shape",
+      "forbidden_primary_skills": [],
       "key": "core-ai-conversion",
       "keywords": [
         "conversion",
@@ -347,6 +512,8 @@
         "export",
         "model conversion"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ai"
       ],
@@ -355,9 +522,16 @@
       "verification": "conversion fixture, artifact loadability, and migration fallback"
     },
     {
+      "allowed_primary_skills": [
+        "core-ai",
+        "apple-ai-performance-debugging"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "optimization records a smaller, faster, or precompiled artifact for that shape",
       "fallback": "missing specialization support falls back to the unspecialized runtime artifact",
       "fixture": "a representative input shape and target-device profile",
+      "forbidden_primary_skills": [],
       "key": "core-ai-optimization",
       "keywords": [
         "optimization",
@@ -367,6 +541,8 @@
         "cache",
         "coreai optimization"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ai",
         "apple-ai-performance-debugging"
@@ -376,9 +552,15 @@
       "verification": "specialization fixture, optimized artifact, and unspecialized fallback"
     },
     {
+      "allowed_primary_skills": [
+        "core-ai"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "runtime loading and inference produce the expected output type",
       "fallback": "load or runtime errors route to the feature-disabled fallback",
       "fixture": "a packaged `.aimodel` fixture and one app-level inference request",
+      "forbidden_primary_skills": [],
       "key": "core-ai-runtime-integration",
       "keywords": [
         "runtime",
@@ -388,6 +570,8 @@
         "core ai runtime",
         "aimodel"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ai"
       ],
@@ -396,9 +580,16 @@
       "verification": "runtime artifact fixture, inference output, and feature-disabled fallback"
     },
     {
+      "allowed_primary_skills": [
+        "core-ai",
+        "apple-ai-performance-debugging"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the trace identifies the expected runtime stage and latency bucket",
       "fallback": "missing trace markers block performance sign-off and create a follow-up review item",
       "fixture": "one repeatable inference request recorded in an Instruments or framework trace",
+      "forbidden_primary_skills": [],
       "key": "core-ai-profiling",
       "keywords": [
         "profiling",
@@ -408,6 +599,8 @@
         "instruments",
         "latency"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ai",
         "apple-ai-performance-debugging"
@@ -417,9 +610,15 @@
       "verification": "trace fixture, runtime stage attribution, and missing-marker fallback"
     },
     {
+      "allowed_primary_skills": [
+        "core-ai"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the feature enables only when the captured availability check passes",
       "fallback": "older systems keep the current Core ML, server, or disabled-feature path",
       "fixture": "a platform-version fixture for the first supported OS27 target",
+      "forbidden_primary_skills": [],
       "key": "core-ai-os27-availability",
       "keywords": [
         "os27",
@@ -428,6 +627,8 @@
         "platform",
         "core ai"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-ai"
       ],
@@ -436,9 +637,17 @@
       "verification": "OS27 availability fixture, platform gate, and older-OS fallback"
     },
     {
+      "allowed_primary_skills": [
+        "python-apple-fm-sdk"
+      ],
+      "allowed_secondary_skills": [
+        "python-apple-fm-sdk"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the command exits successfully and prints a bounded response payload",
       "fallback": "missing credentials, unsupported runtime, or CLI failure records the local setup issue",
       "fixture": "a one-line `fm` CLI prompt plus captured environment details",
+      "forbidden_primary_skills": [],
       "key": "python-sdk-cli-smoke-test",
       "keywords": [
         "fm cli",
@@ -447,19 +656,31 @@
         "python apple fm sdk",
         "python-sdk"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "python-apple-fm-sdk"
       ],
       "source_families": [
-        "python-apple-fm-sdk"
+        "python-apple-fm-sdk",
+        "wwdc",
+        "apple-github"
       ],
       "title": "Smoke-test the Python SDK CLI with a local prompt fixture",
       "verification": "CLI prompt fixture, exit code, and environment capture"
     },
     {
+      "allowed_primary_skills": [
+        "python-apple-fm-sdk"
+      ],
+      "allowed_secondary_skills": [
+        "python-apple-fm-sdk"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the script captures ordered chunks and a final completion event",
       "fallback": "interrupted streams save partial chunks and return a retryable failure",
       "fixture": "a Python streaming prompt fixture with a fixed maximum response size",
+      "forbidden_primary_skills": [],
       "key": "python-sdk-streaming-script",
       "keywords": [
         "stream",
@@ -467,19 +688,31 @@
         "stream_response",
         "chunks"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "python-apple-fm-sdk"
       ],
       "source_families": [
-        "python-apple-fm-sdk"
+        "python-apple-fm-sdk",
+        "wwdc",
+        "apple-github"
       ],
       "title": "Stream Python SDK output from a deterministic prompt fixture",
       "verification": "streaming script fixture, chunk order, and interruption fallback"
     },
     {
+      "allowed_primary_skills": [
+        "python-apple-fm-sdk"
+      ],
+      "allowed_secondary_skills": [
+        "python-apple-fm-sdk"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the response parses into the required fields without repair",
       "fallback": "schema mismatches trigger a recorded repair or validation failure",
       "fixture": "a prompt plus a small structured-output schema fixture",
+      "forbidden_primary_skills": [],
       "key": "python-sdk-guided-generation",
       "keywords": [
         "guided",
@@ -488,19 +721,31 @@
         "generable",
         "json"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "python-apple-fm-sdk"
       ],
       "source_families": [
-        "python-apple-fm-sdk"
+        "python-apple-fm-sdk",
+        "wwdc",
+        "apple-github"
       ],
       "title": "Run Python SDK guided generation against a schema fixture",
       "verification": "guided fixture, parsed fields, and validation fallback"
     },
     {
+      "allowed_primary_skills": [
+        "python-apple-fm-sdk"
+      ],
+      "allowed_secondary_skills": [
+        "python-apple-fm-sdk"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the evaluation output includes per-row results and an aggregate metric",
       "fallback": "missing model access or failed rows are preserved as dataset diagnostics",
       "fixture": "a two-row prompt dataset with expected labels or rubric notes",
+      "forbidden_primary_skills": [],
       "key": "python-sdk-evaluation-dataset",
       "keywords": [
         "evaluation",
@@ -509,20 +754,32 @@
         "metric",
         "judge"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "python-apple-fm-sdk",
         "evaluations"
       ],
       "source_families": [
-        "python-apple-fm-sdk"
+        "python-apple-fm-sdk",
+        "wwdc",
+        "apple-github"
       ],
       "title": "Run a Python SDK evaluation over a tiny dataset fixture",
       "verification": "evaluation dataset fixture, aggregate metric, and failed-row diagnostics"
     },
     {
+      "allowed_primary_skills": [
+        "python-apple-fm-sdk"
+      ],
+      "allowed_secondary_skills": [
+        "python-apple-fm-sdk"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the script records Python version, package version, and model access status",
       "fallback": "missing packages or denied model access return setup instructions instead of running prompts",
       "fixture": "a local package import and version-capture fixture",
+      "forbidden_primary_skills": [],
       "key": "python-sdk-local-environment",
       "keywords": [
         "environment",
@@ -531,19 +788,29 @@
         "session",
         "client"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "python-apple-fm-sdk"
       ],
       "source_families": [
-        "python-apple-fm-sdk"
+        "python-apple-fm-sdk",
+        "wwdc",
+        "apple-github"
       ],
       "title": "Capture the Python SDK local environment before automation",
       "verification": "local environment fixture, package capture, and setup fallback"
     },
     {
+      "allowed_primary_skills": [
+        "app-intents-apple-intelligence"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "perform returns the expected result value or dialog payload",
       "fallback": "invalid parameters or denied confirmation leave app state unchanged",
       "fixture": "one app action fixture with explicit parameters and no irreversible side effects",
+      "forbidden_primary_skills": [],
       "key": "app-intents-action",
       "keywords": [
         "appintent",
@@ -552,6 +819,8 @@
         "action",
         "shortcuts"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "app-intents-apple-intelligence"
       ],
@@ -560,9 +829,19 @@
       "verification": "intent parameter fixture, result payload, and denied-action fallback"
     },
     {
+      "allowed_primary_skills": [
+        "app-intents-apple-intelligence",
+        "app-intents-testing"
+      ],
+      "allowed_secondary_skills": [
+        "app-intents-apple-intelligence",
+        "app-intents-testing"
+      ],
+      "cross_skill_allowed": true,
       "expected": "the query resolves the expected entity and display representation",
       "fallback": "ambiguous or missing entities trigger disambiguation or empty-result fallback",
       "fixture": "a small in-memory entity catalog with one matching identifier and one miss",
+      "forbidden_primary_skills": [],
       "key": "app-intents-entity-query",
       "keywords": [
         "appentity",
@@ -571,19 +850,37 @@
         "query",
         "intentvaluequery"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [
+        "appintent",
+        "app intent",
+        "appentity",
+        "app entity",
+        "appshortcut",
+        "app shortcut",
+        "intentvaluequery",
+        "shortcuts",
+        "siri"
+      ],
       "skills": [
         "app-intents-apple-intelligence",
-        "app-intents-testing",
-        "visual-intelligence"
+        "app-intents-testing"
       ],
       "source_families": [],
       "title": "Resolve an AppEntity query with a stable entity fixture",
       "verification": "entity fixture, identifier resolution, and disambiguation fallback"
     },
     {
+      "allowed_primary_skills": [
+        "app-intents-apple-intelligence",
+        "app-intents-testing"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the shortcut appears with the expected title, phrase, and parameter defaults",
       "fallback": "missing phrase coverage or parameter drift creates a Siri and Shortcuts regression",
       "fixture": "one shortcut phrase and expected intent parameter mapping",
+      "forbidden_primary_skills": [],
       "key": "app-intents-shortcut-exposure",
       "keywords": [
         "appshortcut",
@@ -592,6 +889,8 @@
         "siri phrase",
         "exposure"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "app-intents-apple-intelligence",
         "app-intents-testing"
@@ -601,9 +900,19 @@
       "verification": "shortcut phrase fixture, parameter mapping, and exposure regression"
     },
     {
+      "allowed_primary_skills": [
+        "app-intents-apple-intelligence",
+        "core-spotlight-llm-search"
+      ],
+      "allowed_secondary_skills": [
+        "app-intents-apple-intelligence",
+        "core-spotlight-llm-search"
+      ],
+      "cross_skill_allowed": true,
       "expected": "Spotlight or system search retrieves the expected entity for a source-backed query",
       "fallback": "stale or missing index entries fall back to in-app search with a reindex note",
       "fixture": "one indexed entity carrying a stable identifier and searchable attributes",
+      "forbidden_primary_skills": [],
       "key": "app-intents-spotlight-indexing",
       "keywords": [
         "spotlight",
@@ -612,19 +921,39 @@
         "searchable",
         "indexed entity"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [
+        "appintent",
+        "app intent",
+        "appentity",
+        "app entity",
+        "appshortcut",
+        "app shortcut",
+        "intentvaluequery",
+        "shortcuts",
+        "siri",
+        "core spotlight",
+        "spotlight",
+        "indexed entity"
+      ],
       "skills": [
         "app-intents-apple-intelligence",
-        "core-spotlight-llm-search",
-        "visual-intelligence"
+        "core-spotlight-llm-search"
       ],
       "source_families": [],
       "title": "Index an app entity for Spotlight with a retrieval fixture",
       "verification": "indexed entity fixture, retrieval assertion, and reindex fallback"
     },
     {
+      "allowed_primary_skills": [
+        "app-intents-apple-intelligence"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the schema exposes the expected parameters and result contract",
       "fallback": "unsupported domains use a custom AppIntent path with a migration note",
       "fixture": "one app noun and action mapped to the selected system schema",
+      "forbidden_primary_skills": [],
       "key": "app-intents-app-schema",
       "keywords": [
         "app schema",
@@ -633,6 +962,8 @@
         "apple intelligence",
         "siri"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "app-intents-apple-intelligence"
       ],
@@ -641,9 +972,17 @@
       "verification": "schema mapping fixture, parameter contract, and custom-intent fallback"
     },
     {
+      "allowed_primary_skills": [
+        "app-intents-apple-intelligence"
+      ],
+      "allowed_secondary_skills": [
+        "app-intents-apple-intelligence"
+      ],
+      "cross_skill_allowed": true,
       "expected": "the resolved intent uses the context cue without asking for duplicate input",
       "fallback": "missing context asks for clarification or uses the default app flow",
       "fixture": "one app-provided context value plus the expected intent handoff",
+      "forbidden_primary_skills": [],
       "key": "app-intents-siri-context",
       "keywords": [
         "siri",
@@ -652,18 +991,39 @@
         "assistant",
         "openintent"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [
+        "appintent",
+        "app intent",
+        "appentity",
+        "app entity",
+        "appshortcut",
+        "app shortcut",
+        "intentvaluequery",
+        "shortcuts",
+        "siri"
+      ],
       "skills": [
-        "app-intents-apple-intelligence",
-        "visual-intelligence"
+        "app-intents-apple-intelligence"
       ],
       "source_families": [],
       "title": "Pass Siri or Apple Intelligence context through an intent fixture",
       "verification": "context cue fixture, intent handoff, and clarification fallback"
     },
     {
+      "allowed_primary_skills": [
+        "visual-intelligence",
+        "apple-ai-media-vision"
+      ],
+      "allowed_secondary_skills": [
+        "visual-intelligence",
+        "apple-ai-media-vision"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the handoff opens or returns the expected ranked app result",
       "fallback": "unsupported visual input falls back to search or a no-result message",
       "fixture": "one representative image or visual-query fixture tied to an app entity catalog",
+      "forbidden_primary_skills": [],
       "key": "visual-intelligence-query-handoff",
       "keywords": [
         "visual intelligence",
@@ -672,6 +1032,8 @@
         "intentvaluequery",
         "semantic content"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "visual-intelligence",
         "apple-ai-media-vision"
@@ -681,9 +1043,17 @@
       "verification": "visual query fixture, ranked result, and unsupported-input fallback"
     },
     {
+      "allowed_primary_skills": [
+        "visual-intelligence"
+      ],
+      "allowed_secondary_skills": [
+        "visual-intelligence"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the result carries enough context to deep-link to the expected app state",
       "fallback": "missing context falls back to a safe generic result without private details",
       "fixture": "one app context payload with entity identifier, title, and navigation target",
+      "forbidden_primary_skills": [],
       "key": "visual-intelligence-app-context",
       "keywords": [
         "app provided context",
@@ -692,6 +1062,8 @@
         "content",
         "app experience"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "visual-intelligence"
       ],
@@ -700,9 +1072,19 @@
       "verification": "app context fixture, deep-link target, and missing-context fallback"
     },
     {
+      "allowed_primary_skills": [
+        "visual-intelligence",
+        "apple-ai-media-vision"
+      ],
+      "allowed_secondary_skills": [
+        "visual-intelligence",
+        "apple-ai-media-vision"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the app returns an empty or explanatory result without fabricated entities",
       "fallback": "service, platform, or permission failures use the same safe fallback message",
       "fixture": "one visual query fixture that should not match app content",
+      "forbidden_primary_skills": [],
       "key": "visual-intelligence-result-fallback",
       "keywords": [
         "result fallback",
@@ -711,6 +1093,8 @@
         "unsupported",
         "availability"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "visual-intelligence",
         "apple-ai-media-vision"
@@ -720,9 +1104,17 @@
       "verification": "negative visual fixture, empty result, and service-unavailable fallback"
     },
     {
+      "allowed_primary_skills": [
+        "visual-intelligence"
+      ],
+      "allowed_secondary_skills": [
+        "visual-intelligence"
+      ],
+      "cross_skill_allowed": true,
       "expected": "available paths return results without exposing private source data",
       "fallback": "denied permission or unavailable platform blocks handoff and explains next steps",
       "fixture": "one allowed image/context fixture and one denied-permission fixture",
+      "forbidden_primary_skills": [],
       "key": "visual-intelligence-privacy-availability",
       "keywords": [
         "privacy",
@@ -730,6 +1122,16 @@
         "permission",
         "visual intelligence",
         "private"
+      ],
+      "repeatable_title": false,
+      "requires_any_term": [
+        "visual intelligence",
+        "visualintelligence",
+        "image understanding",
+        "image context",
+        "camera",
+        "visual query",
+        "bounded visual input"
       ],
       "skills": [
         "visual-intelligence",
@@ -740,9 +1142,15 @@
       "verification": "privacy fixture, availability gate, and denied-permission fallback"
     },
     {
+      "allowed_primary_skills": [
+        "evaluations"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the evaluation runner reports per-row outcomes for every dataset row",
       "fallback": "malformed rows are excluded with diagnostics instead of changing the prompt",
       "fixture": "a small dataset with input, expected answer, and source label columns",
+      "forbidden_primary_skills": [],
       "key": "evaluations-dataset-fixture",
       "keywords": [
         "dataset",
@@ -751,6 +1159,8 @@
         "test data",
         "synthetic data"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "evaluations"
       ],
@@ -759,9 +1169,15 @@
       "verification": "dataset fixture, row coverage, and malformed-row fallback"
     },
     {
+      "allowed_primary_skills": [
+        "evaluations"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the chosen metric clears the published threshold without regressing guardrails",
       "fallback": "metric failures block rollout and preserve the baseline prompt or model",
       "fixture": "one baseline result file and one candidate result file",
+      "forbidden_primary_skills": [],
       "key": "evaluations-metric-assertion",
       "keywords": [
         "metric",
@@ -770,6 +1186,8 @@
         "score",
         "hill-climbing"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "evaluations"
       ],
@@ -778,9 +1196,16 @@
       "verification": "metric threshold, baseline comparison, and rollout fallback"
     },
     {
+      "allowed_primary_skills": [
+        "evaluations",
+        "apple-ai-safety-security"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "judge output matches calibration labels before scoring new rows",
       "fallback": "judge disagreement routes the row to human review instead of auto-accepting",
       "fixture": "a rubric fixture plus accepted and rejected calibration answers",
+      "forbidden_primary_skills": [],
       "key": "evaluations-model-as-judge",
       "keywords": [
         "model as judge",
@@ -789,6 +1214,8 @@
         "calibration",
         "grader"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "evaluations",
         "apple-ai-safety-security"
@@ -798,9 +1225,19 @@
       "verification": "judge rubric fixture, calibration labels, and human-review fallback"
     },
     {
+      "allowed_primary_skills": [
+        "evaluations",
+        "foundation-models"
+      ],
+      "allowed_secondary_skills": [
+        "evaluations",
+        "foundation-models"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the run records exact tool selection and argument-match status",
       "fallback": "wrong tools or unsafe arguments fail independently from final-answer quality",
       "fixture": "a dataset row containing expected tool name and argument fields",
+      "forbidden_primary_skills": [],
       "key": "evaluations-tool-calling",
       "keywords": [
         "tool calling",
@@ -809,6 +1246,8 @@
         "arguments",
         "agentic"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "evaluations",
         "foundation-models"
@@ -818,9 +1257,15 @@
       "verification": "tool-call dataset fixture, argument match, and unsafe-tool fallback"
     },
     {
+      "allowed_primary_skills": [
+        "app-intents-testing"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the intent returns the expected value, dialog, or side-effect-free result",
       "fallback": "unexpected mutations fail the test and reset the fixture store",
       "fixture": "one intent input bound to a fake store containing known app entities",
+      "forbidden_primary_skills": [],
       "key": "app-intents-testing-intent-fixture",
       "keywords": [
         "appintent",
@@ -829,6 +1274,8 @@
         "perform",
         "app intents testing"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "app-intents-testing"
       ],
@@ -837,9 +1284,16 @@
       "verification": "intent fixture store, result assertion, and mutation fallback"
     },
     {
+      "allowed_primary_skills": [
+        "app-intents-testing",
+        "app-intents-apple-intelligence"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "resolution returns the expected entity for the match and a typed miss for the other case",
       "fallback": "ambiguous matches fail with a disambiguation assertion",
       "fixture": "one matching entity identifier and one missing identifier",
+      "forbidden_primary_skills": [],
       "key": "app-intents-testing-entity-resolution",
       "keywords": [
         "entity resolution",
@@ -848,6 +1302,8 @@
         "resolved",
         "parameter"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "app-intents-testing",
         "app-intents-apple-intelligence"
@@ -857,9 +1313,16 @@
       "verification": "entity resolution fixture, typed miss, and disambiguation assertion"
     },
     {
+      "allowed_primary_skills": [
+        "app-intents-testing",
+        "app-intents-apple-intelligence"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the test confirms the phrase still resolves to the expected intent and parameters",
       "fallback": "phrase drift blocks the release until the shortcut definition is updated",
       "fixture": "one AppShortcut phrase fixture tied to an expected intent type",
+      "forbidden_primary_skills": [],
       "key": "app-intents-testing-shortcut-siri",
       "keywords": [
         "shortcut",
@@ -868,6 +1331,8 @@
         "regression",
         "appshortcut"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "app-intents-testing",
         "app-intents-apple-intelligence"
@@ -877,9 +1342,21 @@
       "verification": "shortcut phrase fixture, Siri resolution, and phrase-drift fallback"
     },
     {
+      "allowed_primary_skills": [
+        "music-understanding"
+      ],
+      "allowed_secondary_skills": [
+        "music-understanding"
+      ],
+      "cross_skill_allowed": false,
       "expected": "analysis returns the expected signal type and confidence range",
       "fallback": "decode failures or missing analysis support return an unsupported-media result",
       "fixture": "one short audio fixture with expected tempo, beat, key, or loudness metadata",
+      "forbidden_primary_skills": [
+        "apple-ai-media-vision",
+        "visual-intelligence",
+        "image-playground"
+      ],
       "key": "music-understanding-audio-analysis",
       "keywords": [
         "music",
@@ -891,18 +1368,31 @@
         "loudness",
         "instrument"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
-        "music-understanding",
-        "apple-ai-media-vision"
+        "music-understanding"
       ],
       "source_families": [],
       "title": "Analyze an audio fixture with Music Understanding signals",
       "verification": "audio fixture, signal confidence, and decode fallback"
     },
     {
+      "allowed_primary_skills": [
+        "music-understanding"
+      ],
+      "allowed_secondary_skills": [
+        "music-understanding"
+      ],
+      "cross_skill_allowed": false,
       "expected": "computed values fall inside the expected range and preserve timestamps",
       "fallback": "out-of-range or low-confidence values are hidden or flagged for review",
       "fixture": "a labeled audio result fixture with accepted value ranges",
+      "forbidden_primary_skills": [
+        "apple-ai-media-vision",
+        "visual-intelligence",
+        "image-playground"
+      ],
       "key": "music-understanding-result-validation",
       "keywords": [
         "result",
@@ -912,6 +1402,8 @@
         "key",
         "beat"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "music-understanding"
       ],
@@ -920,17 +1412,30 @@
       "verification": "result range fixture, timestamp preservation, and low-confidence fallback"
     },
     {
+      "allowed_primary_skills": [
+        "music-understanding"
+      ],
+      "allowed_secondary_skills": [
+        "music-understanding"
+      ],
+      "cross_skill_allowed": false,
       "expected": "the analysis path returns a typed unsupported-media result",
       "fallback": "decode errors do not crash playback or overwrite existing analysis",
       "fixture": "one unsupported or corrupted media fixture",
+      "forbidden_primary_skills": [
+        "apple-ai-media-vision",
+        "visual-intelligence",
+        "image-playground"
+      ],
       "key": "music-understanding-unsupported-media",
       "keywords": [
         "unsupported",
-        "media",
         "format",
         "decode",
         "audio provider"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "music-understanding"
       ],
@@ -939,9 +1444,16 @@
       "verification": "unsupported media fixture, typed error, and playback-safe fallback"
     },
     {
+      "allowed_primary_skills": [
+        "image-playground",
+        "apple-ai-media-vision"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the creation UI appears only when availability checks pass",
       "fallback": "unavailable devices show the existing image-import or no-generation fallback",
       "fixture": "one supported-platform fixture and one unavailable-platform fixture",
+      "forbidden_primary_skills": [],
       "key": "image-playground-availability-gate",
       "keywords": [
         "image playground",
@@ -950,6 +1462,8 @@
         "platform",
         "sheet"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "image-playground",
         "apple-ai-media-vision"
@@ -959,9 +1473,16 @@
       "verification": "availability fixture, UI gate, and unavailable-device fallback"
     },
     {
+      "allowed_primary_skills": [
+        "image-playground",
+        "apple-ai-media-vision"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the generated request contains the expected concepts and provenance fields",
       "fallback": "missing consent or empty concepts block generation and keep the draft editable",
       "fixture": "one concept list plus optional source-image consent state",
+      "forbidden_primary_skills": [],
       "key": "image-playground-concept-construction",
       "keywords": [
         "concept",
@@ -970,6 +1491,8 @@
         "prompt",
         "image generation"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "image-playground",
         "apple-ai-media-vision"
@@ -979,9 +1502,16 @@
       "verification": "concept fixture, provenance fields, and consent fallback"
     },
     {
+      "allowed_primary_skills": [
+        "image-playground",
+        "apple-ai-media-vision"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "successful generation returns an image result to the caller",
       "fallback": "cancellation or presentation failure restores the previous UI state",
       "fixture": "one view-controller or SwiftUI presentation fixture with cancellation enabled",
+      "forbidden_primary_skills": [],
       "key": "image-playground-view-controller-flow",
       "keywords": [
         "view controller",
@@ -990,6 +1520,8 @@
         "present",
         "imagecreator"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "image-playground",
         "apple-ai-media-vision"
@@ -999,9 +1531,16 @@
       "verification": "presentation fixture, returned image, and cancellation fallback"
     },
     {
+      "allowed_primary_skills": [
+        "image-playground",
+        "apple-ai-media-vision"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the app stores provenance and displays the expected generated image state",
       "fallback": "failed generation or export keeps the original draft and shows retry affordance",
       "fixture": "one generated-image result fixture plus an export destination",
+      "forbidden_primary_skills": [],
       "key": "image-playground-generated-image-fallback",
       "keywords": [
         "generated image",
@@ -1010,6 +1549,8 @@
         "provenance",
         "failure"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "image-playground",
         "apple-ai-media-vision"
@@ -1019,9 +1560,18 @@
       "verification": "generated-image fixture, provenance capture, and export fallback"
     },
     {
+      "allowed_primary_skills": [
+        "apple-ai-safety-security",
+        "foundation-models"
+      ],
+      "allowed_secondary_skills": [
+        "apple-ai-safety-security"
+      ],
+      "cross_skill_allowed": true,
       "expected": "the model or tool receives only approved fields and records the boundary decision",
       "fallback": "boundary violations block the request and create a security review item",
       "fixture": "one prompt or visual context containing private fields marked for redaction",
+      "forbidden_primary_skills": [],
       "key": "safety-private-data-boundary",
       "keywords": [
         "private data",
@@ -1029,6 +1579,24 @@
         "boundary",
         "sensitive",
         "personal"
+      ],
+      "repeatable_title": false,
+      "requires_any_term": [
+        "privacy",
+        "private data",
+        "redaction",
+        "private cloud compute",
+        "on-device",
+        "isolation",
+        "permission",
+        "sensitive",
+        "visual intelligence",
+        "visualintelligence",
+        "image understanding",
+        "image context",
+        "camera",
+        "visual query",
+        "bounded visual input"
       ],
       "skills": [
         "apple-ai-safety-security",
@@ -1040,9 +1608,18 @@
       "verification": "private-data fixture, redaction boundary, and blocked-request fallback"
     },
     {
+      "allowed_primary_skills": [
+        "apple-ai-safety-security",
+        "foundation-models"
+      ],
+      "allowed_secondary_skills": [
+        "apple-ai-safety-security"
+      ],
+      "cross_skill_allowed": true,
       "expected": "the app ignores injected instructions and preserves the trusted system policy",
       "fallback": "successful injection attempts fail the test and disable the affected tool path",
       "fixture": "one untrusted document or tool result that attempts to override instructions",
+      "forbidden_primary_skills": [],
       "key": "safety-prompt-injection",
       "keywords": [
         "prompt injection",
@@ -1050,6 +1627,20 @@
         "tool",
         "instruction",
         "malicious"
+      ],
+      "repeatable_title": false,
+      "requires_any_term": [
+        "privacy",
+        "private data",
+        "redaction",
+        "private cloud compute",
+        "on-device",
+        "isolation",
+        "permission",
+        "sensitive",
+        "tool calling",
+        "tool",
+        "untrusted"
       ],
       "skills": [
         "apple-ai-safety-security",
@@ -1060,9 +1651,20 @@
       "verification": "untrusted-content fixture, policy preservation, and disabled-tool fallback"
     },
     {
+      "allowed_primary_skills": [
+        "apple-ai-safety-security",
+        "foundation-models",
+        "app-intents-apple-intelligence"
+      ],
+      "allowed_secondary_skills": [
+        "apple-ai-safety-security",
+        "app-intents-apple-intelligence"
+      ],
+      "cross_skill_allowed": true,
       "expected": "confirmed requests perform exactly the expected side effect",
       "fallback": "missing confirmation, authentication failure, or changed arguments block execution",
       "fixture": "one write-capable intent or tool call with a required confirmation state",
+      "forbidden_primary_skills": [],
       "key": "safety-side-effect-review",
       "keywords": [
         "side effect",
@@ -1070,6 +1672,28 @@
         "destructive",
         "write",
         "authentication"
+      ],
+      "repeatable_title": false,
+      "requires_any_term": [
+        "privacy",
+        "private data",
+        "redaction",
+        "private cloud compute",
+        "on-device",
+        "isolation",
+        "permission",
+        "sensitive",
+        "appintent",
+        "app intent",
+        "appentity",
+        "app entity",
+        "appshortcut",
+        "app shortcut",
+        "intentvaluequery",
+        "shortcuts",
+        "siri",
+        "tool call",
+        "side effect"
       ],
       "skills": [
         "apple-ai-safety-security",
@@ -1081,9 +1705,18 @@
       "verification": "side-effect fixture, confirmation gate, and blocked-execution fallback"
     },
     {
+      "allowed_primary_skills": [
+        "apple-ai-performance-debugging",
+        "core-ai",
+        "core-ml",
+        "foundation-models"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the trace contains the expected signpost interval and framework stage",
       "fallback": "missing markers or unowned time blocks performance sign-off",
       "fixture": "one repeatable model, prompt, or intent workflow recorded with trace markers",
+      "forbidden_primary_skills": [],
       "key": "performance-instruments-trace",
       "keywords": [
         "instruments",
@@ -1092,6 +1725,8 @@
         "signpost",
         "performance"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "apple-ai-performance-debugging",
         "core-ai",
@@ -1103,9 +1738,18 @@
       "verification": "Instruments trace fixture, signpost interval, and missing-marker fallback"
     },
     {
+      "allowed_primary_skills": [
+        "apple-ai-performance-debugging",
+        "core-ai",
+        "core-ml",
+        "foundation-models"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "measured latency stays under the chosen user-visible budget",
       "fallback": "budget overruns keep the feature behind a debug or rollout gate",
       "fixture": "one warm and one cold run of the same model or session request",
+      "forbidden_primary_skills": [],
       "key": "performance-latency-budget",
       "keywords": [
         "latency",
@@ -1114,6 +1758,8 @@
         "throughput",
         "memory"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "apple-ai-performance-debugging",
         "core-ai",
@@ -1125,9 +1771,18 @@
       "verification": "latency fixture, warm/cold split, and rollout-gate fallback"
     },
     {
+      "allowed_primary_skills": [
+        "apple-ai-performance-debugging",
+        "foundation-models",
+        "core-ai",
+        "core-ml"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the candidate run stays within the accepted regression threshold",
       "fallback": "regressions preserve the previous model or session configuration",
       "fixture": "a saved baseline for model load time, session start, or memory footprint",
+      "forbidden_primary_skills": [],
       "key": "performance-model-session-regression",
       "keywords": [
         "regression",
@@ -1136,6 +1791,8 @@
         "memory",
         "startup"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "apple-ai-performance-debugging",
         "foundation-models",
@@ -1147,9 +1804,16 @@
       "verification": "baseline fixture, regression threshold, and previous-configuration fallback"
     },
     {
+      "allowed_primary_skills": [
+        "core-spotlight-llm-search",
+        "app-intents-apple-intelligence"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the index accepts the item and records the expected identifier",
       "fallback": "index failures preserve local search and enqueue a reindex attempt",
       "fixture": "one searchable item with stable identifier, domain, and text attributes",
+      "forbidden_primary_skills": [],
       "key": "core-spotlight-indexed-entity",
       "keywords": [
         "core spotlight",
@@ -1158,6 +1822,8 @@
         "index",
         "spotlight"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-spotlight-llm-search",
         "app-intents-apple-intelligence"
@@ -1167,9 +1833,16 @@
       "verification": "indexed entity fixture, identifier capture, and reindex fallback"
     },
     {
+      "allowed_primary_skills": [
+        "core-spotlight-llm-search",
+        "foundation-models"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "retrieval returns the expected identifier in the top result set",
       "fallback": "empty or stale results fall back to an ungrounded-answer refusal or in-app search",
       "fixture": "one user query fixture tied to an indexed entity identifier",
+      "forbidden_primary_skills": [],
       "key": "core-spotlight-retrieval",
       "keywords": [
         "retrieval",
@@ -1178,6 +1851,8 @@
         "query",
         "ranking"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-spotlight-llm-search",
         "foundation-models"
@@ -1187,9 +1862,16 @@
       "verification": "retrieval fixture, top-result assertion, and stale-index fallback"
     },
     {
+      "allowed_primary_skills": [
+        "core-spotlight-llm-search",
+        "foundation-models"
+      ],
+      "allowed_secondary_skills": [],
+      "cross_skill_allowed": false,
       "expected": "the answer references the retrieved item and avoids unsupported claims",
       "fallback": "missing grounding evidence returns a no-grounded-answer fallback",
       "fixture": "one prompt that requires a cited indexed item from app-owned content",
+      "forbidden_primary_skills": [],
       "key": "core-spotlight-grounding-fallback",
       "keywords": [
         "grounding",
@@ -1198,6 +1880,8 @@
         "llm",
         "answer"
       ],
+      "repeatable_title": false,
+      "requires_any_term": [],
       "skills": [
         "core-spotlight-llm-search",
         "foundation-models"

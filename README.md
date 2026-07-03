@@ -18,9 +18,9 @@ This project is not affiliated with Apple. It stores public-source metadata, lin
 
 - 19 configured public source roots across Apple DocC, Apple-hosted Python SDK docs, GitHub project pages, and local public-safe WWDC session summaries.
 - 15 skills: Foundation Models, Core AI, Core ML, Python Apple FM SDK, App Intents, Visual Intelligence, Evaluations, AppIntentsTesting, MusicUnderstanding, Apple AI media/vision, Image Playground, Core Spotlight LLM Search, safety/security, performance debugging, and doc refresh.
-- 1,606 generated schema v5 topic rows with source evidence, availability evidence, curated source-backed examples or explicit optional limitations, relationship evidence, and per-row quality status.
+- 1,606 generated schema v6 topic rows with source evidence, availability evidence, curated source-backed examples or explicit optional limitations, relationship evidence, and per-row quality status.
 - 28 WWDC sessions with curated takeaways, APIs/concepts, resource links, public-safe workflows, code-oriented smoke-test distillations where code files exist, owning skill, secondary skill routing, and digest hashes.
-- 1,739 curated examples with curation metadata, specificity terms, and verification focus fields. Final content-quality counters report zero boilerplate examples, repeated example structures, weak fallback summaries, DocC artifact rows, weak WWDC cues, and missing curation metadata rows.
+- 1,737 curated examples with recipe provenance, domain match reason, curation metadata, specificity terms, and verification focus fields. Final content-quality counters report zero boilerplate examples, semantic recipe mismatches, cross-domain recipe leakage, missing recipe provenance, repeated example titles/openings over threshold, weak fallback summaries, DocC artifact rows, weak WWDC cues, and missing curation metadata rows.
 
 ## Layout
 
@@ -54,6 +54,7 @@ export APPLE_WWDC_CORPUS="/path/to/Foundation Models and CoreML"
 .venv/bin/python scripts/apple_doc_pipeline.py --force-refresh all
 .venv/bin/python scripts/apple_doc_pipeline.py validate
 .venv/bin/python -m pytest -q
+PYTHONWARNINGS=error::DeprecationWarning .venv/bin/python -m pytest -q
 PYTHONPATH=. .venv/bin/python tests/test_plugin_contract.py
 .venv/bin/python -m apple_ai_ml_plugin_pipeline --contract-smoke
 .venv/bin/python validate_plugin.py .

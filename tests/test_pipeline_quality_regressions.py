@@ -781,7 +781,7 @@ def test_phase6_topic_rows_include_evidence_for_source_derived_content() -> None
         "https://developer.apple.com/documentation/fakekit",
     )
 
-    assert row["schema_version"] == 5
+    assert row["schema_version"] == 6
     assert {"abstract", "discussion", "topicSections"} <= set(row["summary_evidence"])
     assert row["availability_evidence"]["source_fields"] == ["metadata.platforms"]
     assert row["examples"]
@@ -853,6 +853,60 @@ def test_docc_example_recipe_has_curation_metadata_without_boilerplate() -> None
     assert not any(phrase in json.dumps(example, sort_keys=True) for phrase in banned)
 
 
+def test_wwdc_image_understanding_second_example_stays_in_vision_domain() -> None:
+    from apple_ai_ml_plugin_pipeline.examples import examples_for
+
+    examples = examples_for(
+        "What’s new in image understanding",
+        "https://developer.apple.com/videos/play/wwdc2026/237/",
+        ["vision", "media"],
+        {
+            "source_family": "wwdc",
+            "kind": "wwdc-session",
+            "owning_skill": "apple-ai-media-vision",
+            "secondary_skills": [],
+            "example_language": "swift",
+            "public_safe_code_examples": ["Use a fixture image understanding request with bounded visual input."],
+            "wwdc_summary": (
+                "Fixture image understanding request with bounded visual input; expected image analysis "
+                "returns structured observations or an unavailable fallback."
+            ),
+            "apis_or_symbols": [
+                "Vision",
+                "ImagePlayground",
+                "VisualIntelligence",
+                "FoundationModels",
+                "LanguageModelSession",
+                "SystemLanguageModel",
+                "Tool",
+            ],
+            "concepts": ["vision", "media", "image understanding"],
+            "content_cues": ["image understanding", "visual input", "camera image context"],
+            "resource_links": [
+                {
+                    "kind": "apple-resource",
+                    "url": "https://developer.apple.com/documentation/Vision/segmenting-objects-using-taps-scribbles-or-rectangles",
+                }
+            ],
+        },
+        "apple-ai-media-vision",
+    )
+
+    assert len(examples) == 2
+    body = json.dumps(examples, ensure_ascii=False).lower()
+    assert "music understanding" not in body
+    assert "audio fixture" not in body
+    assert "tempo" not in body
+    assert "beat" not in body
+    assert "loudness" not in body
+    assert {example["domain_match_reason"] for example in examples} <= {
+        "primary-skill",
+        "secondary-skill",
+        "explicit-cross-skill",
+        "manual-curation",
+    }
+
+
 def test_python_sdk_example_recipe_has_curated_metadata_without_script_boilerplate() -> None:
     from apple_ai_ml_plugin_pipeline.examples import examples_for
 
@@ -880,6 +934,22 @@ def test_python_sdk_example_recipe_has_curated_metadata_without_script_boilerpla
     assert "expected" in example["summary"].lower()
     assert "fallback" in example["summary"].lower() or "failure" in example["summary"].lower()
     assert "streaming" in example["verification_focus"].lower()
+
+
+def test_quality_gate_signature_validation_is_deprecation_warning_clean() -> None:
+    import warnings
+
+    from apple_ai_ml_plugin_pipeline.quality_gates import invalid_symbol_signature_count
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", DeprecationWarning)
+        assert invalid_symbol_signature_count(
+            {
+                "source_family": "apple-docc",
+                "symbols": ["FakeSession"],
+                "api_signatures": ["struct FakeSession { init(configuration:) }"],
+            }
+        ) == 0
 
 
 def test_examples_for_returns_empty_when_no_source_backed_recipe_matches() -> None:

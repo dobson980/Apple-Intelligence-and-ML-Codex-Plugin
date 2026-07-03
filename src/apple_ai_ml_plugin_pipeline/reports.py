@@ -10,6 +10,7 @@ from . import pipeline_state as state
 from . import quality_gates
 from .availability import availability_details
 from .examples import generic_wwdc_example_count, is_template_example, optional_no_example_limitation, row_requires_example
+from .final_review import write_final_review_report
 from .io_utils import active_seeds_document, now_iso, read_json, sha256_text, source_root_key, write_json, write_text
 from .normalization import refresh_row_hashes, row_crawl_endpoints
 from .relationships import real_relationship_count
@@ -630,6 +631,7 @@ def write_source_quality_report(rows: list[dict[str, Any]], crawl_result: dict[s
         "- Generated fact surfaces contain URLs, hashes, counts, ownership, availability notes, and original summaries only.",
     ]
     write_text(state.REPO_ROOT / "generated" / "source-quality-report.md", "\n".join(lines))
+    write_final_review_report(rows, coverage, audit, wwdc, final_content_counters, overall_status)
 
 
 def quality_scorecard_table(rows: list[dict[str, Any]], wwdc: dict[str, Any]) -> list[str]:

@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 import re
 import urllib.parse
-from collections import Counter
+from collections import Counter, defaultdict
 from typing import Any
 
 from .source_normalization import is_valid_python_signature, is_valid_python_symbol
@@ -99,6 +99,47 @@ FINAL_GENERATED_CONTENT_COUNTER_LABELS = (
     "DocC artifact row count",
     "Weak WWDC cue count",
     "Rows missing required curation metadata count",
+    "Semantic recipe mismatch count",
+    "Cross-domain recipe leakage count",
+    "Invalid cross-skill example count",
+    "Missing recipe provenance count",
+    "Repeated example title over threshold count",
+    "Repeated example opening over threshold count",
+)
+DOMAIN_MATCH_REASONS = {"primary-skill", "secondary-skill", "explicit-cross-skill", "manual-curation"}
+RECIPE_PROVENANCE_FIELDS = (
+    "recipe_key",
+    "recipe_skills",
+    "recipe_source_families",
+    "domain_match_reason",
+)
+MUSIC_LEAKAGE_TERMS = (
+    "music understanding",
+    "audio fixture",
+    "tempo",
+    "beat",
+    "loudness",
+    "decode fallback",
+    "audio provider",
+)
+VISUAL_CONTEXT_TERMS = (
+    "visual intelligence",
+    "visualintelligence",
+    "image understanding",
+    "camera",
+    "image context",
+    "visual query",
+)
+APP_INTENTS_CONTEXT_TERMS = (
+    "appintent",
+    "app intent",
+    "appentity",
+    "app entity",
+    "appshortcut",
+    "app shortcut",
+    "intentvaluequery",
+    "shortcuts",
+    "siri",
 )
 LIMITATION_REASONS = {
     "article-without-per-topic-availability",
@@ -154,6 +195,86 @@ def _example_rows(rows: Any) -> list[tuple[dict[str, Any], dict[str, Any]]]:
     return examples
 
 
+def _recipe_index() -> dict[str, dict[str, Any]]:
+    try:
+        from . import pipeline_state as state
+
+        data = json.loads((state.REPO_ROOT / "sources" / "example-recipes.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {
+        str(recipe.get("key")): recipe
+        for recipe in data.get("recipes", [])
+        if isinstance(recipe, dict) and isinstance(recipe.get("key"), str)
+    }
+
+
+def _string_list(value: Any) -> list[str]:
+    return [str(item) for item in value if isinstance(item, str) and item.strip()] if isinstance(value, list) else []
+
+
+def _normalized_blob(value: Any) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", json.dumps(value, sort_keys=True, ensure_ascii=False).lower())
+
+
+def _contains_any(blob: str, terms: tuple[str, ...] | list[str]) -> bool:
+    normalized_blob = _compact_lower(blob)
+    spaced_blob = re.sub(r"[^a-z0-9]+", " ", normalized_blob)
+    for term in terms:
+        lowered = str(term).lower()
+        normalized = re.sub(r"[^a-z0-9]+", " ", lowered).strip()
+        if lowered in normalized_blob or (normalized and normalized in spaced_blob):
+            return True
+    return False
+
+
+def _row_domain_blob(row: dict[str, Any]) -> str:
+    context = {
+        "canonical_id": row.get("canonical_id"),
+        "title": row.get("title"),
+        "summary": row.get("summary"),
+        "primary_skill": row.get("primary_skill"),
+        "secondary_skills": row.get("secondary_skills", []),
+        "source_family": row.get("source_family"),
+        "tags": row.get("tags", []),
+        "symbols": row.get("symbols", []),
+        "api_signatures": row.get("api_signatures", []),
+        "relationships": row.get("relationships", {}),
+        "source_metadata": row.get("source_metadata", {}),
+    }
+    return _normalized_blob(context)
+
+
+def _recipe_domain_reason(recipe: dict[str, Any], row: dict[str, Any]) -> str | None:
+    primary = str(row.get("primary_skill") or "")
+    secondary = set(_string_list(row.get("secondary_skills", [])))
+    family = str(row.get("source_family") or "")
+    source_families = _string_list(recipe.get("source_families", []))
+    if source_families and family not in source_families:
+        return None
+    if primary in set(_string_list(recipe.get("forbidden_primary_skills", []))):
+        return None
+    if primary in set(_string_list(recipe.get("allowed_primary_skills", []))):
+        return "primary-skill"
+    allowed_secondary = set(_string_list(recipe.get("allowed_secondary_skills", [])))
+    if allowed_secondary and secondary.intersection(allowed_secondary):
+        return "secondary-skill"
+    if recipe.get("cross_skill_allowed") is True:
+        required_terms = _string_list(recipe.get("requires_any_term", []))
+        if required_terms and _contains_any(_row_domain_blob(row), required_terms):
+            return "explicit-cross-skill"
+    return None
+
+
+def _manual_curation_note(row: dict[str, Any]) -> bool:
+    metadata = row.get("source_metadata", {})
+    return bool(
+        row.get("example_curation_note")
+        or row.get("curation_note")
+        or (isinstance(metadata, dict) and metadata.get("example_curation_note"))
+    )
+
+
 def _compact_lower(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip().lower()
 
@@ -198,7 +319,7 @@ def is_valid_non_python_signature(signature: str) -> bool:
     for prefix in ("actor ", "associatedtype ", "case ", "class ", "enum ", "macro ", "operator ", "protocol ", "struct ", "typealias "):
         if cleaned.startswith(prefix):
             rest = cleaned.removeprefix(prefix).strip()
-            name = re.split(r"[\s(:<]", rest, 1)[0]
+            name = re.split(r"[\s(:<]", rest, maxsplit=1)[0]
             return is_valid_non_python_symbol(name)
     return False
 
@@ -249,6 +370,150 @@ def repeated_example_structure_count(rows: Any, *, threshold: int = 20) -> int:
         if (structure := normalized_example_structure(row, example))
     )
     return sum(count for count in structures.values() if count >= threshold)
+
+
+def _normalized_first_two_sentences(summary: str) -> str:
+    text = re.sub(r"https?://\S+", " <url> ", str(summary))
+    text = re.sub(r"\b(?:documentation|videos|row)-[a-z0-9-]+\b", " <row> ", text, flags=re.IGNORECASE)
+    sentences = re.split(r"(?<=[.!?])\s+", text)
+    opening = " ".join(sentences[:2])
+    words = re.findall(r"`[^`]+`|<[^>]+>|[a-z0-9_.:()]+", _compact_lower(opening))
+    return " ".join(words[:40])
+
+
+def repeated_example_title_over_threshold_count(
+    rows: Any,
+    *,
+    threshold: int = 50,
+    recipe_index: dict[str, dict[str, Any]] | None = None,
+) -> int:
+    recipes = recipe_index if recipe_index is not None else _recipe_index()
+    titles: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for _row, example in _example_rows(rows):
+        title = str(example.get("title") or "").strip()
+        if title:
+            titles[title].append(example)
+    count = 0
+    for examples in titles.values():
+        if len(examples) <= threshold:
+            continue
+        if all(recipes.get(str(example.get("recipe_key")), {}).get("repeatable_title") is True for example in examples):
+            continue
+        count += 1
+    return count
+
+
+def repeated_example_opening_over_threshold_count(rows: Any, *, threshold: int = 50) -> int:
+    openings = Counter(
+        opening
+        for _row, example in _example_rows(rows)
+        if (opening := _normalized_first_two_sentences(str(example.get("summary", ""))))
+    )
+    return sum(1 for count in openings.values() if count > threshold)
+
+
+def missing_recipe_provenance_count(rows: Any, *, recipe_index: dict[str, dict[str, Any]] | None = None) -> int:
+    recipes = recipe_index if recipe_index is not None else _recipe_index()
+    count = 0
+    for _row, example in _example_rows(rows):
+        if any(field not in example for field in RECIPE_PROVENANCE_FIELDS):
+            count += 1
+            continue
+        if example.get("recipe_key") not in recipes:
+            count += 1
+    return count
+
+
+def semantic_recipe_mismatch_count(rows: Any, *, recipe_index: dict[str, dict[str, Any]] | None = None) -> int:
+    recipes = recipe_index if recipe_index is not None else _recipe_index()
+    count = 0
+    for row, example in _example_rows(rows):
+        recipe = recipes.get(str(example.get("recipe_key") or ""))
+        if not recipe:
+            count += 1
+            continue
+        if example.get("recipe_skills") != _string_list(recipe.get("skills", [])):
+            count += 1
+            continue
+        if example.get("recipe_source_families") != _string_list(recipe.get("source_families", [])):
+            count += 1
+            continue
+        reason = example.get("domain_match_reason")
+        if reason not in DOMAIN_MATCH_REASONS:
+            count += 1
+            continue
+        expected_reason = _recipe_domain_reason(recipe, row)
+        if reason == "manual-curation":
+            if not _manual_curation_note(row):
+                count += 1
+            continue
+        if reason != expected_reason:
+            count += 1
+    return count
+
+
+def invalid_cross_skill_example_count(rows: Any, *, recipe_index: dict[str, dict[str, Any]] | None = None) -> int:
+    recipes = recipe_index if recipe_index is not None else _recipe_index()
+    count = 0
+    for row, example in _example_rows(rows):
+        recipe = recipes.get(str(example.get("recipe_key") or ""))
+        if not recipe:
+            continue
+        expected_reason = _recipe_domain_reason(recipe, row)
+        actual_reason = example.get("domain_match_reason")
+        if actual_reason in {"explicit-cross-skill", "manual-curation"} and actual_reason != expected_reason:
+            count += 1
+        elif expected_reason is None and actual_reason != "manual-curation":
+            count += 1
+    return count
+
+
+def _row_has_music_skill(row: dict[str, Any]) -> bool:
+    return row.get("primary_skill") == "music-understanding" or "music-understanding" in set(row.get("secondary_skills", []))
+
+
+def _row_has_app_intents_skill(row: dict[str, Any]) -> bool:
+    skills = {str(row.get("primary_skill")), *{str(item) for item in row.get("secondary_skills", [])}}
+    return bool(skills.intersection({"app-intents-apple-intelligence", "app-intents-testing"}))
+
+
+def cross_domain_recipe_leakage_count(rows: Any, *, recipe_index: dict[str, dict[str, Any]] | None = None) -> int:
+    recipes = recipe_index if recipe_index is not None else _recipe_index()
+    count = 0
+    for row, example in _example_rows(rows):
+        recipe_key = str(example.get("recipe_key") or "")
+        recipe = recipes.get(recipe_key, {})
+        body = json.dumps(example, sort_keys=True, ensure_ascii=False).lower()
+        row_blob = _row_domain_blob(row)
+        primary = str(row.get("primary_skill") or "")
+        reason = str(example.get("domain_match_reason") or "")
+        music_terms_present = any(term in body for term in MUSIC_LEAKAGE_TERMS)
+
+        if not _row_has_music_skill(row) and (
+            recipe_key.startswith("music-understanding")
+            or "music-understanding" in set(_string_list(recipe.get("skills", [])))
+            or music_terms_present
+        ):
+            count += 1
+            continue
+
+        if (
+            "visual-intelligence" in set(_string_list(recipe.get("skills", [])))
+            and primary == "apple-ai-safety-security"
+            and reason != "primary-skill"
+            and not _contains_any(row_blob, VISUAL_CONTEXT_TERMS)
+        ):
+            count += 1
+            continue
+
+        if (
+            recipe_key.startswith("app-intents")
+            and primary == "visual-intelligence"
+            and not _row_has_app_intents_skill(row)
+            and not _contains_any(row_blob, APP_INTENTS_CONTEXT_TERMS)
+        ):
+            count += 1
+    return count
 
 
 def weak_fallback_summary_count(rows: Any) -> int:
@@ -349,6 +614,7 @@ def missing_example_curation_metadata_count(rows: Any) -> int:
 
 
 def final_generated_content_counters(rows: Any, wwdc: Any | None = None) -> dict[str, int]:
+    recipes = _recipe_index()
     return {
         "Boilerplate example count": boilerplate_example_count(rows),
         "Repeated example structure count": repeated_example_structure_count(rows),
@@ -356,6 +622,12 @@ def final_generated_content_counters(rows: Any, wwdc: Any | None = None) -> dict
         "DocC artifact row count": docc_artifact_row_count(rows),
         "Weak WWDC cue count": weak_wwdc_cue_count(wwdc),
         "Rows missing required curation metadata count": missing_example_curation_metadata_count(rows),
+        "Semantic recipe mismatch count": semantic_recipe_mismatch_count(rows, recipe_index=recipes),
+        "Cross-domain recipe leakage count": cross_domain_recipe_leakage_count(rows, recipe_index=recipes),
+        "Invalid cross-skill example count": invalid_cross_skill_example_count(rows, recipe_index=recipes),
+        "Missing recipe provenance count": missing_recipe_provenance_count(rows, recipe_index=recipes),
+        "Repeated example title over threshold count": repeated_example_title_over_threshold_count(rows, recipe_index=recipes),
+        "Repeated example opening over threshold count": repeated_example_opening_over_threshold_count(rows),
     }
 
 

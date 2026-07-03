@@ -106,6 +106,13 @@ OPENING_PATTERNS = (
     "Route the first `{title}` pass through {term}.",
 )
 
+DOMAIN_MATCH_REASONS = {
+    "primary-skill",
+    "secondary-skill",
+    "explicit-cross-skill",
+    "manual-curation",
+}
+
 
 def _normalized_text(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
@@ -339,21 +346,74 @@ def _keyword_matches(blob: str, keyword: str) -> bool:
     return lowered in blob or bool(normalized and normalized in blob)
 
 
-def _recipe_score(recipe: dict[str, Any], owner: str, family: str, tags: list[str], blob: str) -> int:
+def _list_field(recipe: dict[str, Any], field: str) -> list[str]:
+    value = recipe.get(field)
+    return [str(item) for item in value if isinstance(item, str) and item.strip()] if isinstance(value, list) else []
+
+
+def recipe_domain_match_reason(
+    recipe: dict[str, Any],
+    *,
+    primary_skill: str,
+    secondary_skills: list[str],
+    family: str,
+    blob: str,
+) -> str | None:
     source_families = recipe.get("source_families") or []
     if source_families and family not in source_families:
-        return 0
-    matches = [keyword for keyword in recipe["keywords"] if _keyword_matches(blob, keyword)]
+        return None
+    if primary_skill in set(_list_field(recipe, "forbidden_primary_skills")):
+        return None
+
+    allowed_primary = set(_list_field(recipe, "allowed_primary_skills"))
+    if primary_skill in allowed_primary:
+        return "primary-skill"
+
+    allowed_secondary = set(_list_field(recipe, "allowed_secondary_skills"))
+    if allowed_secondary and allowed_secondary.intersection(set(secondary_skills)):
+        return "secondary-skill"
+
+    if recipe.get("cross_skill_allowed") is True:
+        required_terms = _list_field(recipe, "requires_any_term")
+        if required_terms and any(_keyword_matches(blob, term) for term in required_terms):
+            return "explicit-cross-skill"
+    return None
+
+
+def _recipe_score(
+    recipe: dict[str, Any],
+    owner: str,
+    secondary_skills: list[str],
+    family: str,
+    tags: list[str],
+    blob: str,
+) -> tuple[int, str]:
+    reason = recipe_domain_match_reason(
+        recipe,
+        primary_skill=owner,
+        secondary_skills=secondary_skills,
+        family=family,
+        blob=blob,
+    )
+    if not reason:
+        return 0, ""
+
+    matches = [keyword for keyword in recipe.get("keywords", []) if _keyword_matches(blob, str(keyword))]
     if not matches:
-        return 0
+        return 0, ""
     score = len(matches) * 3
-    if owner in recipe["skills"]:
+    if reason == "primary-skill":
         score += 10
-    if any(skill in tags for skill in recipe["skills"]):
+    elif reason == "secondary-skill":
+        score += 6
+    elif reason == "explicit-cross-skill":
+        score += 2
+    if any(skill in tags for skill in recipe.get("skills", [])):
         score += 3
+    source_families = recipe.get("source_families") or []
     if family in source_families:
         score += 5
-    return score
+    return score, reason
 
 
 def matching_recipes(
@@ -365,13 +425,18 @@ def matching_recipes(
     family: str,
 ) -> list[dict[str, Any]]:
     blob = _context_blob(title, tags, source_bits, relationships, family)
+    secondary_skills = [
+        str(item)
+        for item in source_bits.get("secondary_skills", [])
+        if isinstance(item, str) and item != owner
+    ]
     scored = [
-        (_recipe_score(recipe, owner, family, tags, blob), index, recipe)
+        (*_recipe_score(recipe, owner, secondary_skills, family, tags, blob), index, recipe)
         for index, recipe in enumerate(FRAMEWORK_RECIPES)
     ]
     return [
-        recipe
-        for score, _index, recipe in sorted(scored, key=lambda item: (-item[0], item[1]))
+        {**recipe, "_domain_match_reason": reason}
+        for score, reason, _index, recipe in sorted(scored, key=lambda item: (-item[0], item[2]))
         if score > 0
     ]
 
@@ -442,6 +507,27 @@ def _summary_for_recipe(recipe: dict[str, Any], title: str, specificity_terms: l
     )
 
 
+def _title_context(title: str, specificity_terms: list[str]) -> str:
+    candidates = [title, *specificity_terms]
+    for candidate in candidates:
+        cleaned = compact_text(str(candidate)).strip("` ")
+        if not cleaned:
+            continue
+        normalized = _normalized_text(cleaned)
+        if normalized in {"source backed fixture", "public safe wwdc index", "session digest"}:
+            continue
+        return cleaned[:72].rstrip()
+    return title[:72].rstrip()
+
+
+def _title_for_recipe(recipe: dict[str, Any], row_title: str, specificity_terms: list[str], title_prefix: str) -> str:
+    base = compact_text(f"{title_prefix}{recipe['title']}")
+    context = _title_context(row_title, specificity_terms)
+    if context and _normalized_text(context) not in _normalized_text(base):
+        return compact_text(f"{base} for {context}")
+    return base
+
+
 def example_record(
     *,
     title: str,
@@ -453,6 +539,10 @@ def example_record(
     curation_level: str,
     specificity_terms: list[str],
     verification_focus: str,
+    recipe_key: str,
+    recipe_skills: list[str],
+    recipe_source_families: list[str],
+    domain_match_reason: str,
 ) -> dict[str, Any]:
     return {
         "title": compact_text(title),
@@ -464,6 +554,10 @@ def example_record(
         "curation_level": curation_level,
         "specificity_terms": specificity_terms[:8],
         "verification_focus": compact_text(verification_focus),
+        "recipe_key": recipe_key,
+        "recipe_skills": recipe_skills,
+        "recipe_source_families": recipe_source_families,
+        "domain_match_reason": domain_match_reason,
         "public_safe": True,
     }
 
@@ -481,7 +575,7 @@ def _record_for_recipe(
     title_prefix: str = "",
 ) -> dict[str, Any]:
     return example_record(
-        title=f"{title_prefix}{recipe['title']}",
+        title=_title_for_recipe(recipe, title, specificity_terms, title_prefix),
         summary=_summary_for_recipe(recipe, title, specificity_terms),
         source_url=source_url,
         derived_from=derived_from,
@@ -490,6 +584,10 @@ def _record_for_recipe(
         curation_level=curation_level,
         specificity_terms=specificity_terms,
         verification_focus=recipe["verification"],
+        recipe_key=str(recipe["key"]),
+        recipe_skills=_list_field(recipe, "skills"),
+        recipe_source_families=_list_field(recipe, "source_families"),
+        domain_match_reason=str(recipe.get("_domain_match_reason") or "manual-curation"),
     )
 
 
@@ -541,38 +639,56 @@ def examples_for(
         )
     ]
     if family == "wwdc" and _wwdc_code_example_needed(source_bits):
-        code_recipe = recipes[1] if len(recipes) > 1 else recipes[0]
-        output.append(
-            _record_for_recipe(
-                code_recipe,
-                title=title,
-                source_url=source_url,
-                derived_from="wwdc-public-safe-distillation",
-                example_kind="api-smoke-test",
-                owning_skill=owner,
-                curation_level=curation_level,
-                specificity_terms=specificity_terms,
-                title_prefix="Smoke-test: ",
+        code_recipe = next(
+            (
+                recipe
+                for recipe in recipes[1:]
+                if recipe.get("key") != recipes[0].get("key")
             )
+            ,
+            None,
         )
+        if code_recipe:
+            output.append(
+                _record_for_recipe(
+                    code_recipe,
+                    title=title,
+                    source_url=source_url,
+                    derived_from="wwdc-public-safe-distillation",
+                    example_kind="api-smoke-test",
+                    owning_skill=owner,
+                    curation_level=curation_level,
+                    specificity_terms=specificity_terms,
+                    title_prefix="Smoke-test: ",
+                )
+            )
     if family == "python-apple-fm-sdk" and any(
         _keyword_matches(_context_blob(title, tags, source_bits, relationships, family), keyword)
         for keyword in ("evaluation", "guided", "streaming")
     ):
-        playbook_recipe = recipes[1] if len(recipes) > 1 else recipes[0]
-        output.append(
-            _record_for_recipe(
-                playbook_recipe,
-                title=title,
-                source_url=source_url,
-                derived_from="reviewed-python-sdk-playbook",
-                example_kind="playbook-pattern",
-                owning_skill=owner,
-                curation_level=curation_level,
-                specificity_terms=specificity_terms,
-                title_prefix="Fixture: ",
+        playbook_recipe = next(
+            (
+                recipe
+                for recipe in recipes[1:]
+                if recipe.get("key") != recipes[0].get("key")
             )
+            ,
+            None,
         )
+        if playbook_recipe:
+            output.append(
+                _record_for_recipe(
+                    playbook_recipe,
+                    title=title,
+                    source_url=source_url,
+                    derived_from="reviewed-python-sdk-playbook",
+                    example_kind="playbook-pattern",
+                    owning_skill=owner,
+                    curation_level=curation_level,
+                    specificity_terms=specificity_terms,
+                    title_prefix="Fixture: ",
+                )
+            )
     return output[:2]
 
 
