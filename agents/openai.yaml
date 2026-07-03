@@ -1,3 +1,4 @@
+# This project is not affiliated with Apple.
 interface:
   display_name: "Apple Intelligence ML"
   short_description: "Apple AI and ML implementation workflows"

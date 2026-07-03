@@ -2,10 +2,10 @@
   "discovered_root_count": 19,
   "error_roots": [],
   "expected_root_count": 19,
-  "generated_at": "2026-07-02T03:53:44Z",
+  "generated_at": "2026-07-03T03:57:48Z",
   "known_limitations": [],
   "missing_roots": [],
-  "parsed_topic_count": 1596,
+  "parsed_topic_count": 1607,
   "partial_roots": [],
   "source_roots": [
     {
@@ -28,7 +28,7 @@
       "expected": 1,
       "missing": false,
       "parsed": 54,
-      "parsed_topic_rows": 349,
+      "parsed_topic_rows": 345,
       "partial": false,
       "skills": [
         "foundation-models",
@@ -59,7 +59,7 @@
       "expected": 1,
       "missing": false,
       "parsed": 18,
-      "parsed_topic_rows": 132,
+      "parsed_topic_rows": 130,
       "partial": false,
       "skills": [
         "core-ai",
@@ -121,7 +121,7 @@
       "expected": 1,
       "missing": false,
       "parsed": 21,
-      "parsed_topic_rows": 259,
+      "parsed_topic_rows": 256,
       "partial": false,
       "skills": [
         "app-intents-apple-intelligence",
@@ -136,7 +136,7 @@
       "expected": 1,
       "missing": false,
       "parsed": 30,
-      "parsed_topic_rows": 173,
+      "parsed_topic_rows": 172,
       "partial": false,
       "skills": [
         "evaluations"
@@ -150,7 +150,7 @@
       "expected": 1,
       "missing": false,
       "parsed": 15,
-      "parsed_topic_rows": 87,
+      "parsed_topic_rows": 85,
       "partial": false,
       "skills": [
         "app-intents-testing",
@@ -165,7 +165,7 @@
       "expected": 1,
       "missing": false,
       "parsed": 16,
-      "parsed_topic_rows": 66,
+      "parsed_topic_rows": 65,
       "partial": false,
       "skills": [
         "music-understanding",
@@ -195,7 +195,7 @@
       "expected": 1,
       "missing": false,
       "parsed": 1,
-      "parsed_topic_rows": 2,
+      "parsed_topic_rows": 1,
       "partial": false,
       "skills": [
         "core-spotlight-llm-search",

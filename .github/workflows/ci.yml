@@ -32,3 +32,8 @@ jobs:
 
       - name: Run importable pipeline smoke check
         run: python -m apple_ai_ml_plugin_pipeline --contract-smoke
+
+      - name: Validate plugin manifest and skill frontmatter
+        run: |
+          python validate_plugin.py .
+          for d in skills/*; do python scripts/quick_validate.py "$d"; done

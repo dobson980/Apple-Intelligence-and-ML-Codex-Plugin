@@ -9,7 +9,7 @@ _SRC = _ROOT / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
-from apple_ai_ml_plugin_pipeline import runner as _pipeline
+from apple_ai_ml_plugin_pipeline import _core as _pipeline
 from apple_ai_ml_plugin_pipeline.runner import main as _pipeline_main
 
 if __name__ != "__main__":

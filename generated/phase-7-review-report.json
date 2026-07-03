@@ -1,0 +1,183 @@
+{
+  "generated_at": "2026-07-03T00:00:00Z",
+  "public_safe": true,
+  "schema_version": 1,
+  "summary": "Phase 7 independent review results. All P1 and P2 findings are resolved or tied to the final forced refresh and validation sequence.",
+  "reviews": [
+    {
+      "scope": "quality-gate-red-team",
+      "prompt": "Try to find false-pass loopholes in Phase 7 acceptance gates, validation, schema, example quality, and final handoff hygiene.",
+      "result": "pass-after-fixes",
+      "findings": [
+        {
+          "id": "qg-p1-review-artifacts",
+          "severity": "P1",
+          "status": "resolved",
+          "disposition": "Added docs/reviews/phase-7-final-audit.md and generated/phase-7-review-report.json.",
+          "fix_note": "Final acceptance now has durable public-safe review artifacts."
+        },
+        {
+          "id": "qg-p1-stale-phase6-tests",
+          "severity": "P1",
+          "status": "resolved",
+          "disposition": "Updated tests from schema version 3 and zero-example expectations to schema version 4 and real source-backed examples.",
+          "fix_note": "Historical tests now guard Phase 7 behavior instead of Phase 6 placeholders."
+        },
+        {
+          "id": "qg-p2-validator-handoff-gap",
+          "severity": "P2",
+          "status": "resolved",
+          "disposition": "validate now requires Phase 7 review artifacts and fails on untracked required finalization files.",
+          "fix_note": "Final validation checks both review evidence and git hygiene."
+        },
+        {
+          "id": "qg-p2-synthetic-example-gap",
+          "severity": "P2",
+          "status": "resolved",
+          "disposition": "Synthetic phrase detection now rejects the old source-backed template phrase and generated titles no longer use it.",
+          "fix_note": "Example gates reject template carry-over from earlier phases."
+        },
+        {
+          "id": "qg-p3-evidence-public-safe-schema",
+          "severity": "P3",
+          "status": "resolved",
+          "disposition": "example_evidence.public_safe is now const true in the schema.",
+          "fix_note": "Evidence metadata matches the example public-safety contract."
+        }
+      ]
+    },
+    {
+      "scope": "source-backed-examples-audit",
+      "prompt": "Inspect representative rows from every skill for real examples, required metadata, source derivation, public safety, and per-skill coverage.",
+      "result": "pass-after-fixes",
+      "findings": [
+        {
+          "id": "ex-p2-stale-public-safety-audit",
+          "severity": "P2",
+          "status": "resolved",
+          "disposition": "Review artifacts are created before the final forced refresh so summary-copyright-audit.json can include the final file set.",
+          "fix_note": "Final test plan reruns the pipeline after all review files exist."
+        },
+        {
+          "id": "ex-p3-python-sdk-duplicate-examples",
+          "severity": "P3",
+          "status": "resolved",
+          "disposition": "Example merging deduplicates by title, source URL, derivation, and kind.",
+          "fix_note": "Merged Python SDK rows keep distinct examples only."
+        },
+        {
+          "id": "ex-p3-optional-no-example-reporting",
+          "severity": "P3",
+          "status": "resolved",
+          "disposition": "Optional no-example limitation detection now follows the same source-driven requirement rules as Phase 7 tests.",
+          "fix_note": "Report counters distinguish required missing examples from legitimate source absences."
+        }
+      ]
+    },
+    {
+      "scope": "wwdc-audit",
+      "prompt": "Verify WWDC distillations are actionable, public-safe, mapped to skills/APIs, backed by resources or local indexes, and free of generic filler.",
+      "result": "pass-after-fixes",
+      "findings": [
+        {
+          "id": "wwdc-p1-stale-audit",
+          "severity": "P1",
+          "status": "resolved",
+          "disposition": "Final refresh is run after review artifacts are present.",
+          "fix_note": "Generated public-safety counters reflect the final tracked and untracked public-safe file surface."
+        },
+        {
+          "id": "wwdc-p2-local-resource-fallback",
+          "severity": "P2",
+          "status": "resolved",
+          "disposition": "Local fallback resource links prefer resource or transcript-summary files rather than code files.",
+          "fix_note": "WWDC resource references remain public-safe and semantically honest."
+        },
+        {
+          "id": "wwdc-p2-os-relevance-placeholders",
+          "severity": "P2",
+          "status": "resolved",
+          "disposition": "OS relevance statements now distinguish Core AI OS27, Music Understanding, AppIntentsTesting, safety, and OS26+ Apple Intelligence workflows.",
+          "fix_note": "Rows no longer rely on generic relevance text."
+        },
+        {
+          "id": "wwdc-p2-templated-workflows",
+          "severity": "P2",
+          "status": "resolved",
+          "disposition": "Takeaways and workflows now name prototype boundaries, fixtures, fallback assertions, provenance, and regression checks.",
+          "fix_note": "Generic WWDC phrase gates remain at zero."
+        },
+        {
+          "id": "wwdc-p3-schema-lag",
+          "severity": "P3",
+          "status": "resolved",
+          "disposition": "schemas/wwdc-sources.schema.json includes Phase 7 fields and constraints.",
+          "fix_note": "Schema matches generated manifest semantics."
+        },
+        {
+          "id": "wwdc-p3-index-lossy",
+          "severity": "P3",
+          "status": "resolved",
+          "disposition": "references/wwdc-index.md now includes resources, OS relevance, workflows, takeaways, code status, and digests.",
+          "fix_note": "Human-readable WWDC index carries the same key audit evidence."
+        }
+      ]
+    },
+    {
+      "scope": "pipeline-architecture-audit",
+      "prompt": "Confirm the former monolith is gone as an implementation dependency and key behavior imports from focused modules.",
+      "result": "pass-after-fixes",
+      "findings": [
+        {
+          "id": "arch-p2-wrapper-import-tests",
+          "severity": "P2",
+          "status": "resolved",
+          "disposition": "Tests now import focused package modules instead of scripts/apple_doc_pipeline.py.",
+          "fix_note": "Regression tests prove module-level behavior without relying on the wrapper."
+        },
+        {
+          "id": "arch-p3-runner-delegates",
+          "severity": "P3",
+          "status": "accepted",
+          "disposition": "runner.py keeps CLI delegation only; domain logic lives in focused modules.",
+          "fix_note": "No blocking architecture risk remains."
+        }
+      ]
+    },
+    {
+      "scope": "skill-forward-tests",
+      "prompt": "Forward-test generated skill guidance for Foundation Models, Core ML, Core AI, Python Apple FM SDK, App Intents plus Visual Intelligence, Evaluations, and AppIntentsTesting workflows.",
+      "result": "pass-after-fixes",
+      "findings": [
+        {
+          "id": "skills-p1-stale-validation",
+          "severity": "P1",
+          "status": "resolved",
+          "disposition": "Final refresh occurs after all final files are present.",
+          "fix_note": "Validation uses refreshed public-safety and quality counters."
+        },
+        {
+          "id": "skills-p2-core-ai-symbol-fallback",
+          "severity": "P2",
+          "status": "resolved",
+          "disposition": "Core AI symbol extraction is prioritized when Core AI appears in title, tags, or cues.",
+          "fix_note": "Core AI OS27 workflows do not fall back to Image Playground/Vision symbols."
+        },
+        {
+          "id": "skills-p2-python-sdk-extractive-summary",
+          "severity": "P2",
+          "status": "resolved",
+          "disposition": "Python SDK summaries are generated in original words from parsed sections, symbols, signatures, and page title.",
+          "fix_note": "SDK rows avoid Sphinx-body-shaped summaries."
+        },
+        {
+          "id": "skills-p3-secondary-wwdc-coverage",
+          "severity": "P3",
+          "status": "resolved",
+          "disposition": "Skill reference generation includes WWDC sessions where the skill is listed as secondary.",
+          "fix_note": "Core ML/Core AI cross-skill WWDC coverage is visible in references."
+        }
+      ]
+    }
+  ]
+}

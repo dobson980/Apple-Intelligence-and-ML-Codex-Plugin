@@ -4,7 +4,8 @@ This reference is generated from public metadata, source links, hashes, and orig
 
 ## Source Families
 
-- `apple-docc`: 3 assigned topics
+- `apple-docc`: 2 assigned topics
+- `wwdc`: 1 assigned topics
 
 ## Implementation Playbook
 
@@ -75,13 +76,13 @@ Log query class, source, counts, latency, and fallback reason without storing ra
 
 - Full topic index: `generated/apple-ai-ml-topic-index.jsonl`; full availability surface: `generated/apple-ai-ml-availability.jsonl`.
 
-- [Spotlight search tool](https://developer.apple.com/documentation/corespotlight/spotlight-search-tool) - Spotlight search tool: collectionGroup metadata for Core Spotlight LLM Search; tags core-spotlight, llm-grounding. Availability: Availability absent in metadata. Hash: `6cacf5c0c131`.
-- [Making your indexed content available to Foundation Models](https://developer.apple.com/documentation/corespotlight/making-your-indexed-content-available-to-foundation-models) - Making your indexed content available to Foundation M...: article metadata for Core Spotlight LLM Search; tags core-spotlight, indexed-content. Availability: Availability absent in metadata. Hash: `e558b36d75fd`.
-- [LLM search using Core Spotlight](https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool) - Content-derived cues for LLM search using Core Spotlight: ask model foundation models; let response try await; what some nice hikes; set spotlightsearchtool; import corespotlight. Use LLM search using Core Spotlight to plan core-spotlight, search work around ask model foundation models, let response try await. Availability: Availability absent in metadata. Hash: `e60fb2a7ffaf`.
+- [Spotlight search tool](https://developer.apple.com/documentation/corespotlight/spotlight-search-tool) - Spotlight search tool: Make your app’s indexed content available to the system’s Foundation models as additional context to use when answering prompts. Source sections include Essentials, Tool configuration, Data sources. Availability: No Apple-published per-topic availability was found in captured DocC metadata, prose availability text, or source-root inherited metadata during this refresh. Limitation evidence: `article-without-per-topic-availability`. Hash: `860573381a9f12dd4b64d5ae6ec8c2b28ee5e63d67c7b141730f1578e6ae09e3`.
+- [Making your indexed content available to Foundation Models](https://developer.apple.com/documentation/corespotlight/making-your-indexed-content-available-to-foundation-models) - Making your indexed content available to Foundation Models: Make the content you index for Spotlight available to Foundation models to help generate responses to prompts. Availability: No Apple-published per-topic availability was found in captured DocC metadata, prose availability text, or source-root inherited metadata during this refresh. Limitation evidence: `article-without-per-topic-availability`. Hash: `1c412a1cc394033564f5489922fdf7c297ada0aa47cfb974a160192c0644de75`.
+- [LLM search using Core Spotlight](https://developer.apple.com/videos/play/wwdc2026/246/) - LLM search using Core Spotlight: public-safe WWDC cues include ask model foundation models; response await session; tool ready search app; tool spotlightsearchtool; search file paths app. Availability: No Apple-published per-topic availability was found in captured DocC metadata, prose availability text, or source-root inherited metadata during this refresh. Limitation evidence: `no-platform-table-in-docc`. Hash: `e8d59816109001624525a6d4a94a0ee7ea1879c1f59886456ecc04bdb97f0856`.
 
 ## WWDC Corpus Notes
 
-- [LLM search using Core Spotlight](https://developer.apple.com/documentation/CoreSpotlight/Spotlight-search-tool) - Content-derived cues for LLM search using Core Spotlight: ask model foundation models; let response try await; what some nice hikes; set spotlightsearchtool; import corespotlight. Use LLM search using Core Spotlight to plan core-spotlight, search work around ask model foundation models, let response try await. Source family: `wwdc`. Digest: `3bde48309297`. Example language: `swift`. Files indexed: 3.
+- [LLM search using Core Spotlight](https://developer.apple.com/videos/play/wwdc2026/246/) - LLM search using Core Spotlight: public-safe WWDC cues include ask model foundation models; response await session; tool ready search app; tool spotlightsearchtool; search file paths app. Source family: `wwdc`. Digest: `6bb9bd7194ddc39a6635da0d97ab7cf388d132b7ee88f18a26b5eef4708aaf8c`. Example language: `swift`. Files indexed: 3.
 
 ## Public-Safe Use
 

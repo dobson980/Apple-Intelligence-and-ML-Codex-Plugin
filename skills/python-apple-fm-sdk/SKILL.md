@@ -19,7 +19,7 @@ Read `references/index.md` before implementation for the detailed playbook, sour
 
 - Python Apple FM SDK Getting Started and GitHub topics: verify install steps, supported platforms, fm CLI usage, and package naming.
 - Basic Usage, Session API, and SystemModel topics: verify session creation, generation options, errors, and model selection.
-- Streaming and Transcript API topics: verify event handling, partial output, cancellation, replay, and transcript boundaries.
+- Streaming and Transcript API topics: verify text-only snapshot output, cancellation, replay, and transcript boundaries.
 - Guided Generation and Generable topics: verify structured output definitions, schema limits, parsing behavior, and failure handling.
 
 ## Workflow
@@ -27,7 +27,7 @@ Read `references/index.md` before implementation for the detailed playbook, sour
 1. Create a project-local virtual environment, run `pip install apple-fm-sdk`, then record Python, macOS, Xcode, Apple Intelligence, and package versions.
 2. Smoke test imports with `python -c "import apple_fm_sdk as fm; print(fm.SystemLanguageModel().is_available())"` before writing longer scripts.
 3. Build a minimal async Python session using `import apple_fm_sdk as fm`, `fm.SystemLanguageModel().is_available()`, `fm.LanguageModelSession()`, and `await session.respond(prompt)`.
-4. Add streaming only after the non-streaming path works: collect `async for chunk in session.stream_response(prompt)`, enforce a timeout, then reconcile chunks with the final expected output.
+4. Add streaming only after the non-streaming path works: iterate `session.stream_response(prompt)`, treat each yielded value as the latest complete text snapshot, enforce a timeout, then reconcile the final snapshot with the expected output.
 5. Model guided generation with `@fm.generable`, `fm.guide(...)`, and `await session.respond(prompt, generating=Type)` or with an exported Swift JSON schema passed as `json_schema`.
 6. Wrap tools as small Python callables with typed inputs, bounded side effects, structured errors, and audit records for each invocation.
 7. Handle attachments with file existence checks, media type checks, size limits, redaction policy, and fallback prompts for missing files.
@@ -36,7 +36,7 @@ Read `references/index.md` before implementation for the detailed playbook, sour
 
 - Run `pip install apple-fm-sdk`, then `python -c "import apple_fm_sdk as fm; print(fm.SystemLanguageModel().is_available())"` and capture command output plus platform prerequisites.
 - Run a minimal async script that creates `fm.LanguageModelSession()` and calls `await session.respond(prompt)` against a stable fixture prompt.
-- Compare `await session.respond(prompt)` with `async for chunk in session.stream_response(prompt)` for the same fixture, including cancellation, timeout, and final-output reconciliation behavior.
+- Compare `await session.respond(prompt)` with `async for snapshot in session.stream_response(prompt)` for the same fixture, including cancellation, timeout, snapshot replacement, and final-output reconciliation behavior.
 - Validate guided-generation outputs from `@fm.generable` or `json_schema` against expected schema fields, missing-field cases, invalid values, and Swift parity fixtures.
 - Exercise each tool wrapper with valid input, invalid input, raised exceptions, and denied side-effect scenarios.
 
@@ -44,7 +44,7 @@ Read `references/index.md` before implementation for the detailed playbook, sour
 
 - Installing the SDK globally and then treating local machine state as a reproducible project setup.
 - Assuming Python scripts have the same entitlements, app lifecycle, or privacy prompts as an iOS or macOS app.
-- Treating streaming chunks as final output before the completion event and validation path have both finished.
+- Appending streamed snapshots as if they were deltas, or treating any streamed value as committed before completion and validation have both finished.
 - Letting Python schemas diverge from Swift @Generable or generated-content contracts without a parity review.
 - Passing raw local files as attachments without size checks, type checks, redaction, or public-safe fixture substitutes.
 

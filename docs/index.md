@@ -1,5 +1,7 @@
 # Documentation Index
 
+This project is not affiliated with Apple.
+
 > **Type:** router
 > **For:** maintainers and Codex agents
 > **Answers:** Where are the setup, refresh, generated-reference, and completion-status docs?
@@ -14,7 +16,8 @@
 - Use `AGENTS.md` for agent operating constraints and public-repo-safety rules.
 - Use `docs/runbooks/source-refresh.md` when refreshing Apple source metadata, WWDC distillations, generated references, or skill assets.
 - Use `docs/superpowers/plans/2026-07-01-apple-intelligence-ml-plugin.md` for the original implementation scaffold.
-- Use `docs/superpowers/plans/2026-07-02-apple-ai-ml-plugin-completion.md` for current completion gates and verification status.
+- Use `docs/superpowers/plans/2026-07-02-apple-ai-ml-plugin-phase-6-final-audit.md` for current completion gates, final audit-proof quality semantics, and acceptance gates.
+- Use `docs/superpowers/plans/2026-07-02-apple-ai-ml-plugin-completion.md` only as the superseded pre-Phase-6 completion snapshot.
 
 ## Fact Plane
 

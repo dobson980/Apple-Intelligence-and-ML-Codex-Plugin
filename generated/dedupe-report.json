@@ -1,6 +1,6 @@
 {
   "duplicate_canonical_ids": [],
-  "generated_at": "2026-07-02T03:53:44Z",
+  "generated_at": "2026-07-03T03:57:47Z",
   "suppressed_duplicate_source_urls": [
     {
       "kept_skill": "core-ml",
@@ -10083,20 +10083,35 @@
       "suppressed_skill": "python-apple-fm-sdk"
     },
     {
-      "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/Evaluations/book-tracker-using-evaluations-to-evaluate-an-intelligent-feature",
-      "suppressed_skill": "evaluations"
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/api/generation_options.html",
+      "suppressed_skill": "python-apple-fm-sdk"
     },
     {
-      "kept_skill": "core-ai",
-      "source_url": "https://developer.apple.com/documentation/CoreAI",
-      "suppressed_skill": "core-ai"
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/api/generable.html",
+      "suppressed_skill": "python-apple-fm-sdk"
     },
     {
-      "kept_skill": "evaluations",
-      "source_url": "https://developer.apple.com/documentation/Evaluations/book-tracker-using-evaluations-to-evaluate-an-intelligent-feature",
-      "suppressed_skill": "evaluations"
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/api/tools.html",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/api/transcript.html",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/api/errors.html",
+      "suppressed_skill": "python-apple-fm-sdk"
+    },
+    {
+      "kept_skill": "python-apple-fm-sdk",
+      "source_url": "https://apple.github.io/python-apple-fm-sdk/getting_started.html",
+      "suppressed_skill": "python-apple-fm-sdk"
     }
   ],
-  "topic_count": 1596
+  "topic_count": 1607
 }

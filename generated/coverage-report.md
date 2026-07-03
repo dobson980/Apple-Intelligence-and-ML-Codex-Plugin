@@ -1,24 +1,44 @@
 # Coverage Report
 
-Generated: 2026-07-02T03:53:44Z
+Generated: 2026-07-03T03:57:48Z
 
 ## Topic Counts By Skill
 
-- `foundation-models`: 367 topics
-- `core-ai`: 136 topics
-- `core-ml`: 571 topics
-- `python-apple-fm-sdk`: 17 topics
+- `foundation-models`: 372 topics
+- `core-ai`: 137 topics
+- `core-ml`: 574 topics
+- `python-apple-fm-sdk`: 18 topics
 - `app-intents-apple-intelligence`: 346 topics
-- `visual-intelligence`: 266 topics
-- `evaluations`: 188 topics
+- `visual-intelligence`: 267 topics
+- `evaluations`: 190 topics
 - `app-intents-testing`: 86 topics
 - `music-understanding`: 66 topics
-- `apple-ai-media-vision`: 128 topics
+- `apple-ai-media-vision`: 129 topics
 - `image-playground`: 52 topics
 - `core-spotlight-llm-search`: 3 topics
 - `apple-ai-safety-security`: 347 topics
 - `apple-ai-performance-debugging`: 477 topics
 - `apple-doc-refresh`: 0 topics
+
+## Quality Scorecard By Skill
+
+| Skill | Source roots covered | Topic rows | Rows with availability | Rows with symbols | Rows with examples (real) | Rows with relationships (real) | WWDC sessions mapped | Generic-content count | Limitation count |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `foundation-models` | 8 | 372 | 39 | 331 | 78 | 56 | 7 | 0 | 982 |
+| `core-ai` | 6 | 137 | 14 | 122 | 21 | 18 | 3 | 0 | 373 |
+| `core-ml` | 3 | 574 | 64 | 542 | 81 | 78 | 3 | 0 | 1531 |
+| `python-apple-fm-sdk` | 4 | 18 | 0 | 7 | 16 | 0 | 1 | 0 | 47 |
+| `app-intents-apple-intelligence` | 3 | 346 | 16 | 287 | 41 | 36 | 5 | 0 | 1004 |
+| `visual-intelligence` | 4 | 267 | 3 | 214 | 26 | 25 | 1 | 0 | 800 |
+| `evaluations` | 3 | 190 | 22 | 170 | 48 | 30 | 3 | 0 | 488 |
+| `app-intents-testing` | 2 | 86 | 14 | 82 | 16 | 15 | 1 | 0 | 217 |
+| `music-understanding` | 2 | 66 | 2 | 64 | 17 | 16 | 1 | 0 | 165 |
+| `apple-ai-media-vision` | 5 | 129 | 9 | 125 | 28 | 26 | 2 | 0 | 328 |
+| `image-playground` | 1 | 52 | 6 | 52 | 6 | 6 | 0 | 0 | 138 |
+| `core-spotlight-llm-search` | 3 | 3 | 0 | 1 | 3 | 2 | 1 | 0 | 6 |
+| `apple-ai-safety-security` | 2 | 347 | 39 | 323 | 56 | 54 | 2 | 0 | 916 |
+| `apple-ai-performance-debugging` | 4 | 477 | 53 | 445 | 73 | 72 | 1 | 0 | 1265 |
+| `apple-doc-refresh` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Source Roots
 

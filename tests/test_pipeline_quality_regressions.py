@@ -180,7 +180,7 @@ def test_docc_child_endpoint_is_lowercase_for_mixed_case_urls() -> None:
 
 
 def test_script_normalize_parses_discovered_child_docc_caches(tmp_path, monkeypatch) -> None:
-    import scripts.apple_doc_pipeline as pipeline
+    from apple_ai_ml_plugin_pipeline import _core as pipeline
 
     root_url = "https://developer.apple.com/documentation/fakekit"
     endpoint = "https://developer.apple.com/tutorials/data/documentation/fakekit.json"
@@ -258,6 +258,385 @@ def test_script_normalize_parses_discovered_child_docc_caches(tmp_path, monkeypa
     rows = pipeline.normalize()
 
     assert {row["source_url"] for row in rows} >= {root_url, child_url, nested_url}
+
+
+def test_docc_topic_row_uses_source_content_instead_of_generic_defaults() -> None:
+    from apple_ai_ml_plugin_pipeline import normalization as pipeline
+
+    source_bits = {
+        "identifier": "doc://example/FakeKit/FakeSession",
+        "kind": "symbol",
+        "abstract": [
+            {
+                "type": "text",
+                "text": "Coordinates guided prompt requests with a local model session and typed tool results.",
+            }
+        ],
+        "discussion": [
+            {
+                "type": "text",
+                "text": "Use this session object when app code needs streaming responses and result repair.",
+            }
+        ],
+        "metadata": {
+            "title": "FakeSession",
+            "role": "symbol",
+            "modules": [{"name": "FakeKit"}],
+            "platforms": [{"name": "iOS", "introducedAt": "26.0"}],
+        },
+        "fragments": [
+            {"kind": "keyword", "text": "struct "},
+            {"kind": "identifier", "text": "FakeSession"},
+            {"kind": "text", "text": " { init(configuration:) }"},
+        ],
+        "topicSections": [
+            {
+                "title": "Creating sessions",
+                "identifiers": ["doc://example/FakeKit/FakeSession/init(configuration:)"],
+            }
+        ],
+        "references": {
+            "doc://example/FakeKit/FakeSession/init(configuration:)": {
+                "identifier": "doc://example/FakeKit/FakeSession/init(configuration:)",
+                "title": "init(configuration:)",
+                "kind": "symbol",
+                "url": "/documentation/fakekit/fakesession/init(configuration:)",
+                "fragments": [
+                    {"kind": "keyword", "text": "init"},
+                    {"kind": "text", "text": "(configuration:)"},
+                ],
+            }
+        },
+    }
+
+    row = pipeline.topic_row(
+        "https://developer.apple.com/documentation/fakekit/fakesession",
+        "FakeSession",
+        "symbol",
+        "foundation-models",
+        ["foundation-models", "apple-ai-safety-security"],
+        ["guided-generation", "tools"],
+        source_bits,
+        "https://developer.apple.com/documentation/fakekit",
+    )
+
+    assert "metadata for" not in row["summary"]
+    assert "guided" in row["summary"]
+    assert "prompt" in row["summary"]
+    assert "requests" in row["summary"]
+    assert not any(item.startswith("Use for ") for item in row["implementation_guidance"])
+    assert row["symbols"] == ["FakeSession", "init(configuration:)"]
+    assert row["api_signatures"] == ["struct FakeSession { init(configuration:) }"]
+    assert row["relationships"]["topic_sections"] == ["Creating sessions"]
+    assert row["relationships"]["related_symbols"] == ["init(configuration:)"]
+    assert row["examples"]
+    assert row["examples"][0]["derived_from"] == "docc-article-discussion"
+    assert row["quality"]["examples"] == "pass"
+    assert row["source_metadata"]["docc_identifier"] == "doc://example/FakeKit/FakeSession"
+    assert row["source_metadata"]["module"] == "FakeKit"
+    assert row["source_metadata"]["has_declaration"] is True
+    assert row["source_metadata"]["has_discussion"] is True
+    assert row["source_metadata"]["has_topics"] is True
+    assert row["source_metadata"]["has_availability"] is True
+
+
+def test_availability_details_parse_prose_and_missing_limitation_categories() -> None:
+    from apple_ai_ml_plugin_pipeline import availability as pipeline
+
+    prose_details = pipeline.availability_details(
+        {
+            "abstract": [
+                {
+                    "type": "text",
+                    "text": "Available in iOS 26.0, macOS 15.0, and visionOS 2.0.",
+                }
+            ]
+        }
+    )
+
+    assert prose_details["availability_status"] == "metadata-present"
+    assert prose_details["platforms"] == ["iOS", "macOS", "visionOS"]
+    assert prose_details["introduced"] == {"iOS": "26.0", "macOS": "15.0", "visionOS": "2.0"}
+    assert prose_details["source_limitations"] == ["availability-mentioned-only-in-prose"]
+
+    missing_details = pipeline.availability_details({"metadata": {"title": "No Availability"}})
+
+    assert missing_details["availability_status"] == "not-published-in-source"
+    assert missing_details["source_limitations"] == ["availability-not-present-in-source"]
+
+
+def test_wwdc_distillation_avoids_placeholder_cues_and_has_three_takeaways() -> None:
+    from apple_ai_ml_plugin_pipeline import wwdc as pipeline
+
+    cues = pipeline.content_cues_from_text(
+        "",
+        ["Foundation Models", "guided generation", "tool calling"],
+    )
+    takeaways = pipeline.takeaways_from_cues(
+        "Design fake guided generation flows",
+        ["foundation-models", "apple-intelligence"],
+        ["schema mapping", "repair loop", "evaluation table"],
+        ["https://developer.apple.com/videos/play/wwdc2026/101/"],
+        "swift",
+    )
+
+    assert cues
+    assert not any("session cue" in cue for cue in cues)
+    assert len(takeaways) >= 3
+    assert all(20 <= len(item) <= 220 for item in takeaways)
+    assert any("schema mapping" in item or "repair loop" in item for item in takeaways)
+
+
+def test_dedupe_prefers_richer_crawled_topic_rows_over_shallow_references() -> None:
+    from apple_ai_ml_plugin_pipeline import normalization as pipeline
+
+    source_url = "https://developer.apple.com/documentation/fakekit/fakesession"
+    shallow = pipeline.topic_row(
+        source_url,
+        "FakeSession",
+        "symbol",
+        "foundation-models",
+        ["foundation-models"],
+        ["fakekit"],
+        {
+            "title": "FakeSession",
+            "kind": "symbol",
+            "url": "/documentation/fakekit/fakesession",
+            "abstract": [{"type": "text", "text": "A session object."}],
+            "fragments": [
+                {"kind": "keyword", "text": "struct"},
+                {"kind": "text", "text": " "},
+                {"kind": "identifier", "text": "FakeSession"},
+            ],
+        },
+        "https://developer.apple.com/documentation/fakekit",
+    )
+    rich = pipeline.topic_row(
+        source_url,
+        "FakeSession",
+        "symbol",
+        "foundation-models",
+        ["foundation-models", "apple-ai-safety-security"],
+        ["fakekit", "guided-generation"],
+        {
+            "identifier": "doc://example/FakeKit/FakeSession",
+            "kind": "symbol",
+            "abstract": [
+                {
+                    "type": "text",
+                    "text": "Coordinates guided prompt requests with a local model session.",
+                }
+            ],
+            "metadata": {
+                "role": "symbol",
+                "modules": [{"name": "FakeKit"}],
+                "platforms": [{"name": "iOS", "introducedAt": "26.0"}],
+            },
+            "fragments": [
+                {"kind": "keyword", "text": "struct"},
+                {"kind": "text", "text": " "},
+                {"kind": "identifier", "text": "FakeSession"},
+            ],
+            "topicSections": [{"title": "Creating sessions", "identifiers": []}],
+        },
+        "https://developer.apple.com/documentation/fakekit",
+    )
+
+    row = pipeline.dedupe_rows([shallow, rich])[0]
+
+    assert row["summary"] == rich["summary"]
+    assert row["availability_status"] == "metadata-present"
+    assert row["platforms"] == ["iOS"]
+    assert row["relationships"]["topic_sections"] == ["Creating sessions"]
+    assert row["source_metadata"]["module"] == "FakeKit"
+    assert row["secondary_skills"] == ["apple-ai-safety-security"]
+
+
+def test_rows_without_relationships_have_explicit_relationship_limitation() -> None:
+    from apple_ai_ml_plugin_pipeline import normalization as pipeline
+
+    row = pipeline.topic_row(
+        "https://developer.apple.com/documentation/fakekit/fakesymbol",
+        "FakeSymbol",
+        "symbol",
+        "foundation-models",
+        ["foundation-models"],
+        ["fakekit"],
+        {
+            "kind": "symbol",
+            "abstract": [{"type": "text", "text": "A focused fake symbol with no related topics."}],
+            "fragments": [
+                {"kind": "keyword", "text": "struct"},
+                {"kind": "text", "text": " "},
+                {"kind": "identifier", "text": "FakeSymbol"},
+            ],
+        },
+        "https://developer.apple.com/documentation/fakekit",
+    )
+
+    assert row["relationships"] == {
+        "no_relationship_reason": ["source did not publish topic sections, see-also links, or hierarchy"]
+    }
+
+
+def test_phase6_relationship_quality_distinguishes_placeholders_from_real_relationships() -> None:
+    from apple_ai_ml_plugin_pipeline import normalization as pipeline
+
+    row = pipeline.topic_row(
+        "https://developer.apple.com/documentation/fakekit/standalonearticle",
+        "Standalone Article",
+        "article",
+        "foundation-models",
+        ["foundation-models"],
+        ["fakekit"],
+        {
+            "kind": "article",
+            "abstract": [{"type": "text", "text": "Explains a focused standalone workflow without related symbols."}],
+        },
+        "https://developer.apple.com/documentation/fakekit",
+    )
+
+    assert row["relationships"].get("no_relationship_reason")
+    assert row["quality"]["relationships"] == "limitation"
+    assert row["relationship_evidence"] == [
+        "verified-relationship-absence:topicSections/references/seeAlsoSections/hierarchy"
+    ]
+
+
+def test_phase6_topic_rows_include_evidence_for_source_derived_content() -> None:
+    from apple_ai_ml_plugin_pipeline import normalization as pipeline
+
+    row = pipeline.topic_row(
+        "https://developer.apple.com/documentation/fakekit/fakesession",
+        "FakeSession",
+        "symbol",
+        "foundation-models",
+        ["foundation-models"],
+        ["guided-generation"],
+        {
+            "identifier": "doc://example/FakeKit/FakeSession",
+            "kind": "symbol",
+            "abstract": [{"type": "text", "text": "Coordinates guided prompt requests with a local model session."}],
+            "discussion": [{"type": "text", "text": "Use this session when app code needs streaming responses."}],
+            "metadata": {"platforms": [{"name": "iOS", "introducedAt": "26.0"}]},
+            "topicSections": [{"title": "Creating sessions", "identifiers": []}],
+            "fragments": [
+                {"kind": "keyword", "text": "struct "},
+                {"kind": "identifier", "text": "FakeSession"},
+            ],
+        },
+        "https://developer.apple.com/documentation/fakekit",
+    )
+
+    assert row["schema_version"] == 4
+    assert {"abstract", "discussion", "topicSections"} <= set(row["summary_evidence"])
+    assert row["availability_evidence"]["source_fields"] == ["metadata.platforms"]
+    assert row["examples"]
+    assert row["examples"][0]["derived_from"] == "docc-article-discussion"
+    assert row["quality"]["examples"] == "pass"
+    assert row["relationship_evidence"]
+    assert set(row["quality"]) >= {"summary", "availability", "examples", "relationships", "symbols"}
+
+
+def test_summary_rephrases_metadata_for_source_phrase() -> None:
+    from apple_ai_ml_plugin_pipeline import normalization as pipeline
+
+    row = pipeline.topic_row(
+        "https://developer.apple.com/documentation/fakekit/fakemetadata",
+        "FakeMetadata",
+        "symbol",
+        "foundation-models",
+        ["foundation-models"],
+        ["fakekit"],
+        {
+            "kind": "symbol",
+            "abstract": [{"type": "text", "text": "The author-provided metadata for the fake model asset."}],
+            "fragments": [
+                {"kind": "keyword", "text": "struct"},
+                {"kind": "text", "text": " "},
+                {"kind": "identifier", "text": "FakeMetadata"},
+            ],
+        },
+        "https://developer.apple.com/documentation/fakekit",
+    )
+
+    assert "metadata for" not in row["summary"]
+    assert "metadata" in row["summary"]
+    assert "model" in row["summary"]
+
+
+def test_summary_is_original_not_source_sentence_copy() -> None:
+    from apple_ai_ml_plugin_pipeline import normalization as pipeline
+
+    abstract = "A typed descriptor for a column in an evaluation result DataFrame."
+    row = pipeline.topic_row(
+        "https://developer.apple.com/documentation/fakekit/resultcolumn",
+        "ResultColumn",
+        "symbol",
+        "evaluations",
+        ["evaluations"],
+        ["datasets", "metrics"],
+        {
+            "kind": "symbol",
+            "abstract": [{"type": "text", "text": abstract}],
+            "fragments": [
+                {"kind": "keyword", "text": "struct"},
+                {"kind": "text", "text": " "},
+                {"kind": "identifier", "text": "ResultColumn"},
+            ],
+        },
+        "https://developer.apple.com/documentation/fakekit",
+    )
+
+    assert row["summary"] != abstract
+    assert not row["summary"].startswith("A typed descriptor")
+    assert "ResultColumn" in row["summary"]
+    assert "evaluation" in row["summary"].lower()
+
+
+def test_availability_prose_requires_explicit_availability_context() -> None:
+    from apple_ai_ml_plugin_pipeline import availability as pipeline
+
+    details = pipeline.availability_details(
+        {
+            "abstract": [
+                {
+                    "type": "text",
+                    "text": "Create Swift data structures with guided generation from app-specific prompts.",
+                }
+            ],
+            "metadata": {"title": "Generating Swift data structures with guided generation"},
+        }
+    )
+
+    assert details["availability_status"] == "not-published-in-source"
+    assert details["platforms"] == []
+    assert details["source_limitations"] == ["availability-not-present-in-source"]
+
+
+def test_wwdc_cues_filter_speaker_and_greeting_fragments() -> None:
+    from apple_ai_ml_plugin_pipeline import wwdc as pipeline
+
+    cues = pipeline.content_cues_from_text(
+        (
+            "Good morning and welcome. My name is Jordan and I am an engineer. "
+            "Today we will cover Private Cloud Compute, visual intelligence, "
+            "tool calling, guided generation, and availability checks."
+        ),
+        ["Foundation Models", "Apple Intelligence"],
+    )
+    takeaways = pipeline.takeaways_from_cues(
+        "Bring fake tools to Foundation Models",
+        ["foundation-models", "apple-intelligence"],
+        cues,
+        [],
+        "swift",
+    )
+
+    assert not any("good morning" in cue or "welcome" in cue or "name" in cue or "engineer" in cue for cue in cues)
+    assert any("private cloud compute" in cue or "visual intelligence" in cue for cue in cues)
+    assert not any(item.startswith("Check the indexed local source files") for item in takeaways)
+    assert not any(item == "Map the concepts to APIs, tests, availability notes, and skill-specific failure modes." for item in takeaways)
 
 
 def test_validate_coverage_treats_unassigned_skill_as_unassigned() -> None:

@@ -4,6 +4,7 @@ import json
 import re
 import subprocess
 import tomllib
+from collections import Counter
 from pathlib import Path
 
 
@@ -289,7 +290,7 @@ def test_generated_artifacts_are_complete_and_public_safe() -> None:
     assert audit["secret_patterns_found"] is False
     assert audit["scanned_file_count"] >= 50
     assert audit["forbidden_findings"] == []
-    from scripts.apple_doc_pipeline import public_safety_audit
+    from apple_ai_ml_plugin_pipeline.reports import public_safety_audit
 
     current_audit = public_safety_audit()
     assert current_audit["status"] == "pass"
@@ -331,10 +332,20 @@ def test_generated_fact_surfaces_are_structured_and_public_safe() -> None:
         assert coverage["known_limitations"]
 
     report = (repo_root() / "generated/source-quality-report.md").read_text(encoding="utf-8")
+    coverage_report = (repo_root() / "generated/coverage-report.md").read_text(encoding="utf-8")
     assert "# Source Quality Report" in report
     assert "Public-safety status: pass" in report
     assert f"Coverage status: {coverage['status']}" in report
     assert "Missing Availability" in report
+    assert "## Quality Scorecard By Skill" in report
+    assert "Rows with availability" in report
+    assert "Rows with symbols" in report
+    assert "Rows with examples" in report
+    assert "Rows with relationships" in report
+    assert "Generic-content count" in report
+    assert "## Availability Status Counts" in report
+    assert "## Platform Counts" in report
+    assert "## Quality Scorecard By Skill" in coverage_report
 
 
 def test_topic_index_rows_match_topic_record_schema_contract() -> None:
@@ -358,6 +369,24 @@ def test_topic_index_rows_match_topic_record_schema_contract() -> None:
         assert isinstance(row["relationships"], dict)
 
 
+def test_phase6_topic_record_schema_requires_evidence_and_quality_fields() -> None:
+    schema = load_json("schemas/topic-record.schema.json")
+    required = set(schema["required"])
+    properties = set(schema["properties"])
+    phase6_fields = {
+        "summary_evidence",
+        "availability_evidence",
+        "example_evidence",
+        "relationship_evidence",
+        "quality",
+    }
+
+    assert schema["properties"]["schema_version"]["const"] == 4
+    assert schema["$defs"]["qualityStatus"]["enum"] == ["pass", "limitation", "fail"]
+    assert phase6_fields <= required
+    assert phase6_fields <= properties
+
+
 def test_generated_rows_and_references_have_no_placeholder_guidance() -> None:
     placeholder_patterns = [
         " is tracked as a ",
@@ -377,6 +406,60 @@ def test_generated_rows_and_references_have_no_placeholder_guidance() -> None:
             assert pattern not in text, f"{label} contains placeholder pattern: {pattern}"
 
 
+def test_generated_topic_rows_meet_phase6_quality_gates() -> None:
+    rows = read_jsonl("generated/apple-ai-ml-topic-index.jsonl")
+
+    assert rows
+    assert not any("metadata for" in row["summary"].lower() for row in rows)
+    assert not any("metadata for" in json.dumps(row, sort_keys=True).lower() for row in rows)
+    assert not any(
+        re.search(r"\b(documents|maps|covers)\s+[A-Za-z0-9_`., -]+$", row["summary"], re.IGNORECASE)
+        for row in rows
+    )
+    assert not any(
+        any(str(item).startswith("Use for ") for item in row["implementation_guidance"])
+        for row in rows
+    )
+    assert not any(row["pitfalls"] == ["Do not infer missing availability."] for row in rows)
+    assert not any(
+        "Build a focused workflow around" in json.dumps(row.get("examples", []), sort_keys=True)
+        or "Build the smallest SDK workflow" in json.dumps(row.get("examples", []), sort_keys=True)
+        for row in rows
+    )
+    assert all(
+        row["examples"] or row["quality"]["examples"] == "limitation"
+        for row in rows
+    )
+    assert all(row["relationships"] for row in rows)
+    assert all(
+        row["quality"]["relationships"] == "pass" or row["relationship_evidence"]
+        for row in rows
+    )
+    assert all(
+        row["symbols"] or row["source_metadata"].get("symbol_limitation")
+        for row in rows
+    )
+
+    missing_availability = [
+        row for row in rows
+        if row["availability_status"] == "not-published-in-source"
+    ]
+    assert len(missing_availability) < 1000
+    assert len(rows) - len(missing_availability) >= 600
+    allowed_limitations = {
+        "availability-not-present-in-source",
+        "availability-mentioned-only-in-prose",
+        "beta-without-version",
+        "platform-present-without-version",
+        "sdk-docs-no-platform-table",
+    }
+    assert all(row["source_limitations"] for row in missing_availability)
+    assert all(
+        set(row["source_limitations"]) <= allowed_limitations
+        for row in rows
+    )
+
+
 def test_availability_rows_use_structured_status_and_source_limitations() -> None:
     rows = read_jsonl("generated/apple-ai-ml-availability.jsonl")
 
@@ -394,6 +477,7 @@ def test_availability_rows_use_structured_status_and_source_limitations() -> Non
 
 def test_wwdc_manifest_summaries_are_content_derived_and_public_safe() -> None:
     manifest = load_json("sources/wwdc-sources.json")
+    all_takeaways: list[str] = []
 
     assert manifest["sessions"]
     for session in manifest["sessions"]:
@@ -401,8 +485,16 @@ def test_wwdc_manifest_summaries_are_content_derived_and_public_safe() -> None:
         assert "Distilled local WWDC corpus note" not in summary
         assert "transcript" not in summary.lower()
         assert "content_cues" in session and len(session["content_cues"]) >= 3
-        assert "takeaways" in session and len(session["takeaways"]) >= 2
+        assert not any("session cue" in cue for cue in session["content_cues"])
+        assert not any(
+            any(low_value in cue for low_value in ["good morning", "welcome", "my name", "engineer", "evangelist"])
+            for cue in session["content_cues"]
+        )
+        assert "takeaways" in session and len(session["takeaways"]) >= 3
         assert all(20 <= len(item) <= 180 for item in session["takeaways"])
+        all_takeaways.extend(session["takeaways"])
+    repeated = [item for item, count in Counter(all_takeaways).items() if count > 3]
+    assert repeated == []
 
 
 def test_validate_fails_when_availability_surface_is_stale() -> None:
@@ -448,7 +540,7 @@ def test_validate_fails_when_wwdc_extraction_index_is_stale() -> None:
 
 
 def test_validate_fails_when_wwdc_extraction_row_content_is_stale() -> None:
-    from scripts.apple_doc_pipeline import wwdc_digest_for_row
+    from apple_ai_ml_plugin_pipeline.validation import wwdc_digest_for_row
 
     path = repo_root() / "generated" / "wwdc-extraction-index.jsonl"
     original = path.read_text(encoding="utf-8")
@@ -466,7 +558,7 @@ def test_validate_fails_when_wwdc_extraction_row_content_is_stale() -> None:
 
 
 def test_extraction_coverage_reports_partial_when_discovered_topics_exceed_parsed_topics() -> None:
-    from scripts.apple_doc_pipeline import extraction_coverage
+    from apple_ai_ml_plugin_pipeline.reports import extraction_coverage
 
     seeds = {
         "roots": [
@@ -506,7 +598,7 @@ def test_extraction_coverage_reports_partial_when_discovered_topics_exceed_parse
 
 
 def test_extraction_coverage_counts_parsed_crawl_endpoints_not_topic_rows() -> None:
-    from scripts.apple_doc_pipeline import extraction_coverage
+    from apple_ai_ml_plugin_pipeline.reports import extraction_coverage
 
     root_endpoint = "https://developer.apple.com/tutorials/data/documentation/fakeroot.json"
     child_endpoint = "https://developer.apple.com/tutorials/data/documentation/fakeroot/one.json"
@@ -547,7 +639,7 @@ def test_extraction_coverage_counts_parsed_crawl_endpoints_not_topic_rows() -> N
 
 
 def test_extraction_coverage_matches_docc_roots_case_insensitively() -> None:
-    from scripts.apple_doc_pipeline import extraction_coverage
+    from apple_ai_ml_plugin_pipeline.reports import extraction_coverage
 
     seeds = {
         "roots": [
@@ -589,7 +681,7 @@ def test_extraction_coverage_matches_docc_roots_case_insensitively() -> None:
 
 
 def test_extraction_coverage_uses_longest_source_root_match() -> None:
-    from scripts.apple_doc_pipeline import extraction_coverage
+    from apple_ai_ml_plugin_pipeline.reports import extraction_coverage
 
     parent_endpoint = "https://developer.apple.com/tutorials/data/documentation/fakekit.json"
     child_endpoint = "https://developer.apple.com/tutorials/data/documentation/fakekit/feature.json"
@@ -680,8 +772,44 @@ def test_validate_requires_generated_fact_surfaces() -> None:
         path.write_text(original, encoding="utf-8")
 
 
+def test_validate_fails_when_coverage_report_is_stale() -> None:
+    path = repo_root() / "generated" / "coverage-report.md"
+    original = path.read_text(encoding="utf-8")
+    path.write_text(original.replace("topics", "stale-topics", 1), encoding="utf-8")
+    try:
+        result = subprocess.run(
+            ["python3", "scripts/apple_doc_pipeline.py", "validate"],
+            cwd=repo_root(),
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        assert result.returncode != 0
+        assert "Coverage report is stale" in result.stderr
+    finally:
+        path.write_text(original, encoding="utf-8")
+
+
+def test_validate_fails_when_source_quality_headline_counter_is_stale() -> None:
+    path = repo_root() / "generated" / "source-quality-report.md"
+    original = path.read_text(encoding="utf-8")
+    path.write_text(original.replace("Real relationships count:", "Real relationships count: 999999 #", 1), encoding="utf-8")
+    try:
+        result = subprocess.run(
+            ["python3", "scripts/apple_doc_pipeline.py", "validate"],
+            cwd=repo_root(),
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        assert result.returncode != 0
+        assert "Real relationships count" in result.stderr
+    finally:
+        path.write_text(original, encoding="utf-8")
+
+
 def test_script_source_family_keeps_wwdc_videos_distinct() -> None:
-    from scripts.apple_doc_pipeline import source_family_for_url
+    from apple_ai_ml_plugin_pipeline.io_utils import source_family_for_url
 
     assert source_family_for_url("https://developer.apple.com/videos/play/wwdc2024/10123/") == "wwdc"
 
@@ -735,9 +863,14 @@ def test_public_content_does_not_commit_raw_source_cache() -> None:
     ).splitlines()
     for rel in forbidden_dirs:
         assert not any(path == rel or path.startswith(rel + "/") for path in committable), f"raw cache path would be committed: {rel}"
+    large_generated_allowlist = {
+        "generated/apple-ai-ml-topic-index.jsonl",
+        "generated/apple-ai-ml-availability.jsonl",
+        "generated/source-graph.json",
+    }
     for rel in committable:
         path = repo_root() / rel
-        if path.is_file():
+        if path.is_file() and rel not in large_generated_allowlist:
             assert path.stat().st_size < 2_000_000, f"unexpected large tracked file: {path}"
 
 

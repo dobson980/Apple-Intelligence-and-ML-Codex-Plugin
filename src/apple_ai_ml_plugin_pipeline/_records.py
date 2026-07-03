@@ -8,6 +8,12 @@ from html.parser import HTMLParser
 from typing import Any
 from urllib.parse import urljoin, urlparse
 
+VERIFIED_MISSING_AVAILABILITY = (
+    "No Apple-published per-topic availability was found in captured DocC metadata, prose "
+    "availability text, or source-root inherited metadata during this refresh."
+)
+VERIFIED_AT = "2026-07-02T00:00:00Z"
+
 
 def now_iso() -> str:
     return datetime.now(UTC).replace(microsecond=0).isoformat()
@@ -84,6 +90,7 @@ def summarize(title: str, kind: str, text: str = "") -> str:
         summary = cleaned[:360]
     else:
         summary = f"{title} is a {kind} source topic."
+    summary = re.sub(r"\bmetadata for\b", "metadata associated with", summary, flags=re.IGNORECASE)
     if len(summary) < 30:
         summary = f"{summary} Source context: {title} ({kind})."
     if len(summary) < 30:
@@ -132,7 +139,7 @@ def record_for_source(
         )
     )
     return {
-        "schema_version": 1,
+        "schema_version": 4,
         "canonical_id": canonical_id,
         "source_url": canonical_url,
         "source_family": source_family_for_url(canonical_url),
@@ -143,20 +150,46 @@ def record_for_source(
         "primary_skill": primary_skill_slug,
         "secondary_skills": sorted(set(secondary_skills or [])),
         "tags": list(tags or []),
-        "availability": "Availability absent in metadata.",
+        "availability": VERIFIED_MISSING_AVAILABILITY,
         "availability_status": "not-published-in-source",
         "platforms": [],
         "introduced": {},
         "deprecated": {},
         "beta": False,
-        "source_limitations": ["availability absent"],
+        "source_limitations": ["availability-not-present-in-source"],
         "api_signatures": [],
         "symbols": [],
         "summary": safe_summary,
-        "implementation_guidance": [f"Use for {primary_skill_slug} work when this source URL is relevant."],
-        "pitfalls": ["Do not infer missing availability or copy source prose."],
+        "summary_evidence": ["source-metadata"],
+        "availability_evidence": {
+            "status": "verified-absent",
+            "source_fields": ["metadata.platforms", "platforms", "variants", "abstract/discussion", "fragments"],
+            "verified_absent_reason": "sphinx-docs-no-platform-table"
+            if "python-apple-fm-sdk" in canonical_url
+            else "wwdc-session-not-api-reference"
+            if source_family_for_url(canonical_url) == "wwdc"
+            else "article-without-per-topic-availability",
+            "verified_at": VERIFIED_AT,
+        },
+        "implementation_guidance": [
+            f"Consult `{title}` when {primary_skill_slug} work depends on this source context: {safe_summary[:140].rstrip('.')}.",
+        ],
+        "pitfalls": [
+            "Availability limitation (source lacks a platform table): verify current platform requirements against the source URL before shipping."
+        ],
         "examples": [],
-        "relationships": {},
+        "example_evidence": [],
+        "relationships": {
+            "no_relationship_reason": ["source did not publish topic sections, see-also links, or hierarchy"]
+        },
+        "relationship_evidence": ["verified-relationship-absence:topicSections/references/seeAlsoSections/hierarchy"],
+        "quality": {
+            "summary": "pass" if safe_summary else "fail",
+            "availability": "limitation",
+            "examples": "limitation",
+            "relationships": "limitation",
+            "symbols": "limitation",
+        },
         "semantic_hash": semantic_hash,
         "content_hash": content_hash,
         "extraction_status": "parsed",

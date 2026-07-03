@@ -26,10 +26,15 @@
     "api_signatures",
     "symbols",
     "summary",
+    "summary_evidence",
+    "availability_evidence",
     "implementation_guidance",
     "pitfalls",
     "examples",
+    "example_evidence",
     "relationships",
+    "relationship_evidence",
+    "quality",
     "semantic_hash",
     "content_hash",
     "extraction_status"
@@ -37,7 +42,7 @@
   "properties": {
     "schema_version": {
       "type": "integer",
-      "minimum": 1
+      "const": 4
     },
     "canonical_id": {
       "type": "string",
@@ -76,17 +81,49 @@
       "type": "string",
       "minLength": 30
     },
+    "summary_evidence": { "$ref": "#/$defs/stringList" },
+    "availability_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "source_fields", "verified_absent_reason", "verified_at"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["metadata-present", "inherited", "verified-absent", "beta-mentioned", "deprecated"]
+        },
+        "source_fields": { "$ref": "#/$defs/stringList" },
+        "verified_absent_reason": { "type": "string" },
+        "verified_at": { "type": "string", "minLength": 1 }
+      }
+    },
     "implementation_guidance": { "$ref": "#/$defs/stringList" },
     "pitfalls": { "$ref": "#/$defs/stringList" },
     "examples": {
       "type": "array",
       "items": { "$ref": "#/$defs/example" }
     },
+    "example_evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/exampleEvidence" }
+    },
     "relationships": {
       "type": "object",
       "additionalProperties": {
         "type": "array",
         "items": { "type": "string", "minLength": 1 }
+      }
+    },
+    "relationship_evidence": { "$ref": "#/$defs/stringListMaybeEmpty" },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "availability", "examples", "relationships", "symbols"],
+      "properties": {
+        "summary": { "$ref": "#/$defs/qualityStatus" },
+        "availability": { "$ref": "#/$defs/qualityStatus" },
+        "examples": { "$ref": "#/$defs/qualityStatus" },
+        "relationships": { "$ref": "#/$defs/qualityStatus" },
+        "symbols": { "$ref": "#/$defs/qualityStatus" }
       }
     },
     "primary_skill": {
@@ -163,7 +200,7 @@
     "example": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["title", "summary", "source_url"],
+      "required": ["title", "summary", "source_url", "derived_from", "example_kind", "owning_skill", "public_safe"],
       "properties": {
         "title": { "type": "string", "minLength": 1 },
         "summary": { "type": "string", "minLength": 20 },
@@ -171,8 +208,64 @@
           "type": "string",
           "format": "uri",
           "pattern": "^https://"
-        }
+        },
+        "derived_from": {
+          "type": "string",
+          "enum": [
+            "docc-article-discussion",
+            "docc-resource-link",
+            "python-sdk-sphinx-page",
+            "reviewed-python-sdk-playbook",
+            "wwdc-public-safe-distillation",
+            "reviewed-skill-playbook"
+          ]
+        },
+        "example_kind": {
+          "type": "string",
+          "enum": [
+            "doc-workflow",
+            "api-smoke-test",
+            "sdk-script",
+            "wwdc-distillation",
+            "playbook-pattern",
+            "sample-link-workflow"
+          ]
+        },
+        "owning_skill": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "public_safe": { "type": "boolean", "const": true }
       }
+    },
+    "exampleEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_kind", "derived_from", "public_safe"],
+      "properties": {
+        "source_kind": { "type": "string", "minLength": 1 },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "source_file": { "type": "string" },
+        "derived_from": { "type": "string", "minLength": 1 },
+        "example_kind": { "type": "string", "minLength": 1 },
+        "owning_skill": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "public_safe": { "type": "boolean", "const": true }
+      },
+      "anyOf": [
+        { "required": ["source_url"] },
+        { "required": ["source_file"] }
+      ]
+    },
+    "qualityStatus": {
+      "type": "string",
+      "enum": ["pass", "limitation", "fail"]
     }
   }
 }
