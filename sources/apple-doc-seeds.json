@@ -48,14 +48,16 @@
       "url": "https://github.com/apple/python-apple-fm-sdk",
       "endpoint": "https://github.com/apple/python-apple-fm-sdk",
       "skills": ["python-apple-fm-sdk", "foundation-models"],
-      "tags": ["sample-repo", "python", "fm-sdk"]
+      "tags": ["sample-repo", "python", "fm-sdk"],
+      "root_summary": "Curated root for the Python Apple FM SDK repository, covering package setup, CLI-oriented workflows, and evaluation hooks for Foundation Models experiments."
     },
     {
       "title": "Foundation Models Utilities",
       "url": "https://github.com/apple/foundation-models-utilities",
       "endpoint": "https://github.com/apple/foundation-models-utilities",
       "skills": ["foundation-models", "python-apple-fm-sdk"],
-      "tags": ["sample-repo", "swiftpm", "utilities"]
+      "tags": ["sample-repo", "swiftpm", "utilities"],
+      "root_summary": "Curated root for Foundation Models utility packages, covering schema helpers, adapter patterns, Swift package setup, and integration checks around generated content."
     },
     {
       "title": "App Intents",
@@ -118,28 +120,32 @@
       "url": "https://apple.github.io/coreai-torch/main/",
       "endpoint": "https://apple.github.io/coreai-torch/main/",
       "skills": ["core-ai"],
-      "tags": ["torch", "model-authoring", "optimization"]
+      "tags": ["torch", "model-authoring", "optimization"],
+      "root_summary": "Curated root for PyTorch-oriented Core AI workflows, covering model authoring, export preparation, optimization checkpoints, and runtime handoff decisions."
     },
     {
       "title": "Core AI Optimization",
       "url": "https://apple.github.io/coreai-optimization/",
       "endpoint": "https://apple.github.io/coreai-optimization/",
       "skills": ["core-ai", "apple-ai-performance-debugging"],
-      "tags": ["optimization", "aot-compile", "caching", "debugging"]
+      "tags": ["optimization", "aot-compile", "caching", "debugging"],
+      "root_summary": "Curated root for Core AI optimization workflows, covering ahead-of-time compilation, caching choices, debug loops, and performance checks before deployment."
     },
     {
       "title": "Core AI Models",
       "url": "https://github.com/apple/coreai-models",
       "endpoint": "https://github.com/apple/coreai-models",
       "skills": ["core-ai"],
-      "tags": ["sample-repo", "models", "recipes"]
+      "tags": ["sample-repo", "models", "recipes"],
+      "root_summary": "Curated root for Core AI model resources, covering sample model recipes, conversion checkpoints, and validation paths for app-facing runtime experiments."
     },
     {
       "title": "MLX Swift LM",
       "url": "https://github.com/ml-explore/mlx-swift-lm",
       "endpoint": "https://github.com/ml-explore/mlx-swift-lm",
       "skills": ["foundation-models", "core-ai"],
-      "tags": ["sample-repo", "provider", "mlx"]
+      "tags": ["sample-repo", "provider", "mlx"],
+      "root_summary": "Curated root for MLX Swift LM provider work, covering local language model integration, prompt/session wiring, and Swift package evaluation checkpoints."
     }
   ]
 }

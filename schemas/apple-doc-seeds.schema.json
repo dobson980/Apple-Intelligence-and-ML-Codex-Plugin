@@ -71,6 +71,11 @@
             "type": "string",
             "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
           }
+        },
+        "root_summary": {
+          "type": "string",
+          "minLength": 60,
+          "maxLength": 320
         }
       }
     }

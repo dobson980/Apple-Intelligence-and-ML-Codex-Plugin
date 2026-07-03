@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 from typing import Any
 
 from . import quality_gates
-from .io_utils import compact_text, dedupe_strings, public_source_cues, skill_record, source_discussion_text, source_family_for_url
+from .io_utils import compact_text, declaration_text, dedupe_strings, fragment_text, source_discussion_text, source_family_for_url
 from .relationships import relationships_for
 
 def example_owner(source_bits: Any, fallback: str) -> str:
@@ -15,6 +17,362 @@ def example_owner(source_bits: Any, fallback: str) -> str:
     return fallback
 
 
+def _recipe(
+    key: str,
+    skills: list[str],
+    keywords: list[str],
+    title: str,
+    fixture: str,
+    expected: str,
+    fallback: str,
+    verification: str,
+    source_families: list[str] | None = None,
+) -> dict[str, Any]:
+    return {
+        "key": key,
+        "skills": skills,
+        "keywords": keywords,
+        "title": title,
+        "fixture": fixture,
+        "expected": expected,
+        "fallback": fallback,
+        "verification": verification,
+        "source_families": source_families or [],
+    }
+
+
+def load_framework_recipes() -> list[dict[str, Any]]:
+    from . import pipeline_state as state
+
+    path = state.REPO_ROOT / "sources" / "example-recipes.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return [recipe for recipe in data.get("recipes", []) if isinstance(recipe, dict)]
+
+
+FRAMEWORK_RECIPES: list[dict[str, Any]] = load_framework_recipes()
+
+
+FILLER_SPECIFICITY_TERMS = {
+    "overview",
+    "text",
+    "source concepts",
+    "model integration",
+    "deployment",
+    "symbol",
+    "article",
+    "guide",
+    "collection",
+    "root",
+    "sample",
+}
+
+SPECIFICITY_STOPWORDS = {
+    "and",
+    "apple",
+    "apps",
+    "data",
+    "documentation",
+    "framework",
+    "introduction",
+    "overview",
+    "source",
+    "the",
+    "using",
+    "with",
+}
+
+OPENING_PATTERNS = (
+    "{term} anchors the {recipe} recipe for `{title}`.",
+    "Start `{title}` from the {term} fixture before adding app behavior.",
+    "Make {term} observable first when validating `{title}`.",
+    "Use {term} as the control point for the `{title}` check.",
+    "Exercise `{title}` through {term} before widening the workflow.",
+    "Bind the {term} source cue to the `{title}` verification path.",
+    "Stage the {term} scenario before calling `{title}` from app code.",
+    "Turn {term} into the first checked path for `{title}`.",
+    "Probe `{title}` with {term} before accepting the integration.",
+    "Keep {term} as the named input path for the `{title}` recipe.",
+    "Drive `{title}` from {term} so the result stays reproducible.",
+    "Route the first `{title}` pass through {term}.",
+)
+
+
+def _normalized_text(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
+
+
+def _append(values: list[str], value: Any) -> None:
+    if isinstance(value, str):
+        cleaned = compact_text(value)
+        if cleaned:
+            values.append(cleaned)
+
+
+def _extend(values: list[str], source: Any) -> None:
+    if isinstance(source, list):
+        for item in source:
+            if isinstance(item, dict):
+                _append(values, item.get("title") or item.get("name") or item.get("text") or item.get("url"))
+            else:
+                _append(values, item)
+    elif isinstance(source, dict):
+        for item in source.values():
+            _extend(values, item)
+    else:
+        _append(values, source)
+
+
+def _signature_name(value: str) -> str:
+    head = value.split("(", 1)[0].strip()
+    return head or value
+
+
+def _source_symbols(source_bits: dict[str, Any], relationships: dict[str, list[str]]) -> list[str]:
+    symbols: list[str] = []
+    for key in ("symbols", "apis_or_symbols", "sphinx_symbols"):
+        _extend(symbols, source_bits.get(key))
+    for signature in source_bits.get("sphinx_signatures", []) or []:
+        _append(symbols, _signature_name(str(signature)))
+    declaration = declaration_text(source_bits)
+    if declaration:
+        for token in re.findall(r"`?([A-Za-z_][A-Za-z0-9_.]*)(?:`|\b)", declaration):
+            if any(char.isupper() for char in token) or "." in token:
+                _append(symbols, token)
+    for key in ("related_symbols", "see_also"):
+        _extend(symbols, relationships.get(key))
+    return dedupe_strings(symbols)
+
+
+def _relationship_terms(relationships: dict[str, list[str]]) -> list[str]:
+    terms: list[str] = []
+    for key in ("topic_sections", "related_symbols", "see_also", "parent_topics", "child_topics", "wwdc_resources"):
+        _extend(terms, relationships.get(key))
+    return dedupe_strings(terms)
+
+
+def _metadata_terms(source_bits: dict[str, Any], family: str) -> list[str]:
+    terms: list[str] = []
+    metadata = source_bits.get("metadata") if isinstance(source_bits.get("metadata"), dict) else {}
+    modules = metadata.get("modules")
+    if isinstance(modules, list):
+        for module in modules:
+            if isinstance(module, dict):
+                _append(terms, module.get("name"))
+    for key in ("framework", "module", "package", "example_language", "source_page_type"):
+        _append(terms, source_bits.get(key))
+        _append(terms, metadata.get(key))
+    if family == "python-apple-fm-sdk":
+        _append(terms, "python-apple-fm-sdk")
+    for link in source_bits.get("resource_links", []) or []:
+        if isinstance(link, dict):
+            _append(terms, link.get("kind"))
+    return dedupe_strings(terms)
+
+
+def _specificity_candidate_terms(
+    title: str,
+    tags: list[str],
+    source_bits: dict[str, Any],
+    relationships: dict[str, list[str]],
+    family: str,
+) -> list[str]:
+    terms: list[str] = []
+    _append(terms, title)
+    terms.extend(_source_symbols(source_bits, relationships))
+    terms.extend(_relationship_terms(relationships))
+    for key in ("sphinx_sections", "concepts", "content_cues"):
+        values = source_bits.get(key)
+        if key == "sphinx_sections" and isinstance(values, list):
+            for section in values:
+                if isinstance(section, dict):
+                    _append(terms, section.get("title"))
+                else:
+                    _append(terms, section)
+        else:
+            _extend(terms, values)
+    terms.extend(tags)
+    terms.extend(_metadata_terms(source_bits, family))
+    return dedupe_strings(terms)
+
+
+def _valid_specificity_term(term: str) -> bool:
+    normalized = re.sub(r"\s+", " ", term.strip().lower())
+    if len(normalized) < 3:
+        return False
+    if normalized in FILLER_SPECIFICITY_TERMS or normalized in SPECIFICITY_STOPWORDS:
+        return False
+    if normalized.startswith(("source concepts ", "metadata role ")):
+        return False
+    if any(filler in normalized for filler in FILLER_SPECIFICITY_TERMS if " " in filler):
+        return False
+    if not re.search(r"[a-z0-9]", normalized):
+        return False
+    return True
+
+
+def specificity_terms_for(
+    title: str,
+    tags: list[str],
+    source_bits: dict[str, Any],
+    relationships: dict[str, list[str]],
+    family: str,
+) -> list[str]:
+    terms = [
+        term[:80].rstrip()
+        for term in _specificity_candidate_terms(title, tags, source_bits, relationships, family)
+        if _valid_specificity_term(term)
+    ]
+    return dedupe_strings(terms)[:8]
+
+
+def _context_blob(
+    title: str,
+    tags: list[str],
+    source_bits: dict[str, Any],
+    relationships: dict[str, list[str]],
+    family: str,
+) -> str:
+    parts: list[str] = [title, family, *tags]
+    for key in (
+        "kind",
+        "role",
+        "source_page_type",
+        "wwdc_summary",
+        "transcript_summary",
+        "sphinx_body",
+        "example_language",
+    ):
+        _append(parts, source_bits.get(key))
+    _append(parts, fragment_text(source_bits.get("abstract")))
+    _append(parts, source_discussion_text(source_bits))
+    _append(parts, declaration_text(source_bits))
+    for key in (
+        "sphinx_symbols",
+        "sphinx_signatures",
+        "sphinx_sections",
+        "apis_or_symbols",
+        "concepts",
+        "content_cues",
+        "public_safe_workflows",
+        "public_safe_code_examples",
+        "resource_links",
+    ):
+        _extend(parts, source_bits.get(key))
+    _extend(parts, relationships)
+    raw = " ".join(parts)
+    normalized = _normalized_text(raw)
+    return f"{raw.lower()} {normalized}"
+
+
+def _keyword_matches(blob: str, keyword: str) -> bool:
+    lowered = keyword.lower()
+    normalized = _normalized_text(keyword)
+    return lowered in blob or bool(normalized and normalized in blob)
+
+
+def _recipe_score(recipe: dict[str, Any], owner: str, family: str, tags: list[str], blob: str) -> int:
+    source_families = recipe.get("source_families") or []
+    if source_families and family not in source_families:
+        return 0
+    matches = [keyword for keyword in recipe["keywords"] if _keyword_matches(blob, keyword)]
+    if not matches:
+        return 0
+    score = len(matches) * 3
+    if owner in recipe["skills"]:
+        score += 10
+    if any(skill in tags for skill in recipe["skills"]):
+        score += 3
+    if family in source_families:
+        score += 5
+    return score
+
+
+def matching_recipes(
+    title: str,
+    tags: list[str],
+    source_bits: dict[str, Any],
+    relationships: dict[str, list[str]],
+    owner: str,
+    family: str,
+) -> list[dict[str, Any]]:
+    blob = _context_blob(title, tags, source_bits, relationships, family)
+    scored = [
+        (_recipe_score(recipe, owner, family, tags, blob), index, recipe)
+        for index, recipe in enumerate(FRAMEWORK_RECIPES)
+    ]
+    return [
+        recipe
+        for score, _index, recipe in sorted(scored, key=lambda item: (-item[0], item[1]))
+        if score > 0
+    ]
+
+
+def _curation_level_for(family: str) -> str:
+    if family == "python-apple-fm-sdk":
+        return "python-sdk-curated"
+    if family == "wwdc":
+        return "wwdc-curated"
+    return "framework-recipe"
+
+
+def _derived_from_for(family: str, kind: str, relationships: dict[str, list[str]]) -> str:
+    if family == "python-apple-fm-sdk":
+        return "python-sdk-sphinx-page"
+    if family == "wwdc":
+        return "wwdc-public-safe-distillation"
+    if family not in {"apple-docc"}:
+        return "reviewed-skill-playbook"
+    if kind == "symbol":
+        return "docc-article-discussion"
+    if relationships.get("see_also") or relationships.get("related_symbols"):
+        return "docc-resource-link"
+    return "docc-article-discussion"
+
+
+def _example_kind_for(family: str, kind: str, derived_from: str) -> str:
+    if family == "python-apple-fm-sdk":
+        return "sdk-script"
+    if family == "wwdc":
+        return "wwdc-distillation"
+    if derived_from == "reviewed-skill-playbook":
+        return "playbook-pattern"
+    if derived_from == "docc-resource-link":
+        return "sample-link-workflow"
+    if kind == "symbol":
+        return "api-smoke-test"
+    return "doc-workflow"
+
+
+def _opening_term(terms: list[str], title: str) -> str:
+    title_words = {_normalized_text(token) for token in re.split(r"[^A-Za-z0-9]+", title) if token}
+    for term in terms:
+        normalized = _normalized_text(term)
+        if normalized and normalized not in title_words and (" " in term or "-" in term or term.islower()):
+            return term
+    return terms[0] if terms else title
+
+
+def _recipe_noun(recipe: dict[str, Any]) -> str:
+    return recipe["key"].replace("-", " ")
+
+
+def _opening_sentence(recipe: dict[str, Any], title: str, specificity_terms: list[str]) -> str:
+    term = _opening_term(specificity_terms, title)
+    digest = hashlib.sha256(f"{recipe['key']}|{title}|{term}".encode("utf-8")).hexdigest()
+    pattern = OPENING_PATTERNS[int(digest[:4], 16) % len(OPENING_PATTERNS)]
+    return pattern.format(term=term, recipe=_recipe_noun(recipe), title=title)
+
+
+def _summary_for_recipe(recipe: dict[str, Any], title: str, specificity_terms: list[str]) -> str:
+    opening = _opening_sentence(recipe, title, specificity_terms)
+    return compact_text(
+        f"{opening} Fixture/input: {recipe['fixture']}. "
+        f"Expected success: {recipe['expected']}. "
+        f"Failure/fallback path: {recipe['fallback']}. "
+        f"Verification focus: {recipe['verification']}."
+    )
+
+
 def example_record(
     *,
     title: str,
@@ -23,6 +381,9 @@ def example_record(
     derived_from: str,
     example_kind: str,
     owning_skill: str,
+    curation_level: str,
+    specificity_terms: list[str],
+    verification_focus: str,
 ) -> dict[str, Any]:
     return {
         "title": compact_text(title),
@@ -31,8 +392,41 @@ def example_record(
         "derived_from": derived_from,
         "example_kind": example_kind,
         "owning_skill": owning_skill,
+        "curation_level": curation_level,
+        "specificity_terms": specificity_terms[:8],
+        "verification_focus": compact_text(verification_focus),
         "public_safe": True,
     }
+
+
+def _record_for_recipe(
+    recipe: dict[str, Any],
+    *,
+    title: str,
+    source_url: str,
+    derived_from: str,
+    example_kind: str,
+    owning_skill: str,
+    curation_level: str,
+    specificity_terms: list[str],
+    title_prefix: str = "",
+) -> dict[str, Any]:
+    return example_record(
+        title=f"{title_prefix}{recipe['title']}",
+        summary=_summary_for_recipe(recipe, title, specificity_terms),
+        source_url=source_url,
+        derived_from=derived_from,
+        example_kind=example_kind,
+        owning_skill=owning_skill,
+        curation_level=curation_level,
+        specificity_terms=specificity_terms,
+        verification_focus=recipe["verification"],
+    )
+
+
+def _wwdc_code_example_needed(source_bits: dict[str, Any]) -> bool:
+    language = str(source_bits.get("example_language") or "").strip().lower()
+    return bool(source_bits.get("public_safe_code_examples") or (language and language != "none"))
 
 
 def examples_for(
@@ -54,130 +448,61 @@ def examples_for(
     ).lower()
     family = str(source_bits.get("source_family") or source_family_for_url(source_url)).lower()
     relationships = relationships_for(source_bits)
-    cues = public_source_cues(source_bits, tags)
-    primary = cues[0] if cues else title
-    secondary = cues[1] if len(cues) > 1 else primary
-    output: list[dict[str, Any]] = []
-
-    if family == "python-apple-fm-sdk" or source_bits.get("sphinx_body") or source_bits.get("sphinx_signatures"):
-        symbols = dedupe_strings([*source_bits.get("sphinx_symbols", []), *source_bits.get("sphinx_signatures", [])])
-        target = symbols[0] if symbols else title
-        output.append(
-            example_record(
-                title=f"Script a {title} SDK check",
-                summary=(
-                    f"Create a small Python script for `{target}` that opens the SDK page, runs one prompt or CLI path, "
-                    "captures the response shape, and records the local environment before using the workflow in a larger evaluation."
-                ),
-                source_url=source_url,
-                derived_from="python-sdk-sphinx-page",
-                example_kind="sdk-script",
-                owning_skill=owner,
-            )
+    specificity_terms = specificity_terms_for(title, tags, source_bits, relationships, family)
+    if len(specificity_terms) < 3:
+        return []
+    recipes = matching_recipes(title, tags, source_bits, relationships, owner, family)
+    if not recipes:
+        return []
+    derived_from = _derived_from_for(family, kind, relationships)
+    example_kind = _example_kind_for(family, kind, derived_from)
+    curation_level = _curation_level_for(family)
+    output = [
+        _record_for_recipe(
+            recipes[0],
+            title=title,
+            source_url=source_url,
+            derived_from=derived_from,
+            example_kind=example_kind,
+            owning_skill=owner,
+            curation_level=curation_level,
+            specificity_terms=specificity_terms,
         )
-        if "evaluation" in " ".join([title, *tags, *symbols]).lower() or "guided" in " ".join(symbols).lower():
-            output.append(
-                example_record(
-                    title=f"Turn {title} into a repeatable SDK fixture",
-                    summary=(
-                        "Use the reviewed Python SDK playbook pattern to keep the prompt, expected structured fields, "
-                        "streaming behavior, and pass/fail notes in a fixture that can be rerun locally."
-                    ),
-                    source_url=source_url,
-                    derived_from="reviewed-python-sdk-playbook",
-                    example_kind="playbook-pattern",
-                    owning_skill=owner,
-                )
-            )
-        return output[:2]
-
-    if family == "wwdc" or source_bits.get("wwdc_summary") or source_bits.get("takeaways"):
-        workflows = source_bits.get("public_safe_workflows") or []
-        workflow_summary = workflows[0] if workflows else (
-            f"Use the public-safe distillation for {title} to map the main API concepts to one availability check, one fallback, "
-            "and one regression test before expanding the app feature."
-        )
+    ]
+    if family == "wwdc" and _wwdc_code_example_needed(source_bits):
+        code_recipe = recipes[1] if len(recipes) > 1 else recipes[0]
         output.append(
-            example_record(
-                title=f"Apply the {title} session workflow",
-                summary=workflow_summary,
+            _record_for_recipe(
+                code_recipe,
+                title=title,
                 source_url=source_url,
                 derived_from="wwdc-public-safe-distillation",
-                example_kind="wwdc-distillation",
-                owning_skill=owner,
-            )
-        )
-        code_examples = source_bits.get("public_safe_code_examples") or []
-        if code_examples:
-            output.append(
-                example_record(
-                    title=f"Smoke-test the {title} sample path",
-                    summary=code_examples[0],
-                    source_url=source_url,
-                    derived_from="wwdc-public-safe-distillation",
-                    example_kind="api-smoke-test",
-                    owning_skill=owner,
-                )
-            )
-        return output[:2]
-
-    doc_workflow_kinds = {
-        "article",
-        "collection",
-        "collectiongroup",
-        "guide",
-        "root",
-        "sample",
-        "samplecode",
-        "sample-code",
-        "tutorial",
-    }
-    has_workflow_source = bool(
-        source_discussion_text(source_bits)
-        or relationships.get("topic_sections")
-        or relationships.get("see_also")
-        or relationships.get("related_symbols")
-        or source_bits.get("resources")
-    )
-    if kind in doc_workflow_kinds and has_workflow_source:
-        sections = relationships.get("topic_sections") or relationships.get("see_also") or relationships.get("related_symbols") or []
-        section_note = f" Start with `{sections[0]}` from the source relationships." if sections else ""
-        derived_from = "docc-resource-link" if relationships.get("see_also") or relationships.get("related_symbols") else "docc-article-discussion"
-        output.append(
-            example_record(
-                title=f"Use {title} source workflow",
-                summary=(
-                    f"Use the {title} source discussion to scope a focused {skill_record(owner)['display']} implementation around {primary}. "
-                    f"Add an availability note, one failure path, and a review checkpoint for {secondary}.{section_note}"
-                ),
-                source_url=source_url,
-                derived_from=derived_from,
-                example_kind="sample-link-workflow" if derived_from == "docc-resource-link" else "doc-workflow",
-                owning_skill=owner,
-            )
-        )
-        return output[:1]
-
-    if kind == "symbol" and (
-        source_discussion_text(source_bits)
-        or relationships.get("topic_sections")
-        or relationships.get("related_symbols")
-        or relationships.get("see_also")
-    ):
-        output.append(
-            example_record(
-                title=f"Smoke-test {title} before integration",
-                summary=(
-                    f"Use the declaration and source sections for {title} to write the smallest call-site check around {primary}, "
-                    "then record the captured availability and expected error behavior."
-                ),
-                source_url=source_url,
-                derived_from="docc-article-discussion",
                 example_kind="api-smoke-test",
                 owning_skill=owner,
+                curation_level=curation_level,
+                specificity_terms=specificity_terms,
+                title_prefix="Smoke-test: ",
             )
         )
-    return output[:1]
+    if family == "python-apple-fm-sdk" and any(
+        _keyword_matches(_context_blob(title, tags, source_bits, relationships, family), keyword)
+        for keyword in ("evaluation", "guided", "streaming")
+    ):
+        playbook_recipe = recipes[1] if len(recipes) > 1 else recipes[0]
+        output.append(
+            _record_for_recipe(
+                playbook_recipe,
+                title=title,
+                source_url=source_url,
+                derived_from="reviewed-python-sdk-playbook",
+                example_kind="playbook-pattern",
+                owning_skill=owner,
+                curation_level=curation_level,
+                specificity_terms=specificity_terms,
+                title_prefix="Fixture: ",
+            )
+        )
+    return output[:2]
 
 
 def example_evidence_for(

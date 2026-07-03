@@ -199,6 +199,8 @@ def make_summary(title: str, kind: str, skill: str, tags: list[str], source_bits
             source_summary = compact_text(str(source_bits["sphinx_body"]))[:300]
         if not source_summary and source_bits.get("wwdc_summary"):
             source_summary = compact_text(str(source_bits["wwdc_summary"]))[:300]
+        if not source_summary:
+            source_summary = curated_root_summary(source_bits)
     section_note = ""
     if relationships.get("topic_sections"):
         sections = ", ".join(relationships["topic_sections"][:3])
@@ -206,17 +208,39 @@ def make_summary(title: str, kind: str, skill: str, tags: list[str], source_bits
     if source_summary and source_summary.lower() != title.lower():
         summary = f"{title}: {source_summary.rstrip('.')}.{section_note}"
     elif relationships.get("topic_sections"):
-        summary = f"{title} has captured source sections for {display}: {section_note.replace(' Source sections include ', '').rstrip('.') }."
+        sections = ", ".join(relationships["topic_sections"][:3])
+        summary = f"{title}: source relationships list {sections} for {display} implementation review."
     elif concepts:
-        summary = f"{title} has captured source concepts for {display}: {concepts}."
+        summary = (
+            f"{title}: source metadata identifies {concepts} for {display}; "
+            "verify API shape, availability evidence, and fallback behavior before implementation."
+        )
     elif tags:
-        summary = f"{title} has captured source tags for {display}: {', '.join(tags[:3])}."
+        summary = (
+            f"{title}: source metadata is tagged for {', '.join(tags[:3])} in {display}; "
+            "verify API shape, availability evidence, and fallback behavior before implementation."
+        )
     else:
-        summary = f"{title} is a captured {kind or 'documentation'} source for {display}."
+        summary = ""
     summary = sanitize_generated_summary(compact_text(summary))
-    if len(summary) < 20:
+    if source_summary and len(summary) < 20:
         summary = f"{summary} Source context: {title}."
     return compact_text(summary)[:520]
+
+
+def curated_root_summary(source_bits: dict[str, Any]) -> str:
+    for key in ("root_summary", "curated_root_summary"):
+        summary = fragment_text(source_bits.get(key))
+        if summary:
+            return sanitize_generated_summary(compact_text(summary))
+
+    metadata = source_bits.get("source_metadata") or source_bits.get("metadata")
+    if isinstance(metadata, dict):
+        for key in ("root_summary", "curated_root_summary"):
+            summary = fragment_text(metadata.get(key))
+            if summary:
+                return sanitize_generated_summary(compact_text(summary))
+    return ""
 
 
 SOURCE_TERM_STOPWORDS = {

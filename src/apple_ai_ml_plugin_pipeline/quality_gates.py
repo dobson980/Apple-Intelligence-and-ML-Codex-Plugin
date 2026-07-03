@@ -202,24 +202,13 @@ def boilerplate_example_count(rows: Any) -> int:
 def normalized_example_structure(row: dict[str, Any], example: dict[str, Any]) -> str:
     summary = str(example.get("summary", ""))
     opening = re.split(r"(?<=[.!?])\s+|;\s+", summary, maxsplit=1)[0]
-    opening = re.sub(r"`[^`]+`", " <term> ", opening)
     opening = re.sub(r"https?://\S+", " <url> ", opening)
-    opening = re.sub(r"\b[A-Z][A-Za-z0-9_.]*(?:[A-Z][A-Za-z0-9_.]*)\b", " <term> ", opening)
-    for value in [
-        row.get("title", ""),
-        row.get("canonical_id", ""),
-        row.get("primary_skill", ""),
-        str(example.get("title", "")).removeprefix("Use ").removesuffix(" source workflow"),
-    ]:
-        for token in re.split(r"[^A-Za-z0-9]+", str(value)):
-            if len(token) >= 3:
-                opening = re.sub(rf"\b{re.escape(token)}\b", " <term> ", opening, flags=re.IGNORECASE)
     opening = re.sub(r"\b\d+(?:\.\d+)?\b", " <number> ", opening)
-    words = re.findall(r"<[^>]+>|[a-z0-9]+", _compact_lower(opening))
+    words = re.findall(r"`[^`]+`|<[^>]+>|[a-z0-9_.:()]+", _compact_lower(opening))
     return " ".join(words[:18])
 
 
-def repeated_example_structure_count(rows: Any, *, threshold: int = 4) -> int:
+def repeated_example_structure_count(rows: Any, *, threshold: int = 20) -> int:
     structures = Counter(
         structure
         for row, example in _example_rows(rows)

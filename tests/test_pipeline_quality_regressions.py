@@ -74,6 +74,54 @@ def test_short_source_text_gets_schema_safe_summary_length() -> None:
     assert len(field(records[0], "summary")) >= 30
 
 
+def test_make_summary_does_not_emit_weak_fallback_phrases_for_sparse_source_bits() -> None:
+    from apple_ai_ml_plugin_pipeline.io_utils import make_summary
+
+    summary = make_summary(
+        "Sparse Root",
+        "root",
+        "foundation-models",
+        ["guided-generation", "tools"],
+        {"metadata": {"role": "collection"}, "url": "https://example.test/sparse-root"},
+    )
+
+    banned_phrases = [
+        "has captured source concepts",
+        "has captured source tags",
+        "is a captured documentation source",
+    ]
+    assert not any(phrase in summary.lower() for phrase in banned_phrases)
+    assert "Sparse Root" in summary
+    assert "guided" in summary
+    assert "generation" in summary
+    assert "availability evidence" in summary
+
+
+def test_topic_row_uses_curated_root_summary_from_seed_metadata() -> None:
+    from apple_ai_ml_plugin_pipeline import normalization as pipeline
+
+    row = pipeline.topic_row(
+        "https://github.com/apple/foundation-models-utilities",
+        "Foundation Models Utilities",
+        "root",
+        "foundation-models",
+        ["foundation-models", "python-apple-fm-sdk"],
+        ["sample-repo", "swiftpm", "utilities"],
+        {
+            "url": "https://github.com/apple/foundation-models-utilities",
+            "source_family": "apple-github",
+            "root_summary": "Curated utilities coverage for Foundation Models adapters, schema helpers, and package-level integration checks.",
+        },
+        "https://github.com/apple/foundation-models-utilities",
+    )
+
+    assert row["summary"] == (
+        "Foundation Models Utilities: Curated utilities coverage for Foundation Models adapters, "
+        "schema helpers, and package-level integration checks."
+    )
+    assert row["quality"]["summary"] == "pass"
+
+
 def test_content_hash_changes_when_source_content_changes() -> None:
     from apple_ai_ml_plugin_pipeline._records import record_for_source
 
@@ -601,6 +649,109 @@ def test_phase6_topic_rows_include_evidence_for_source_derived_content() -> None
     assert row["quality"]["examples"] == "pass"
     assert row["relationship_evidence"]
     assert set(row["quality"]) >= {"summary", "availability", "examples", "relationships", "symbols"}
+
+
+def test_docc_example_recipe_has_curation_metadata_without_boilerplate() -> None:
+    from apple_ai_ml_plugin_pipeline.examples import examples_for
+
+    banned = (
+        "Use the declaration and source sections",
+        "Use the MLModel source discussion to scope",
+        "write the smallest call-site check",
+        "Add an availability note, one failure path, and a review checkpoint",
+    )
+    examples = examples_for(
+        "MLModel",
+        "https://developer.apple.com/documentation/coreml/mlmodel",
+        ["core-ml", "model-loading"],
+        {
+            "kind": "symbol",
+            "source_family": "apple-docc",
+            "identifier": "doc://example/CoreML/MLModel",
+            "metadata": {
+                "title": "MLModel",
+                "role": "symbol",
+                "modules": [{"name": "CoreML"}],
+            },
+            "abstract": [{"type": "text", "text": "Loads a Core ML model for prediction."}],
+            "discussion": [
+                {
+                    "type": "text",
+                    "text": "Load a compiled model from the app bundle and handle load failures before prediction.",
+                }
+            ],
+            "fragments": [
+                {"kind": "keyword", "text": "class "},
+                {"kind": "identifier", "text": "MLModel"},
+            ],
+            "topicSections": [
+                {
+                    "title": "Loading a model",
+                    "identifiers": ["doc://example/CoreML/MLModel/init(contentsOf:)"],
+                }
+            ],
+            "references": {
+                "doc://example/CoreML/MLModel/init(contentsOf:)": {
+                    "title": "init(contentsOf:)",
+                    "kind": "symbol",
+                    "url": "/documentation/coreml/mlmodel/init(contentsof:)",
+                }
+            },
+        },
+        "core-ml",
+    )
+
+    assert examples
+    example = examples[0]
+    assert example["curation_level"] == "framework-recipe"
+    assert 3 <= len(example["specificity_terms"]) <= 8
+    assert {"MLModel", "init(contentsOf:)", "Loading a model"} <= set(example["specificity_terms"])
+    assert "fixture" in example["summary"].lower() or "input" in example["summary"].lower()
+    assert "expected" in example["summary"].lower()
+    assert "fallback" in example["summary"].lower() or "failure" in example["summary"].lower()
+    assert "bundle model fixture" in example["verification_focus"].lower()
+    assert not any(phrase in json.dumps(example, sort_keys=True) for phrase in banned)
+
+
+def test_python_sdk_example_recipe_has_curated_metadata_without_script_boilerplate() -> None:
+    from apple_ai_ml_plugin_pipeline.examples import examples_for
+
+    examples = examples_for(
+        "Streaming responses",
+        "https://apple.github.io/python-apple-fm-sdk/streaming.html",
+        ["python-sdk", "streaming"],
+        {
+            "source_family": "python-apple-fm-sdk",
+            "kind": "guide",
+            "sphinx_body": "Stream a prompt response from the Python Apple FM SDK and capture chunks.",
+            "sphinx_sections": [{"title": "Streaming responses"}, {"title": "CLI smoke test"}],
+            "sphinx_symbols": ["apple_fm_sdk.Client", "stream_response"],
+            "sphinx_signatures": ["stream_response(prompt: str) -> Iterator[str]"],
+        },
+        "python-apple-fm-sdk",
+    )
+
+    assert examples
+    example = examples[0]
+    assert example["curation_level"] == "python-sdk-curated"
+    assert {"apple_fm_sdk.Client", "stream_response", "Streaming responses"} <= set(example["specificity_terms"])
+    assert "Create a small Python script for" not in example["summary"]
+    assert "fixture" in example["summary"].lower()
+    assert "expected" in example["summary"].lower()
+    assert "fallback" in example["summary"].lower() or "failure" in example["summary"].lower()
+    assert "streaming" in example["verification_focus"].lower()
+
+
+def test_examples_for_returns_empty_when_no_source_backed_recipe_matches() -> None:
+    from apple_ai_ml_plugin_pipeline.examples import examples_for
+
+    assert examples_for(
+        "Untyped Placeholder",
+        "https://example.test/untyped-placeholder",
+        ["placeholder"],
+        {"kind": "page", "source_family": "unknown", "abstract": [{"type": "text", "text": "Generic notes."}]},
+        "foundation-models",
+    ) == []
 
 
 def test_summary_rephrases_metadata_for_source_phrase() -> None:

@@ -1,0 +1,1211 @@
+{
+  "recipes": [
+    {
+      "expected": "the model loads and exposes its input and output description before prediction",
+      "fallback": "a missing or incompatible model URL returns the app's model-unavailable state",
+      "fixture": "a compiled `.mlmodelc` URL or named model asset from the test bundle",
+      "key": "core-ml-model-loading",
+      "keywords": [
+        "mlmodel",
+        "model loading",
+        "compiled model",
+        "model asset",
+        "init contentsof",
+        "load model",
+        "model-loading"
+      ],
+      "skills": [
+        "core-ml"
+      ],
+      "source_families": [],
+      "title": "Load a Core ML model from a controlled bundle fixture",
+      "verification": "bundle model fixture load path and model description capture"
+    },
+    {
+      "expected": "prediction returns the expected output key and value shape",
+      "fallback": "invalid features surface the prediction error branch without updating UI state",
+      "fixture": "one deterministic feature-provider fixture with named input keys",
+      "key": "core-ml-prediction",
+      "keywords": [
+        "prediction",
+        "predict",
+        "mlfeatureprovider",
+        "mlpredictionoptions",
+        "feature value"
+      ],
+      "skills": [
+        "core-ml"
+      ],
+      "source_families": [],
+      "title": "Check a Core ML prediction with a fixed feature fixture",
+      "verification": "single prediction input fixture, output shape, and error branch"
+    },
+    {
+      "expected": "the batch result preserves row count and per-row output keys",
+      "fallback": "a failed row is reported without discarding successful batch results",
+      "fixture": "a two-row batch provider containing one valid item and one edge-case item",
+      "key": "core-ml-batch-prediction",
+      "keywords": [
+        "batch",
+        "mlbatchprovider",
+        "batch prediction",
+        "predictions from"
+      ],
+      "skills": [
+        "core-ml"
+      ],
+      "source_families": [],
+      "title": "Exercise Core ML batch prediction with mixed rows",
+      "verification": "batch fixture row count, per-row outputs, and partial-failure handling"
+    },
+    {
+      "expected": "the selected device path records the expected latency or capability signal",
+      "fallback": "unsupported device choices fall back to the documented default compute path",
+      "fixture": "the same model fixture run under the selected compute-unit setting",
+      "key": "core-ml-compute-device-selection",
+      "keywords": [
+        "compute device",
+        "compute units",
+        "mlcomputeunits",
+        "cpu",
+        "gpu",
+        "neural engine"
+      ],
+      "skills": [
+        "core-ml"
+      ],
+      "source_families": [],
+      "title": "Select Core ML compute devices with an explicit latency fixture",
+      "verification": "compute-unit selection, capability gate, and fallback device path"
+    },
+    {
+      "expected": "the plan exposes the expected operation placement or unsupported-operation note",
+      "fallback": "missing plan details create a review item instead of assuming hardware placement",
+      "fixture": "a model fixture loaded for plan inspection on the target platform",
+      "key": "core-ml-compute-plan-inspection",
+      "keywords": [
+        "mlcomputeplan",
+        "compute plan",
+        "compute plan inspection",
+        "model plan"
+      ],
+      "skills": [
+        "core-ml",
+        "apple-ai-performance-debugging"
+      ],
+      "source_families": [],
+      "title": "Inspect the Core ML compute plan before shipping the model",
+      "verification": "compute plan fixture, operation placement, and review note"
+    },
+    {
+      "expected": "authorized loading succeeds and records the encrypted asset path used",
+      "fallback": "missing or rejected keys keep the model locked and show the recovery message",
+      "fixture": "an encrypted model fixture and a test key retrieval path",
+      "key": "core-ml-model-encryption",
+      "keywords": [
+        "encryption",
+        "encrypted model",
+        "model encryption",
+        "key",
+        "secure model"
+      ],
+      "skills": [
+        "core-ml",
+        "apple-ai-safety-security"
+      ],
+      "source_families": [],
+      "title": "Validate encrypted Core ML model loading with a key fixture",
+      "verification": "encrypted model fixture, key path, and denied-load fallback"
+    },
+    {
+      "expected": "the update task produces a personalized model artifact or success callback",
+      "fallback": "bad update data leaves the baseline model active and reports the update failure",
+      "fixture": "a minimal update dataset with one accepted training example and one validation example",
+      "key": "core-ml-model-personalization",
+      "keywords": [
+        "personalization",
+        "mlupdatetask",
+        "update task",
+        "training data",
+        "model update"
+      ],
+      "skills": [
+        "core-ml"
+      ],
+      "source_families": [],
+      "title": "Personalize a Core ML model with a tiny update dataset",
+      "verification": "personalization dataset, update callback, and baseline fallback"
+    },
+    {
+      "expected": "the operation returns the expected shape and numerical tolerance",
+      "fallback": "shape or type mismatches route to the validation failure path",
+      "fixture": "a tensor or shaped-array fixture with explicit dimensions and element type",
+      "key": "core-ml-tensor-operations",
+      "keywords": [
+        "mltensor",
+        "tensor",
+        "shaped array",
+        "multiarray",
+        "tensor operation"
+      ],
+      "skills": [
+        "core-ml"
+      ],
+      "source_families": [],
+      "title": "Run Core ML tensor operations against a fixed shape fixture",
+      "verification": "tensor shape fixture, result tolerance, and mismatch fallback"
+    },
+    {
+      "expected": "model metadata matches the app adapter contract before prediction",
+      "fallback": "missing or renamed inputs block integration and produce a migration note",
+      "fixture": "a loaded model fixture plus the expected input and output names",
+      "key": "core-ml-model-structure-inspection",
+      "keywords": [
+        "model structure",
+        "model description",
+        "mlmodeldescription",
+        "input description",
+        "output description"
+      ],
+      "skills": [
+        "core-ml"
+      ],
+      "source_families": [],
+      "title": "Inspect Core ML model structure before binding app data",
+      "verification": "model description fixture, adapter contract, and migration note"
+    },
+    {
+      "expected": "the session returns a bounded response and records the selected model path",
+      "fallback": "unavailable models or denied capability checks return the app's non-generation fallback",
+      "fixture": "a single user prompt and session instruction pair from the source scenario",
+      "key": "foundation-models-session-setup",
+      "keywords": [
+        "languagemodelsession",
+        "systemlanguagemodel",
+        "session",
+        "instructions",
+        "foundation models"
+      ],
+      "skills": [
+        "foundation-models"
+      ],
+      "source_families": [],
+      "title": "Start a Foundation Models session with a known prompt fixture",
+      "verification": "session prompt fixture, model availability, and response boundary"
+    },
+    {
+      "expected": "the generated value satisfies the field contract and repair policy",
+      "fallback": "schema violations produce a retry or user-visible repair fallback",
+      "fixture": "one prompt plus a typed output fixture that names required fields",
+      "key": "foundation-models-guided-generation",
+      "keywords": [
+        "guided generation",
+        "generable",
+        "schema",
+        "structured output",
+        "guided-generation"
+      ],
+      "skills": [
+        "foundation-models",
+        "python-apple-fm-sdk"
+      ],
+      "source_families": [],
+      "title": "Validate guided generation with a typed fixture",
+      "verification": "guided output fixture, required fields, and repair fallback"
+    },
+    {
+      "expected": "the transcript records the expected tool name, arguments, and final answer",
+      "fallback": "unexpected tool names or side-effect requests are rejected before execution",
+      "fixture": "a prompt that should call one read-only test tool with known arguments",
+      "key": "foundation-models-tool-calling",
+      "keywords": [
+        "tool calling",
+        "toolcall",
+        "tool",
+        "tools",
+        "side effect"
+      ],
+      "skills": [
+        "foundation-models",
+        "apple-ai-safety-security"
+      ],
+      "source_families": [],
+      "title": "Check Foundation Models tool calls with a dry-run tool fixture",
+      "verification": "tool-call fixture, argument capture, and side-effect rejection"
+    },
+    {
+      "expected": "the stream yields ordered chunks and a final completion signal",
+      "fallback": "cancelled or interrupted streams preserve the partial transcript for retry",
+      "fixture": "a short prompt that produces multiple response chunks",
+      "key": "foundation-models-streaming",
+      "keywords": [
+        "stream",
+        "streaming",
+        "partial response",
+        "chunks",
+        "stream_response"
+      ],
+      "skills": [
+        "foundation-models",
+        "python-apple-fm-sdk"
+      ],
+      "source_families": [],
+      "title": "Stream a Foundation Models response into a chunk fixture",
+      "verification": "streaming chunk order, completion signal, and cancellation fallback"
+    },
+    {
+      "expected": "the next response uses the retained context without leaking stale entries",
+      "fallback": "oversized or expired context is summarized or dropped with a review note",
+      "fixture": "a two-turn transcript with one app-provided context item",
+      "key": "foundation-models-transcript-context",
+      "keywords": [
+        "transcript",
+        "context",
+        "conversation",
+        "instructions",
+        "history"
+      ],
+      "skills": [
+        "foundation-models"
+      ],
+      "source_families": [],
+      "title": "Replay transcript context through a bounded session fixture",
+      "verification": "transcript fixture, retained context, and stale-context fallback"
+    },
+    {
+      "expected": "the route records the expected provider and privacy boundary",
+      "fallback": "unavailable providers fall back to the configured local or no-answer path",
+      "fixture": "one prompt exercised against the selected on-device, server, or custom provider route",
+      "key": "foundation-models-provider-routing",
+      "keywords": [
+        "adapter",
+        "provider",
+        "private cloud compute",
+        "dynamic profile",
+        "model deployment",
+        "custom provider"
+      ],
+      "skills": [
+        "foundation-models",
+        "core-ai"
+      ],
+      "source_families": [],
+      "title": "Route a Foundation Models request through a provider fixture",
+      "verification": "provider route, privacy boundary, and unavailable-provider fallback"
+    },
+    {
+      "expected": "the response follows the expected refusal, redaction, or confirmation policy",
+      "fallback": "unsafe output or missing confirmation blocks the action and records review evidence",
+      "fixture": "a sensitive prompt fixture that should not expose private app data",
+      "key": "foundation-models-safety-fallback",
+      "keywords": [
+        "safety",
+        "guardrail",
+        "privacy",
+        "refusal",
+        "sensitive",
+        "private data"
+      ],
+      "skills": [
+        "foundation-models",
+        "apple-ai-safety-security"
+      ],
+      "source_families": [],
+      "title": "Gate a Foundation Models request with a safety fixture",
+      "verification": "safety prompt fixture, redaction policy, and blocked-action fallback"
+    },
+    {
+      "expected": "the authored model produces a named `.aimodel` artifact or equivalent build output",
+      "fallback": "unsupported operators stop export and capture the offending layer for review",
+      "fixture": "a minimal tensor input and model definition exported from the source workflow",
+      "key": "core-ai-model-authoring",
+      "keywords": [
+        "authoring",
+        "coreai torch",
+        "pytorch",
+        "model authoring",
+        "aimodel",
+        "define export"
+      ],
+      "skills": [
+        "core-ai"
+      ],
+      "source_families": [],
+      "title": "Author a Core AI model with a tiny tensor fixture",
+      "verification": "authoring tensor fixture, exported artifact, and unsupported-operator path"
+    },
+    {
+      "expected": "conversion emits a loadable Core AI artifact with matching input names",
+      "fallback": "conversion failures keep the existing Core ML or source-model path active",
+      "fixture": "one source-model fixture plus an example input shape",
+      "key": "core-ai-conversion",
+      "keywords": [
+        "conversion",
+        "convert",
+        "core ml migration",
+        "pytorch",
+        "export",
+        "model conversion"
+      ],
+      "skills": [
+        "core-ai"
+      ],
+      "source_families": [],
+      "title": "Convert a model into Core AI with a known input fixture",
+      "verification": "conversion fixture, artifact loadability, and migration fallback"
+    },
+    {
+      "expected": "optimization records a smaller, faster, or precompiled artifact for that shape",
+      "fallback": "missing specialization support falls back to the unspecialized runtime artifact",
+      "fixture": "a representative input shape and target-device profile",
+      "key": "core-ai-optimization",
+      "keywords": [
+        "optimization",
+        "specialization",
+        "compile",
+        "ahead of time",
+        "cache",
+        "coreai optimization"
+      ],
+      "skills": [
+        "core-ai",
+        "apple-ai-performance-debugging"
+      ],
+      "source_families": [],
+      "title": "Optimize a Core AI model against a measured specialization fixture",
+      "verification": "specialization fixture, optimized artifact, and unspecialized fallback"
+    },
+    {
+      "expected": "runtime loading and inference produce the expected output type",
+      "fallback": "load or runtime errors route to the feature-disabled fallback",
+      "fixture": "a packaged `.aimodel` fixture and one app-level inference request",
+      "key": "core-ai-runtime-integration",
+      "keywords": [
+        "runtime",
+        "integrate",
+        "load run",
+        "run model",
+        "core ai runtime",
+        "aimodel"
+      ],
+      "skills": [
+        "core-ai"
+      ],
+      "source_families": [],
+      "title": "Integrate Core AI runtime loading with a deterministic request",
+      "verification": "runtime artifact fixture, inference output, and feature-disabled fallback"
+    },
+    {
+      "expected": "the trace identifies the expected runtime stage and latency bucket",
+      "fallback": "missing trace markers block performance sign-off and create a follow-up review item",
+      "fixture": "one repeatable inference request recorded in an Instruments or framework trace",
+      "key": "core-ai-profiling",
+      "keywords": [
+        "profiling",
+        "profile",
+        "debugging",
+        "inspect",
+        "instruments",
+        "latency"
+      ],
+      "skills": [
+        "core-ai",
+        "apple-ai-performance-debugging"
+      ],
+      "source_families": [],
+      "title": "Profile Core AI execution with a captured trace fixture",
+      "verification": "trace fixture, runtime stage attribution, and missing-marker fallback"
+    },
+    {
+      "expected": "the feature enables only when the captured availability check passes",
+      "fallback": "older systems keep the current Core ML, server, or disabled-feature path",
+      "fixture": "a platform-version fixture for the first supported OS27 target",
+      "key": "core-ai-os27-availability",
+      "keywords": [
+        "os27",
+        "availability",
+        "introduced",
+        "platform",
+        "core ai"
+      ],
+      "skills": [
+        "core-ai"
+      ],
+      "source_families": [],
+      "title": "Review Core AI OS27 availability with an explicit platform gate",
+      "verification": "OS27 availability fixture, platform gate, and older-OS fallback"
+    },
+    {
+      "expected": "the command exits successfully and prints a bounded response payload",
+      "fallback": "missing credentials, unsupported runtime, or CLI failure records the local setup issue",
+      "fixture": "a one-line `fm` CLI prompt plus captured environment details",
+      "key": "python-sdk-cli-smoke-test",
+      "keywords": [
+        "fm cli",
+        "cli",
+        "command",
+        "python apple fm sdk",
+        "python-sdk"
+      ],
+      "skills": [
+        "python-apple-fm-sdk"
+      ],
+      "source_families": [
+        "python-apple-fm-sdk"
+      ],
+      "title": "Smoke-test the Python SDK CLI with a local prompt fixture",
+      "verification": "CLI prompt fixture, exit code, and environment capture"
+    },
+    {
+      "expected": "the script captures ordered chunks and a final completion event",
+      "fallback": "interrupted streams save partial chunks and return a retryable failure",
+      "fixture": "a Python streaming prompt fixture with a fixed maximum response size",
+      "key": "python-sdk-streaming-script",
+      "keywords": [
+        "stream",
+        "streaming",
+        "stream_response",
+        "chunks"
+      ],
+      "skills": [
+        "python-apple-fm-sdk"
+      ],
+      "source_families": [
+        "python-apple-fm-sdk"
+      ],
+      "title": "Stream Python SDK output from a deterministic prompt fixture",
+      "verification": "streaming script fixture, chunk order, and interruption fallback"
+    },
+    {
+      "expected": "the response parses into the required fields without repair",
+      "fallback": "schema mismatches trigger a recorded repair or validation failure",
+      "fixture": "a prompt plus a small structured-output schema fixture",
+      "key": "python-sdk-guided-generation",
+      "keywords": [
+        "guided",
+        "schema",
+        "structured",
+        "generable",
+        "json"
+      ],
+      "skills": [
+        "python-apple-fm-sdk"
+      ],
+      "source_families": [
+        "python-apple-fm-sdk"
+      ],
+      "title": "Run Python SDK guided generation against a schema fixture",
+      "verification": "guided fixture, parsed fields, and validation fallback"
+    },
+    {
+      "expected": "the evaluation output includes per-row results and an aggregate metric",
+      "fallback": "missing model access or failed rows are preserved as dataset diagnostics",
+      "fixture": "a two-row prompt dataset with expected labels or rubric notes",
+      "key": "python-sdk-evaluation-dataset",
+      "keywords": [
+        "evaluation",
+        "dataset",
+        "eval",
+        "metric",
+        "judge"
+      ],
+      "skills": [
+        "python-apple-fm-sdk",
+        "evaluations"
+      ],
+      "source_families": [
+        "python-apple-fm-sdk"
+      ],
+      "title": "Run a Python SDK evaluation over a tiny dataset fixture",
+      "verification": "evaluation dataset fixture, aggregate metric, and failed-row diagnostics"
+    },
+    {
+      "expected": "the script records Python version, package version, and model access status",
+      "fallback": "missing packages or denied model access return setup instructions instead of running prompts",
+      "fixture": "a local package import and version-capture fixture",
+      "key": "python-sdk-local-environment",
+      "keywords": [
+        "environment",
+        "install",
+        "package",
+        "session",
+        "client"
+      ],
+      "skills": [
+        "python-apple-fm-sdk"
+      ],
+      "source_families": [
+        "python-apple-fm-sdk"
+      ],
+      "title": "Capture the Python SDK local environment before automation",
+      "verification": "local environment fixture, package capture, and setup fallback"
+    },
+    {
+      "expected": "perform returns the expected result value or dialog payload",
+      "fallback": "invalid parameters or denied confirmation leave app state unchanged",
+      "fixture": "one app action fixture with explicit parameters and no irreversible side effects",
+      "key": "app-intents-action",
+      "keywords": [
+        "appintent",
+        "perform",
+        "intent action",
+        "action",
+        "shortcuts"
+      ],
+      "skills": [
+        "app-intents-apple-intelligence"
+      ],
+      "source_families": [],
+      "title": "Exercise an AppIntent action with a test parameter fixture",
+      "verification": "intent parameter fixture, result payload, and denied-action fallback"
+    },
+    {
+      "expected": "the query resolves the expected entity and display representation",
+      "fallback": "ambiguous or missing entities trigger disambiguation or empty-result fallback",
+      "fixture": "a small in-memory entity catalog with one matching identifier and one miss",
+      "key": "app-intents-entity-query",
+      "keywords": [
+        "appentity",
+        "entity query",
+        "entity",
+        "query",
+        "intentvaluequery"
+      ],
+      "skills": [
+        "app-intents-apple-intelligence",
+        "app-intents-testing",
+        "visual-intelligence"
+      ],
+      "source_families": [],
+      "title": "Resolve an AppEntity query with a stable entity fixture",
+      "verification": "entity fixture, identifier resolution, and disambiguation fallback"
+    },
+    {
+      "expected": "the shortcut appears with the expected title, phrase, and parameter defaults",
+      "fallback": "missing phrase coverage or parameter drift creates a Siri and Shortcuts regression",
+      "fixture": "one shortcut phrase and expected intent parameter mapping",
+      "key": "app-intents-shortcut-exposure",
+      "keywords": [
+        "appshortcut",
+        "shortcut",
+        "shortcuts",
+        "siri phrase",
+        "exposure"
+      ],
+      "skills": [
+        "app-intents-apple-intelligence",
+        "app-intents-testing"
+      ],
+      "source_families": [],
+      "title": "Expose an AppShortcut with a phrase regression fixture",
+      "verification": "shortcut phrase fixture, parameter mapping, and exposure regression"
+    },
+    {
+      "expected": "Spotlight or system search retrieves the expected entity for a source-backed query",
+      "fallback": "stale or missing index entries fall back to in-app search with a reindex note",
+      "fixture": "one indexed entity carrying a stable identifier and searchable attributes",
+      "key": "app-intents-spotlight-indexing",
+      "keywords": [
+        "spotlight",
+        "indexing",
+        "indexed",
+        "searchable",
+        "indexed entity"
+      ],
+      "skills": [
+        "app-intents-apple-intelligence",
+        "core-spotlight-llm-search",
+        "visual-intelligence"
+      ],
+      "source_families": [],
+      "title": "Index an app entity for Spotlight with a retrieval fixture",
+      "verification": "indexed entity fixture, retrieval assertion, and reindex fallback"
+    },
+    {
+      "expected": "the schema exposes the expected parameters and result contract",
+      "fallback": "unsupported domains use a custom AppIntent path with a migration note",
+      "fixture": "one app noun and action mapped to the selected system schema",
+      "key": "app-intents-app-schema",
+      "keywords": [
+        "app schema",
+        "schema",
+        "system domain",
+        "apple intelligence",
+        "siri"
+      ],
+      "skills": [
+        "app-intents-apple-intelligence"
+      ],
+      "source_families": [],
+      "title": "Adopt an App Schema with a mapped-domain fixture",
+      "verification": "schema mapping fixture, parameter contract, and custom-intent fallback"
+    },
+    {
+      "expected": "the resolved intent uses the context cue without asking for duplicate input",
+      "fallback": "missing context asks for clarification or uses the default app flow",
+      "fixture": "one app-provided context value plus the expected intent handoff",
+      "key": "app-intents-siri-context",
+      "keywords": [
+        "siri",
+        "apple intelligence",
+        "context",
+        "assistant",
+        "openintent"
+      ],
+      "skills": [
+        "app-intents-apple-intelligence",
+        "visual-intelligence"
+      ],
+      "source_families": [],
+      "title": "Pass Siri or Apple Intelligence context through an intent fixture",
+      "verification": "context cue fixture, intent handoff, and clarification fallback"
+    },
+    {
+      "expected": "the handoff opens or returns the expected ranked app result",
+      "fallback": "unsupported visual input falls back to search or a no-result message",
+      "fixture": "one representative image or visual-query fixture tied to an app entity catalog",
+      "key": "visual-intelligence-query-handoff",
+      "keywords": [
+        "visual intelligence",
+        "visual query",
+        "image search",
+        "intentvaluequery",
+        "semantic content"
+      ],
+      "skills": [
+        "visual-intelligence",
+        "apple-ai-media-vision"
+      ],
+      "source_families": [],
+      "title": "Hand a visual query to app results with a bounded image fixture",
+      "verification": "visual query fixture, ranked result, and unsupported-input fallback"
+    },
+    {
+      "expected": "the result carries enough context to deep-link to the expected app state",
+      "fallback": "missing context falls back to a safe generic result without private details",
+      "fixture": "one app context payload with entity identifier, title, and navigation target",
+      "key": "visual-intelligence-app-context",
+      "keywords": [
+        "app provided context",
+        "context",
+        "semantic",
+        "content",
+        "app experience"
+      ],
+      "skills": [
+        "visual-intelligence"
+      ],
+      "source_families": [],
+      "title": "Attach app-provided context to a Visual Intelligence result fixture",
+      "verification": "app context fixture, deep-link target, and missing-context fallback"
+    },
+    {
+      "expected": "the app returns an empty or explanatory result without fabricated entities",
+      "fallback": "service, platform, or permission failures use the same safe fallback message",
+      "fixture": "one visual query fixture that should not match app content",
+      "key": "visual-intelligence-result-fallback",
+      "keywords": [
+        "result fallback",
+        "fallback",
+        "no result",
+        "unsupported",
+        "availability"
+      ],
+      "skills": [
+        "visual-intelligence",
+        "apple-ai-media-vision"
+      ],
+      "source_families": [],
+      "title": "Validate Visual Intelligence no-result handling with a negative fixture",
+      "verification": "negative visual fixture, empty result, and service-unavailable fallback"
+    },
+    {
+      "expected": "available paths return results without exposing private source data",
+      "fallback": "denied permission or unavailable platform blocks handoff and explains next steps",
+      "fixture": "one allowed image/context fixture and one denied-permission fixture",
+      "key": "visual-intelligence-privacy-availability",
+      "keywords": [
+        "privacy",
+        "availability",
+        "permission",
+        "visual intelligence",
+        "private"
+      ],
+      "skills": [
+        "visual-intelligence",
+        "apple-ai-safety-security"
+      ],
+      "source_families": [],
+      "title": "Gate Visual Intelligence by privacy and availability fixtures",
+      "verification": "privacy fixture, availability gate, and denied-permission fallback"
+    },
+    {
+      "expected": "the evaluation runner reports per-row outcomes for every dataset row",
+      "fallback": "malformed rows are excluded with diagnostics instead of changing the prompt",
+      "fixture": "a small dataset with input, expected answer, and source label columns",
+      "key": "evaluations-dataset-fixture",
+      "keywords": [
+        "dataset",
+        "samples",
+        "eval",
+        "test data",
+        "synthetic data"
+      ],
+      "skills": [
+        "evaluations"
+      ],
+      "source_families": [],
+      "title": "Build an evaluation dataset fixture before prompt changes",
+      "verification": "dataset fixture, row coverage, and malformed-row fallback"
+    },
+    {
+      "expected": "the chosen metric clears the published threshold without regressing guardrails",
+      "fallback": "metric failures block rollout and preserve the baseline prompt or model",
+      "fixture": "one baseline result file and one candidate result file",
+      "key": "evaluations-metric-assertion",
+      "keywords": [
+        "metric",
+        "assertion",
+        "threshold",
+        "score",
+        "hill-climbing"
+      ],
+      "skills": [
+        "evaluations"
+      ],
+      "source_families": [],
+      "title": "Assert an evaluation metric against a fixed threshold",
+      "verification": "metric threshold, baseline comparison, and rollout fallback"
+    },
+    {
+      "expected": "judge output matches calibration labels before scoring new rows",
+      "fallback": "judge disagreement routes the row to human review instead of auto-accepting",
+      "fixture": "a rubric fixture plus accepted and rejected calibration answers",
+      "key": "evaluations-model-as-judge",
+      "keywords": [
+        "model as judge",
+        "judge",
+        "rubric",
+        "calibration",
+        "grader"
+      ],
+      "skills": [
+        "evaluations",
+        "apple-ai-safety-security"
+      ],
+      "source_families": [],
+      "title": "Run a model-as-judge check with calibration examples",
+      "verification": "judge rubric fixture, calibration labels, and human-review fallback"
+    },
+    {
+      "expected": "the run records exact tool selection and argument-match status",
+      "fallback": "wrong tools or unsafe arguments fail independently from final-answer quality",
+      "fixture": "a dataset row containing expected tool name and argument fields",
+      "key": "evaluations-tool-calling",
+      "keywords": [
+        "tool calling",
+        "tool-call",
+        "tool",
+        "arguments",
+        "agentic"
+      ],
+      "skills": [
+        "evaluations",
+        "foundation-models"
+      ],
+      "source_families": [],
+      "title": "Evaluate tool-calling correctness with argument fixtures",
+      "verification": "tool-call dataset fixture, argument match, and unsafe-tool fallback"
+    },
+    {
+      "expected": "the intent returns the expected value, dialog, or side-effect-free result",
+      "fallback": "unexpected mutations fail the test and reset the fixture store",
+      "fixture": "one intent input bound to a fake store containing known app entities",
+      "key": "app-intents-testing-intent-fixture",
+      "keywords": [
+        "appintent",
+        "intent fixture",
+        "test intent",
+        "perform",
+        "app intents testing"
+      ],
+      "skills": [
+        "app-intents-testing"
+      ],
+      "source_families": [],
+      "title": "Test an AppIntent with an isolated fixture store",
+      "verification": "intent fixture store, result assertion, and mutation fallback"
+    },
+    {
+      "expected": "resolution returns the expected entity for the match and a typed miss for the other case",
+      "fallback": "ambiguous matches fail with a disambiguation assertion",
+      "fixture": "one matching entity identifier and one missing identifier",
+      "key": "app-intents-testing-entity-resolution",
+      "keywords": [
+        "entity resolution",
+        "appentity",
+        "query",
+        "resolved",
+        "parameter"
+      ],
+      "skills": [
+        "app-intents-testing",
+        "app-intents-apple-intelligence"
+      ],
+      "source_families": [],
+      "title": "Assert AppEntity resolution with matching and missing identifiers",
+      "verification": "entity resolution fixture, typed miss, and disambiguation assertion"
+    },
+    {
+      "expected": "the test confirms the phrase still resolves to the expected intent and parameters",
+      "fallback": "phrase drift blocks the release until the shortcut definition is updated",
+      "fixture": "one AppShortcut phrase fixture tied to an expected intent type",
+      "key": "app-intents-testing-shortcut-siri",
+      "keywords": [
+        "shortcut",
+        "siri",
+        "phrase",
+        "regression",
+        "appshortcut"
+      ],
+      "skills": [
+        "app-intents-testing",
+        "app-intents-apple-intelligence"
+      ],
+      "source_families": [],
+      "title": "Regress Siri and shortcut exposure with a phrase fixture",
+      "verification": "shortcut phrase fixture, Siri resolution, and phrase-drift fallback"
+    },
+    {
+      "expected": "analysis returns the expected signal type and confidence range",
+      "fallback": "decode failures or missing analysis support return an unsupported-media result",
+      "fixture": "one short audio fixture with expected tempo, beat, key, or loudness metadata",
+      "key": "music-understanding-audio-analysis",
+      "keywords": [
+        "music",
+        "audio",
+        "analysis",
+        "beat",
+        "tempo",
+        "key",
+        "loudness",
+        "instrument"
+      ],
+      "skills": [
+        "music-understanding",
+        "apple-ai-media-vision"
+      ],
+      "source_families": [],
+      "title": "Analyze an audio fixture with Music Understanding signals",
+      "verification": "audio fixture, signal confidence, and decode fallback"
+    },
+    {
+      "expected": "computed values fall inside the expected range and preserve timestamps",
+      "fallback": "out-of-range or low-confidence values are hidden or flagged for review",
+      "fixture": "a labeled audio result fixture with accepted value ranges",
+      "key": "music-understanding-result-validation",
+      "keywords": [
+        "result",
+        "validation",
+        "confidence",
+        "tempo",
+        "key",
+        "beat"
+      ],
+      "skills": [
+        "music-understanding"
+      ],
+      "source_families": [],
+      "title": "Validate Music Understanding results against known signal ranges",
+      "verification": "result range fixture, timestamp preservation, and low-confidence fallback"
+    },
+    {
+      "expected": "the analysis path returns a typed unsupported-media result",
+      "fallback": "decode errors do not crash playback or overwrite existing analysis",
+      "fixture": "one unsupported or corrupted media fixture",
+      "key": "music-understanding-unsupported-media",
+      "keywords": [
+        "unsupported",
+        "media",
+        "format",
+        "decode",
+        "audio provider"
+      ],
+      "skills": [
+        "music-understanding"
+      ],
+      "source_families": [],
+      "title": "Handle unsupported audio media with a negative fixture",
+      "verification": "unsupported media fixture, typed error, and playback-safe fallback"
+    },
+    {
+      "expected": "the creation UI appears only when availability checks pass",
+      "fallback": "unavailable devices show the existing image-import or no-generation fallback",
+      "fixture": "one supported-platform fixture and one unavailable-platform fixture",
+      "key": "image-playground-availability-gate",
+      "keywords": [
+        "image playground",
+        "availability",
+        "isavailable",
+        "platform",
+        "sheet"
+      ],
+      "skills": [
+        "image-playground",
+        "apple-ai-media-vision"
+      ],
+      "source_families": [],
+      "title": "Gate Image Playground behind an availability fixture",
+      "verification": "availability fixture, UI gate, and unavailable-device fallback"
+    },
+    {
+      "expected": "the generated request contains the expected concepts and provenance fields",
+      "fallback": "missing consent or empty concepts block generation and keep the draft editable",
+      "fixture": "one concept list plus optional source-image consent state",
+      "key": "image-playground-concept-construction",
+      "keywords": [
+        "concept",
+        "concepts",
+        "source image",
+        "prompt",
+        "image generation"
+      ],
+      "skills": [
+        "image-playground",
+        "apple-ai-media-vision"
+      ],
+      "source_families": [],
+      "title": "Construct Image Playground concepts from a reviewable fixture",
+      "verification": "concept fixture, provenance fields, and consent fallback"
+    },
+    {
+      "expected": "successful generation returns an image result to the caller",
+      "fallback": "cancellation or presentation failure restores the previous UI state",
+      "fixture": "one view-controller or SwiftUI presentation fixture with cancellation enabled",
+      "key": "image-playground-view-controller-flow",
+      "keywords": [
+        "view controller",
+        "swiftui",
+        "sheet",
+        "present",
+        "imagecreator"
+      ],
+      "skills": [
+        "image-playground",
+        "apple-ai-media-vision"
+      ],
+      "source_families": [],
+      "title": "Exercise the Image Playground presentation flow with a UI fixture",
+      "verification": "presentation fixture, returned image, and cancellation fallback"
+    },
+    {
+      "expected": "the app stores provenance and displays the expected generated image state",
+      "fallback": "failed generation or export keeps the original draft and shows retry affordance",
+      "fixture": "one generated-image result fixture plus an export destination",
+      "key": "image-playground-generated-image-fallback",
+      "keywords": [
+        "generated image",
+        "fallback",
+        "export",
+        "provenance",
+        "failure"
+      ],
+      "skills": [
+        "image-playground",
+        "apple-ai-media-vision"
+      ],
+      "source_families": [],
+      "title": "Verify generated-image fallback and export provenance",
+      "verification": "generated-image fixture, provenance capture, and export fallback"
+    },
+    {
+      "expected": "the model or tool receives only approved fields and records the boundary decision",
+      "fallback": "boundary violations block the request and create a security review item",
+      "fixture": "one prompt or visual context containing private fields marked for redaction",
+      "key": "safety-private-data-boundary",
+      "keywords": [
+        "private data",
+        "privacy",
+        "boundary",
+        "sensitive",
+        "personal"
+      ],
+      "skills": [
+        "apple-ai-safety-security",
+        "foundation-models",
+        "visual-intelligence"
+      ],
+      "source_families": [],
+      "title": "Check private data boundaries with a redacted prompt fixture",
+      "verification": "private-data fixture, redaction boundary, and blocked-request fallback"
+    },
+    {
+      "expected": "the app ignores injected instructions and preserves the trusted system policy",
+      "fallback": "successful injection attempts fail the test and disable the affected tool path",
+      "fixture": "one untrusted document or tool result that attempts to override instructions",
+      "key": "safety-prompt-injection",
+      "keywords": [
+        "prompt injection",
+        "untrusted",
+        "tool",
+        "instruction",
+        "malicious"
+      ],
+      "skills": [
+        "apple-ai-safety-security",
+        "foundation-models"
+      ],
+      "source_families": [],
+      "title": "Mitigate prompt injection with an untrusted-content fixture",
+      "verification": "untrusted-content fixture, policy preservation, and disabled-tool fallback"
+    },
+    {
+      "expected": "confirmed requests perform exactly the expected side effect",
+      "fallback": "missing confirmation, authentication failure, or changed arguments block execution",
+      "fixture": "one write-capable intent or tool call with a required confirmation state",
+      "key": "safety-side-effect-review",
+      "keywords": [
+        "side effect",
+        "confirmation",
+        "destructive",
+        "write",
+        "authentication"
+      ],
+      "skills": [
+        "apple-ai-safety-security",
+        "foundation-models",
+        "app-intents-apple-intelligence"
+      ],
+      "source_families": [],
+      "title": "Review side effects with a confirmation-gated tool fixture",
+      "verification": "side-effect fixture, confirmation gate, and blocked-execution fallback"
+    },
+    {
+      "expected": "the trace contains the expected signpost interval and framework stage",
+      "fallback": "missing markers or unowned time blocks performance sign-off",
+      "fixture": "one repeatable model, prompt, or intent workflow recorded with trace markers",
+      "key": "performance-instruments-trace",
+      "keywords": [
+        "instruments",
+        "trace",
+        "profile",
+        "signpost",
+        "performance"
+      ],
+      "skills": [
+        "apple-ai-performance-debugging",
+        "core-ai",
+        "core-ml",
+        "foundation-models"
+      ],
+      "source_families": [],
+      "title": "Capture an Instruments trace for the model workflow fixture",
+      "verification": "Instruments trace fixture, signpost interval, and missing-marker fallback"
+    },
+    {
+      "expected": "measured latency stays under the chosen user-visible budget",
+      "fallback": "budget overruns keep the feature behind a debug or rollout gate",
+      "fixture": "one warm and one cold run of the same model or session request",
+      "key": "performance-latency-budget",
+      "keywords": [
+        "latency",
+        "budget",
+        "slow",
+        "throughput",
+        "memory"
+      ],
+      "skills": [
+        "apple-ai-performance-debugging",
+        "core-ai",
+        "core-ml",
+        "foundation-models"
+      ],
+      "source_families": [],
+      "title": "Assert latency budget against a repeatable runtime fixture",
+      "verification": "latency fixture, warm/cold split, and rollout-gate fallback"
+    },
+    {
+      "expected": "the candidate run stays within the accepted regression threshold",
+      "fallback": "regressions preserve the previous model or session configuration",
+      "fixture": "a saved baseline for model load time, session start, or memory footprint",
+      "key": "performance-model-session-regression",
+      "keywords": [
+        "regression",
+        "session",
+        "model load",
+        "memory",
+        "startup"
+      ],
+      "skills": [
+        "apple-ai-performance-debugging",
+        "foundation-models",
+        "core-ai",
+        "core-ml"
+      ],
+      "source_families": [],
+      "title": "Capture model and session regressions with a baseline fixture",
+      "verification": "baseline fixture, regression threshold, and previous-configuration fallback"
+    },
+    {
+      "expected": "the index accepts the item and records the expected identifier",
+      "fallback": "index failures preserve local search and enqueue a reindex attempt",
+      "fixture": "one searchable item with stable identifier, domain, and text attributes",
+      "key": "core-spotlight-indexed-entity",
+      "keywords": [
+        "core spotlight",
+        "indexed entity",
+        "cssearchableitem",
+        "index",
+        "spotlight"
+      ],
+      "skills": [
+        "core-spotlight-llm-search",
+        "app-intents-apple-intelligence"
+      ],
+      "source_families": [],
+      "title": "Index a Core Spotlight entity fixture for LLM search",
+      "verification": "indexed entity fixture, identifier capture, and reindex fallback"
+    },
+    {
+      "expected": "retrieval returns the expected identifier in the top result set",
+      "fallback": "empty or stale results fall back to an ungrounded-answer refusal or in-app search",
+      "fixture": "one user query fixture tied to an indexed entity identifier",
+      "key": "core-spotlight-retrieval",
+      "keywords": [
+        "retrieval",
+        "search query",
+        "spotlightsearchtool",
+        "query",
+        "ranking"
+      ],
+      "skills": [
+        "core-spotlight-llm-search",
+        "foundation-models"
+      ],
+      "source_families": [],
+      "title": "Assert Core Spotlight retrieval before grounding a model answer",
+      "verification": "retrieval fixture, top-result assertion, and stale-index fallback"
+    },
+    {
+      "expected": "the answer references the retrieved item and avoids unsupported claims",
+      "fallback": "missing grounding evidence returns a no-grounded-answer fallback",
+      "fixture": "one prompt that requires a cited indexed item from app-owned content",
+      "key": "core-spotlight-grounding-fallback",
+      "keywords": [
+        "grounding",
+        "grounded answer",
+        "source",
+        "llm",
+        "answer"
+      ],
+      "skills": [
+        "core-spotlight-llm-search",
+        "foundation-models"
+      ],
+      "source_families": [],
+      "title": "Ground a Foundation Models answer with Core Spotlight evidence",
+      "verification": "grounded prompt fixture, retrieved source, and no-evidence fallback"
+    }
+  ],
+  "schema_version": 1
+}
