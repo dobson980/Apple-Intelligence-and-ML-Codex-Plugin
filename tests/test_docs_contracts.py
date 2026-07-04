@@ -38,7 +38,7 @@ def test_ci_uses_setup_python_binary() -> None:
 
 
 def test_substantial_doc_headers_follow_robust_docs_contract() -> None:
-    for rel in ["README.md", "docs/index.md", "docs/runbooks/source-refresh.md"]:
+    for rel in ["README.md", "CONTRIBUTING.md", "SECURITY.md", "docs/index.md", "docs/runbooks/source-refresh.md"]:
         body = text(rel)
         for field in REQUIRED_HEADER_FIELDS:
             assert f"> **{field}:** " in body, f"{rel} missing {field}"

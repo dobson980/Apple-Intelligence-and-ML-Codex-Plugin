@@ -1,90 +1,129 @@
 # Apple Intelligence ML Codex Plugin
 
+This project is not affiliated with Apple.
+
 > **Type:** router
-> **For:** maintainers and Codex agents
-> **Answers:** What is this plugin workspace, where are generated fact surfaces, and which commands validate it locally?
-> **Prerequisites:** repository checkout, Python 3.11+, optional local WWDC corpus for refreshes
-> **Not covered:** Apple affiliation, storing raw Apple source material, or production app integration guidance
-> **Canonical sources:** `AGENTS.md`, `scripts/apple_doc_pipeline.py`, `schemas/topic-record.schema.json`, `generated/source-quality-report.md`, `docs/runbooks/source-refresh.md`
-> **Change triggers:** plugin manifest, source seeds, pipeline commands, schema version, generated fact surfaces, CI gates
+> **For:** Codex users, plugin authors, maintainers, and agentic coding workflows
+> **Answers:** What is this plugin, how do I install and use it, what is included, and how do I validate or refresh it?
+> **Prerequisites:** Codex app or CLI, repository checkout, Python 3.11+ for validation and refreshes
+> **Not covered:** Apple affiliation, storing raw Apple source material, or production app integration guarantees
+> **Canonical sources:** `.codex-plugin/plugin.json`, `agents/openai.yaml`, `skills/`, `sources/apple-doc-seeds.json`, `sources/wwdc-sources.json`, `generated/final-review-report.json`, `generated/source-quality-report.md`, `scripts/apple_doc_pipeline.py`
+> **Change triggers:** plugin manifest, marketplace metadata, source seeds, pipeline commands, schema version, generated fact surfaces, CI gates
 
-`apple-intelligence-ml` is a root Codex plugin for source-backed Apple Intelligence and ML implementation workflows.
+`apple-intelligence-ml` is a Codex plugin for source-backed Apple Intelligence and Apple ML implementation workflows.
 
-It packages focused skills for Foundation Models, Core AI, Core ML, Python Apple FM SDK, App Intents, Visual Intelligence, Evaluations, AppIntentsTesting, MusicUnderstanding, Image Playground, media and vision workflows, Core Spotlight grounding, safety, performance, and documentation refreshes.
+It stores public-safe metadata, links, hashes, summaries, availability evidence, WWDC distillations, generated references, and original guidance. It excludes raw Apple DocC JSON, copied Apple prose, Apple images, raw WWDC transcripts, large sample-code blocks, secrets, and proprietary branding.
 
-This project is not affiliated with Apple. It stores public-source metadata, links, hashes, compact summaries, availability evidence, public-safe WWDC distillations, and original implementation guidance. It does not commit raw Apple DocC JSON, copied Apple prose, Apple images, raw WWDC transcripts, or large sample-code blocks.
+## Install
 
-## Source Coverage
+Install from a local checkout:
 
-- 19 configured public source roots across Apple DocC, Apple-hosted Python SDK docs, GitHub project pages, and local public-safe WWDC session summaries.
-- 15 skills: Foundation Models, Core AI, Core ML, Python Apple FM SDK, App Intents, Visual Intelligence, Evaluations, AppIntentsTesting, MusicUnderstanding, Apple AI media/vision, Image Playground, Core Spotlight LLM Search, safety/security, performance debugging, and doc refresh.
-- 1,606 generated schema v6 topic rows with source evidence, availability evidence, curated source-backed examples or explicit optional limitations, relationship evidence, and per-row quality status.
-- 28 WWDC sessions with curated takeaways, APIs/concepts, resource links, public-safe workflows, code-oriented smoke-test distillations where code files exist, owning skill, secondary skill routing, and digest hashes.
-- 1,740 curated examples with recipe provenance, domain match reason, curation metadata, specificity terms, and verification focus fields. Final content-quality counters report zero boilerplate examples, semantic recipe mismatches, cross-domain recipe leakage, missing recipe provenance, repeated example titles/openings over threshold, weak fallback summaries, DocC artifact rows, weak WWDC cues, and missing curation metadata rows.
+```bash
+git clone https://github.com/dobson980/Apple-Intelligence-and-ML-Codex-Plugin.git
+cd Apple-Intelligence-and-ML-Codex-Plugin
+codex plugin marketplace add .
+codex plugin add apple-intelligence-ml --marketplace apple-ai-ml
+```
+
+Then restart Codex and start a new thread. In the Codex app, you can also open **Plugins**, switch to the `Apple AI ML` marketplace, and add `apple-intelligence-ml`.
+
+## Use
+
+Ask Codex to use the plugin or one of its bundled skills:
+
+```text
+@apple-intelligence-ml Plan a Foundation Models feature with availability gates and tests.
+Use $foundation-models to review this LanguageModelSession integration.
+Use $core-ai to design an OS27 Core AI model deployment path.
+Use $app-intents-apple-intelligence to expose this workflow to Siri and Shortcuts.
+Use $evaluations to build an evaluation plan for these agentic tool calls.
+```
+
+## Skills
+
+Bundled skills:
+
+`foundation-models`, `core-ai`, `core-ml`, `python-apple-fm-sdk`, `app-intents-apple-intelligence`, `visual-intelligence`, `evaluations`, `app-intents-testing`, `music-understanding`, `apple-ai-media-vision`, `image-playground`, `core-spotlight-llm-search`, `apple-ai-safety-security`, `apple-ai-performance-debugging`, and `apple-doc-refresh`.
+
+Each skill has a compact `SKILL.md`, local icon, `agents/openai.yaml`, and generated source-backed reference in `skills/<slug>/references/index.md`.
+
+## Current Generated State
+
+- 19 configured public source roots.
+- 15 bundled skills.
+- 1,606 generated schema v6 topic rows.
+- 28 WWDC sessions.
+- 1,739 curated examples.
 - 1,456 source limitation entries are recorded in `generated/final-review-report.json`.
-- 1,463 verified limitation rows are preserved as upstream-source evidence.
+- 1,463 verified limitation rows.
 - 0 unresolved limitation rows remain.
-- 954 verified missing-availability rows are backed by absence evidence.
+- 954 verified missing-availability rows.
 - 0 unresolved missing availability rows remain.
-- 6 parser limitation rows are recorded from verified source/parser limits.
+- 6 parser limitation rows.
 
 ## Layout
 
 - `.codex-plugin/plugin.json` - installable plugin manifest.
-- `skills/` - Codex skills bundled by the plugin.
-- `assets/` - original bitmap artwork for plugin and skill UI.
-- `sources/` - reviewed source manifests.
-- `generated/` - committed public-safe indexes and reports.
+- `.agents/plugins/marketplace.json` - local marketplace entry so this checkout can be added directly to Codex.
+- `agents/openai.yaml` - plugin-level Codex metadata and default prompt.
+- `skills/` - bundled Codex skills, each with compact `SKILL.md`, `agents/openai.yaml`, local icon, and generated reference.
+- `assets/` - original bitmap artwork for the plugin and every skill.
+- `sources/` - reviewed source manifests, skill playbooks, WWDC metadata, and example recipes.
+- `generated/` - public-safe indexes and reports, including `generated/extraction-coverage.json`.
 - `schemas/` - JSON Schema contracts for source manifests, topic records, coverage, and skill metadata.
-- `src/apple_ai_ml_plugin_pipeline/` - importable parser and validation helpers used by tests.
-- `references/` - shared distilled references.
-- `scripts/apple_doc_pipeline.py` - rebuild, normalize, generate, and validate workflow.
-- `docs/` - routed maintenance docs and refresh runbooks.
+- `src/apple_ai_ml_plugin_pipeline/` - parser, generation, reporting, validation, and CLI helpers.
+- `references/` - shared public-safe distilled references.
+- `scripts/` - thin CLI wrappers and skill validators.
+- `docs/` - documentation router, source refresh runbook, and release audit evidence.
 
-## Generated Fact Surfaces
+## Validate
 
-- `generated/source-graph.json` records seed ownership, discovered crawl URLs, fetch counts, and raw-cache exclusion status.
-- `generated/apple-ai-ml-topic-index.jsonl` contains public-safe normalized topic records with source URLs, semantic hashes, source-derived summaries, availability evidence, source-backed examples or explicit limitations, relationships or explicit limitations, and skill ownership.
-- `generated/apple-ai-ml-availability.jsonl` mirrors topic availability fields and verified missing-availability limitations for OS and platform review.
-- `generated/wwdc-extraction-index.jsonl` stores public-safe WWDC ownership, APIs/concepts, takeaways, example summaries, OS relevance, and digest hashes, not transcript text.
-- `generated/extraction-coverage.json` is the coverage gate. Current committed status: `pass`.
-- `generated/source-quality-report.md` summarizes public-safety status, verified limitations, blocker counters, and coverage status for review.
-
-## Refresh
+Use the same checks before opening a PR:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -U pip
 .venv/bin/python -m pip install -e '.[dev]'
-export APPLE_WWDC_CORPUS="/path/to/Foundation Models and CoreML"
-.venv/bin/python scripts/apple_doc_pipeline.py --force-refresh all
 .venv/bin/python scripts/apple_doc_pipeline.py validate
+.venv/bin/python scripts/audit_docs.py --json
 .venv/bin/python -m pytest -q
 PYTHONWARNINGS=error::DeprecationWarning .venv/bin/python -m pytest -q
 PYTHONPATH=. .venv/bin/python tests/test_plugin_contract.py
 .venv/bin/python -m apple_ai_ml_plugin_pipeline --contract-smoke
 .venv/bin/python validate_plugin.py .
 for d in skills/*; do .venv/bin/python scripts/quick_validate.py "$d"; done
-.venv/bin/python scripts/audit_docs.py --json
 git diff --check
 git status --short --ignored
 ```
 
-Use `.venv/bin/python scripts/apple_doc_pipeline.py all` for a cached local refresh. Raw downloaded source material is cached only under ignored `.cache/` paths.
+## Refresh Sources
 
-## Validation And Public Safety
+Use the canonical pipeline when Apple docs, WWDC source metadata, skill playbooks, schemas, or generated references change:
 
-Validation fails on stale generated surfaces, boilerplate or repeated examples, missing example curation metadata, weak fallback summaries, DocC artifact rows, generic pitfalls, invalid symbols/signatures, hidden `partial` quality rows, unresolved limitations, weak WWDC cues, raw source leaks, Apple images, copied long code blocks, and secret-like patterns. `generated/source-quality-report.md` is the human-readable quality gate and currently reports `Overall quality status: pass-with-limits` only because verified Apple/source absences are surfaced as limitations instead of counted as coverage.
+```bash
+export APPLE_WWDC_CORPUS="/path/to/Foundation Models and CoreML"
+.venv/bin/python scripts/apple_doc_pipeline.py --force-refresh all
+.venv/bin/python scripts/apple_doc_pipeline.py validate
+```
 
-## Known Limitations
+Use `.venv/bin/python scripts/apple_doc_pipeline.py all` for a cached local refresh. Raw downloaded source material stays under ignored cache paths.
 
-Some Apple public pages do not publish per-topic platform availability. Those rows remain included only when the missing availability is verified with evidence and reported as a non-blocking limitation; they are not counted as availability coverage.
+See `docs/runbooks/source-refresh.md` for the full refresh, validation, rollback, and public-safety checklist.
 
-## Maintenance Docs
+## Public Safety
 
-- `docs/index.md` routes the repo documentation.
-- `docs/runbooks/source-refresh.md` gives the refresh, validation, rollback, and public-safety checklist.
-- `docs/reviews/final-release-audit.md` is the current release audit and supersedes phase-specific audit snapshots.
-- `docs/reviews/phase-7-final-audit.md` records the final public-safe audit and independent review dispositions.
-- `docs/superpowers/plans/2026-07-02-apple-ai-ml-plugin-phase-6-final-audit.md` records the previous Phase 6 audit-proof quality semantics.
-- `docs/superpowers/plans/2026-07-02-apple-ai-ml-plugin-completion.md` is the superseded pre-Phase-6 completion snapshot.
+Validation fails on raw Apple DocC JSON, raw WWDC transcript text, Apple images, large copied sample-code blocks, secrets, stale generated surfaces, weak examples, missing curation metadata, invalid symbols/signatures, unresolved limitations, weak WWDC cues, or unsupported local paths.
+
+`generated/source-quality-report.md` currently reports `Overall quality status: pass-with-limits` only because verified Apple/source absences are surfaced as limitations instead of counted as coverage. Missing availability rows are included only when absence is verified with evidence; they are not treated as completed availability coverage.
+
+## Contributing
+
+Read `CONTRIBUTING.md` before changing source manifests, generated outputs, skill references, or public docs. Keep changes public-repo-safe, source-backed, and validated with the local matrix above.
+
+## Security
+
+Do not include secrets, private data, raw transcripts, Apple-proprietary material, or local-only credentials in issues, pull requests, examples, generated outputs, or screenshots. Report public-safety or secret-leak concerns using `SECURITY.md`.
+
+## License
+
+MIT. See `LICENSE`.

@@ -152,6 +152,22 @@ def test_plugin_manifest_contract() -> None:
     assert (repo_root() / "assets/plugin-card.png").exists()
 
 
+def test_root_marketplace_installs_this_plugin() -> None:
+    marketplace = load_json(".agents/plugins/marketplace.json")
+    assert isinstance(marketplace, dict)
+    assert marketplace["name"] == "apple-ai-ml"
+    assert marketplace["interface"]["displayName"] == "Apple AI ML"
+    assert len(marketplace["plugins"]) == 1
+    plugin = marketplace["plugins"][0]
+    assert plugin["name"] == "apple-intelligence-ml"
+    assert plugin["category"] == "Developer Tools"
+    assert plugin["policy"] == {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}
+    assert plugin["source"] == {"source": "local", "path": "./"}
+    assert (repo_root() / plugin["source"]["path"] / ".codex-plugin" / "plugin.json").resolve() == (
+        repo_root() / ".codex-plugin" / "plugin.json"
+    ).resolve()
+
+
 def test_root_agent_metadata_exists() -> None:
     text = (repo_root() / "agents/openai.yaml").read_text(encoding="utf-8")
     assert 'display_name: "Apple Intelligence ML"' in text

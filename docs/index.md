@@ -14,6 +14,8 @@ This project is not affiliated with Apple.
 
 - Start with `README.md` for repo purpose, layout, and the happy-path commands.
 - Use `AGENTS.md` for agent operating constraints and public-repo-safety rules.
+- Use `CONTRIBUTING.md` for contributor workflow, validation expectations, and PR checklist.
+- Use `SECURITY.md` for reporting secret leaks, raw-source exposure, or public-safety concerns.
 - Use `docs/runbooks/source-refresh.md` when refreshing Apple source metadata, WWDC distillations, generated references, or skill assets.
 - Use `docs/reviews/final-release-audit.md` for the current release audit, final quality counters, independent review tracks, and verification matrix.
 - Use `docs/superpowers/plans/2026-07-01-apple-intelligence-ml-plugin.md` for the original implementation scaffold.
@@ -22,6 +24,7 @@ This project is not affiliated with Apple.
 
 ## Fact Plane
 
+- `.agents/plugins/marketplace.json` owns the local marketplace entry for installing this checkout through Codex.
 - `sources/apple-doc-seeds.json` owns source root selection and skill ownership.
 - `sources/wwdc-sources.json` owns public-safe WWDC session indexing.
 - `sources/skill-playbooks/` owns generated skill workflow depth.

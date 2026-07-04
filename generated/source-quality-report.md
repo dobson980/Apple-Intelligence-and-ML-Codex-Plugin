@@ -1,6 +1,6 @@
 # Source Quality Report
 
-Generated: 2026-07-04T00:07:47Z
+Generated: 2026-07-04T01:38:03Z
 
 Public-safety status: pass
 Overall quality status: pass-with-limits
@@ -8,7 +8,7 @@ Topic rows: 1606
 Crawl errors: 0
 Coverage status: pass
 Expected example rows count: 1507
-Real examples count: 1740
+Real examples count: 1739
 Rows missing required examples count: 0
 Optional no-example limitation rows count: 0
 Synthetic/template examples count: 0
@@ -111,13 +111,13 @@ WWDC quality count: 28/28
 - `app-intents-apple-intelligence`: 367
 - `app-intents-testing`: 87
 - `apple-ai-media-vision`: 136
-- `apple-ai-performance-debugging`: 514
-- `apple-ai-safety-security`: 382
+- `apple-ai-performance-debugging`: 513
+- `apple-ai-safety-security`: 381
 - `core-ai`: 144
 - `core-ml`: 604
 - `core-spotlight-llm-search`: 4
 - `evaluations`: 222
-- `foundation-models`: 423
+- `foundation-models`: 422
 - `image-playground`: 55
 - `music-understanding`: 67
 - `python-apple-fm-sdk`: 34
@@ -125,7 +125,7 @@ WWDC quality count: 28/28
 
 ## Real examples by source family
 
-- `apple-docc`: 1655
+- `apple-docc`: 1654
 - `apple-github`: 3
 - `coreai-optimization`: 1
 - `coreai-torch`: 1

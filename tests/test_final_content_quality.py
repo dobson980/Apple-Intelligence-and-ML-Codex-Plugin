@@ -445,7 +445,7 @@ def test_docs_audit_rejects_stale_runbook_final_counter(tmp_path: Path, monkeypa
 
     runbook_path = temp_repo / "docs/runbooks/source-refresh.md"
     runbook_path.write_text(
-        runbook_path.read_text(encoding="utf-8").replace("1,740 real examples", "1,739 real examples", 1),
+        runbook_path.read_text(encoding="utf-8").replace("1,739 real examples", "1,738 real examples", 1),
         encoding="utf-8",
     )
     tracked = []

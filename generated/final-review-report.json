@@ -35,7 +35,7 @@
     "unresolved_rows": 0
   },
   "coverage_status": "pass",
-  "example_count": 1740,
+  "example_count": 1739,
   "final_content_counters": {
     "boilerplate_example_count": 0,
     "cross-domain_recipe_leakage_count": 0,
@@ -50,7 +50,7 @@
     "weak_fallback_summary_count": 0,
     "weak_wwdc_cue_count": 0
   },
-  "generated_at": "2026-07-04T00:07:47Z",
+  "generated_at": "2026-07-04T01:38:04Z",
   "independent_review_tracks": [
     {
       "commands": [
@@ -70,7 +70,7 @@
         "Changed WWDC smoke-test selection to choose a distinct compatible recipe or emit one example."
       ],
       "residual_risk": "Pass-with-limits remains possible only for verified upstream Apple source omissions, not local recipe alignment gaps.",
-      "reviewed_at": "2026-07-04T00:07:47Z",
+      "reviewed_at": "2026-07-04T01:38:04Z",
       "reviewer": "codex",
       "row_based": true,
       "sampled_files": [
@@ -114,7 +114,7 @@
         "Added semantic mismatch, cross-domain leakage, invalid cross-skill, missing provenance, repeated title, and repeated opening counters."
       ],
       "residual_risk": "The semantic gates depend on curated recipe metadata staying current when new recipe families are added.",
-      "reviewed_at": "2026-07-04T00:07:47Z",
+      "reviewed_at": "2026-07-04T01:38:04Z",
       "reviewer": "codex",
       "row_based": true,
       "sampled_files": [
@@ -161,7 +161,7 @@
         "Preserved verified limitation evidence in generated rows and reports."
       ],
       "residual_risk": "Future Apple documentation changes may add availability or relationship metadata; rerun the canonical refresh before relying on beta API names.",
-      "reviewed_at": "2026-07-04T00:07:47Z",
+      "reviewed_at": "2026-07-04T01:38:04Z",
       "reviewer": "codex",
       "row_based": true,
       "sampled_files": [
@@ -198,7 +198,7 @@
         "Kept skill SKILL.md files compact and detailed source-backed guidance in reference indexes."
       ],
       "residual_risk": "Skill quality remains bounded by the public Apple sources included in the current seed and WWDC manifests.",
-      "reviewed_at": "2026-07-04T00:07:47Z",
+      "reviewed_at": "2026-07-04T01:38:04Z",
       "reviewer": "codex",
       "row_based": true,
       "sampled_files": [
@@ -233,7 +233,7 @@
         "Kept the unaffiliated public-repo-safe plugin notice in user-facing docs and metadata."
       ],
       "residual_risk": "Final handoff assumes ignored cache/build/runtime directories remain ignored by git.",
-      "reviewed_at": "2026-07-04T00:07:47Z",
+      "reviewed_at": "2026-07-04T01:38:04Z",
       "reviewer": "codex",
       "row_based": true,
       "sampled_files": [

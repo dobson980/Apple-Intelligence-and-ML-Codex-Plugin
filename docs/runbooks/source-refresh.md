@@ -48,7 +48,7 @@ git status --short --ignored
 - `generated/extraction-coverage.json` reports `status: "pass"`.
 - `generated/source-quality-report.md` reports `Public-safety status: pass` and either `Overall quality status: pass` or `Overall quality status: pass-with-limits`.
 - `generated/source-quality-report.md` reports zero synthetic/template examples, zero boilerplate examples, zero repeated example structures, zero weak fallback summaries, zero DocC artifact rows, zero weak WWDC cues, zero rows missing example curation metadata, zero generic pitfalls, zero invalid symbols/signatures, zero hidden partial rows, and zero unresolved limitation rows.
-- Current committed final counters: 1,606 topic rows, 1,740 real examples, 28/28 WWDC quality rows, 1,463 verified limitation rows, 954 verified missing-availability rows, 6 parser limitations, and 0 unresolved limitations.
+- Current committed final counters: 1,606 topic rows, 1,739 real examples, 28/28 WWDC quality rows, 1,463 verified limitation rows, 954 verified missing-availability rows, 6 parser limitations, and 0 unresolved limitations.
 - Missing availability rows have `availability_evidence.status: "verified-absent"`, a reviewed reason, and `quality.availability: "limitation"`.
 - `generated/source-graph.json` has `raw_cache_committed: false` and no fetch errors.
 - `generated/apple-ai-ml-topic-index.jsonl` and `generated/apple-ai-ml-availability.jsonl` have matching row counts and canonical IDs.

@@ -13,7 +13,7 @@ This project is not affiliated with Apple.
 
 - Topic rows: 1,606 schema v6 rows.
 - WWDC sessions: 28 public-safe curated sessions.
-- Curated examples: 1,740 examples with recipe provenance, domain match reason, curation level, specificity terms, and verification focus.
+- Curated examples: 1,739 examples with recipe provenance, domain match reason, curation level, specificity terms, and verification focus.
 - Source limitation entries: 1,456.
 - Verified limitation rows: 1,463 rows; unresolved limitation rows: 0.
 - Verified missing-availability rows: 954 rows; unresolved missing availability rows: 0.
