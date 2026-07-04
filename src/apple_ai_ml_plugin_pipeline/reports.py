@@ -423,6 +423,40 @@ def extraction_coverage(
     }
 
 
+def accepted_limitations_ledger_lines(summary: dict[str, Any], overall_status: str) -> list[str]:
+    if overall_status != "pass-with-limits":
+        return []
+
+    def bucket_lines(bucket: dict[str, Any]) -> list[str]:
+        return [
+            f"- `{key}`: {value}"
+            for key, value in sorted(bucket.items())
+        ] or ["- None."]
+
+    return [
+        "## Accepted Limitations Ledger",
+        "",
+        "- `pass-with-limits` is acceptable only because remaining limitations are backed by verified upstream-source absence evidence.",
+        "- These are verified upstream-source absences, not completed availability coverage.",
+        f"- Total accepted limitation rows: {summary['total_rows']}",
+        f"- Unresolved accepted limitation rows: {summary['unresolved_rows']}",
+        f"- Missing-availability rows: {summary['missing_availability_rows']}",
+        "",
+        "### By Source Limitation Reason",
+        "",
+        *bucket_lines(summary.get("counts_by_source_limitation_reason", {})),
+        "",
+        "### By Primary Skill",
+        "",
+        *bucket_lines(summary.get("counts_by_primary_skill", {})),
+        "",
+        "### By Source Family",
+        "",
+        *bucket_lines(summary.get("counts_by_source_family", {})),
+        "",
+    ]
+
+
 def write_source_quality_report(rows: list[dict[str, Any]], crawl_result: dict[str, Any], coverage: dict[str, Any]) -> None:
     audit = public_safety_audit()
     wwdc = load_or_build_wwdc_sources()
@@ -509,6 +543,7 @@ def write_source_quality_report(rows: list[dict[str, Any]], crawl_result: dict[s
         or generic_wwdc_examples
     ) and overall_status != "fail":
         overall_status = "fail"
+    accepted_limitations = quality_gates.accepted_limitations_summary(rows)
     availability_counts = Counter(str(row.get("availability_status", "unknown")) for row in rows)
     platform_counts: Counter[str] = Counter()
     for row in rows:
@@ -557,6 +592,7 @@ def write_source_quality_report(rows: list[dict[str, Any]], crawl_result: dict[s
         f"- OS26+/OS27 availability rows: {sum(1 for row in rows if '26' in json.dumps(row.get('introduced', {})) or '27' in json.dumps(row.get('introduced', {})))}",
         "- Missing availability is reported as a verified limitation, not as passing coverage.",
         "",
+        *accepted_limitations_ledger_lines(accepted_limitations, overall_status),
         "## Quality Scorecard By Skill",
         "",
         *quality_scorecard_table(rows, wwdc),

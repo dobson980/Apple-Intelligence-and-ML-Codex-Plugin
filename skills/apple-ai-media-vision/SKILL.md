@@ -29,7 +29,7 @@ Read `references/index.md` before implementation for the detailed playbook, sour
 3. Prepare the media pipeline by normalizing orientation, color assumptions, scale, privacy consent, source-image lifetime, and any user-selected crop or mask.
 4. For tap-to-segment features, translate taps, scribbles, or rectangles into stable image-space coordinates and preserve the user gesture as reviewable context.
 5. For image understanding, choose focused Vision requests and result models that match the UI decision instead of passing broad image descriptions downstream.
-6. For Image Playground, keep generation user-mediated, record source concepts and source-image consent, and label generated media separately from captured or imported media.
+6. For Image Playground, keep generation user-mediated, record selected concepts and source-image consent, and label generated media separately from captured or imported media.
 7. For Foundation Models image inputs, attach images only when the task requires visual context, then constrain prompts and outputs so media content cannot become hidden tool instructions.
 
 ## Verification

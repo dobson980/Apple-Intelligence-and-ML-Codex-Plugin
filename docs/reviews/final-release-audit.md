@@ -13,7 +13,8 @@ This project is not affiliated with Apple.
 
 - Topic rows: 1,606 schema v6 rows.
 - WWDC sessions: 28 public-safe curated sessions.
-- Curated examples: 1,737 examples with recipe provenance, domain match reason, curation level, specificity terms, and verification focus.
+- Curated examples: 1,740 examples with recipe provenance, domain match reason, curation level, specificity terms, and verification focus.
+- Source limitation entries: 1,456.
 - Verified limitation rows: 1,463 rows; unresolved limitation rows: 0.
 - Verified missing-availability rows: 954 rows; unresolved missing availability rows: 0.
 - Parser limitation count: 6.
@@ -61,11 +62,12 @@ Run serially:
 ```bash
 .venv/bin/python scripts/apple_doc_pipeline.py validate
 .venv/bin/python -m pytest -q
+PYTHONWARNINGS=error::DeprecationWarning .venv/bin/python -m pytest -q
 PYTHONPATH=. .venv/bin/python tests/test_plugin_contract.py
 .venv/bin/python -m apple_ai_ml_plugin_pipeline --contract-smoke
 .venv/bin/python validate_plugin.py .
 for d in skills/*; do .venv/bin/python scripts/quick_validate.py "$d"; done
-.venv/bin/python /Users/tomdobson/.codex/skills/robust-docs/scripts/audit_doc_system.py . --json
-PYTHONWARNINGS=error::DeprecationWarning .venv/bin/python -m pytest -q
+.venv/bin/python scripts/audit_docs.py --json
+git diff --check
 git status --short --ignored
 ```

@@ -412,7 +412,7 @@ def guidance_for(title: str, skill: str, tags: list[str], source_bits: Any) -> l
     cues = public_source_cues(source_bits, tags)
     primary = cues[0] if cues else title
     guidance = [
-        f"Apply `{title}` when {display} work needs {primary[:160].rstrip('.')}.",
+        f"Apply `{title}` when {display} work involves {primary[:160].rstrip('.')}.",
     ]
     relationships = relationships_for(source_bits)
     if relationships.get("topic_sections"):

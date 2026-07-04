@@ -461,9 +461,13 @@ def invalid_cross_skill_example_count(rows: Any, *, recipe_index: dict[str, dict
             continue
         expected_reason = _recipe_domain_reason(recipe, row)
         actual_reason = example.get("domain_match_reason")
-        if actual_reason in {"explicit-cross-skill", "manual-curation"} and actual_reason != expected_reason:
+        if actual_reason == "manual-curation":
+            if not _manual_curation_note(row):
+                count += 1
+            continue
+        if actual_reason == "explicit-cross-skill" and actual_reason != expected_reason:
             count += 1
-        elif expected_reason is None and actual_reason != "manual-curation":
+        elif expected_reason is None:
             count += 1
     return count
 
@@ -730,6 +734,69 @@ def unresolved_limitation_fields(row: dict[str, Any]) -> list[str]:
         elif field == "summary":
             unresolved.append(field)
     return unresolved
+
+
+def accepted_limitations_summary(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    limitation_rows = [row for row in rows if limitation_fields(row)]
+    return {
+        "total_rows": len(limitation_rows),
+        "unresolved_rows": sum(1 for row in limitation_rows if unresolved_limitation_fields(row)),
+        "missing_availability_rows": sum(
+            1
+            for row in rows
+            if row.get("availability_status") == "not-published-in-source"
+        ),
+        "counts_by_source_limitation_reason": dict(
+            sorted(
+                Counter(
+                    reason
+                    for row in rows
+                    for reason in row.get("source_limitations", [])
+                    if isinstance(reason, str) and reason
+                ).items()
+            )
+        ),
+        "counts_by_primary_skill": dict(
+            sorted(Counter(str(row.get("primary_skill")) for row in limitation_rows).items())
+        ),
+        "counts_by_source_family": dict(
+            sorted(Counter(str(row.get("source_family")) for row in limitation_rows).items())
+        ),
+    }
+
+
+def accepted_limitations_report_errors(
+    report: str,
+    accepted_limitations: dict[str, Any],
+    expected_overall: str,
+) -> list[str]:
+    errors: list[str] = []
+    if expected_overall == "pass-with-limits":
+        ledger_lines = [
+            "## Accepted Limitations Ledger",
+            "verified upstream-source absences, not completed availability coverage",
+            f"- Total accepted limitation rows: {accepted_limitations['total_rows']}",
+            f"- Unresolved accepted limitation rows: {accepted_limitations['unresolved_rows']}",
+            f"- Missing-availability rows: {accepted_limitations['missing_availability_rows']}",
+        ]
+        for line in ledger_lines:
+            if line not in report:
+                errors.append(f"accepted limitations ledger is missing {line!r}")
+        for label, bucket_key in [
+            ("By Source Limitation Reason", "counts_by_source_limitation_reason"),
+            ("By Primary Skill", "counts_by_primary_skill"),
+            ("By Source Family", "counts_by_source_family"),
+        ]:
+            if f"### {label}" not in report:
+                errors.append(f"accepted limitations ledger missing {label}")
+            for key, value in accepted_limitations[bucket_key].items():
+                if f"- `{key}`: {value}" not in report:
+                    errors.append(f"accepted limitations ledger missing {key}={value}")
+        if accepted_limitations["unresolved_rows"] != 0:
+            errors.append("pass-with-limits cannot have unresolved accepted limitation rows")
+    if expected_overall == "pass" and accepted_limitations["total_rows"] != 0:
+        errors.append("overall pass hides verified limitations")
+    return errors
 
 
 def row_has_failure(row: dict[str, Any]) -> bool:

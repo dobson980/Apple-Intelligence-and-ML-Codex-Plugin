@@ -1,6 +1,6 @@
 # Source Quality Report
 
-Generated: 2026-07-03T21:45:43Z
+Generated: 2026-07-04T00:07:47Z
 
 Public-safety status: pass
 Overall quality status: pass-with-limits
@@ -8,7 +8,7 @@ Topic rows: 1606
 Crawl errors: 0
 Coverage status: pass
 Expected example rows count: 1507
-Real examples count: 1738
+Real examples count: 1740
 Rows missing required examples count: 0
 Optional no-example limitation rows count: 0
 Synthetic/template examples count: 0
@@ -45,6 +45,47 @@ WWDC quality count: 28/28
 - OS26+/OS27 availability rows: 110
 - Missing availability is reported as a verified limitation, not as passing coverage.
 
+## Accepted Limitations Ledger
+
+- `pass-with-limits` is acceptable only because remaining limitations are backed by verified upstream-source absence evidence.
+- These are verified upstream-source absences, not completed availability coverage.
+- Total accepted limitation rows: 1463
+- Unresolved accepted limitation rows: 0
+- Missing-availability rows: 954
+
+### By Source Limitation Reason
+
+- `availability-not-present-in-source`: 954
+- `beta-without-version`: 485
+- `platform-present-without-version`: 17
+
+### By Primary Skill
+
+- `app-intents-apple-intelligence`: 260
+- `app-intents-testing`: 72
+- `apple-ai-media-vision`: 3
+- `apple-ai-performance-debugging`: 1
+- `apple-ai-safety-security`: 2
+- `core-ai`: 122
+- `core-ml`: 391
+- `core-spotlight-llm-search`: 3
+- `evaluations`: 154
+- `foundation-models`: 318
+- `image-playground`: 46
+- `music-understanding`: 65
+- `python-apple-fm-sdk`: 17
+- `visual-intelligence`: 9
+
+### By Source Family
+
+- `apple-docc`: 1414
+- `apple-github`: 3
+- `coreai-optimization`: 1
+- `coreai-torch`: 1
+- `ml-explore-github`: 1
+- `python-apple-fm-sdk`: 15
+- `wwdc`: 28
+
 ## Quality Scorecard By Skill
 
 | Skill | Source roots covered | Topic rows | Rows with availability | Rows with symbols | Rows with examples (real) | Rows with relationships (real) | WWDC sessions mapped | Generic-content count | Limitation count |
@@ -69,22 +110,22 @@ WWDC quality count: 28/28
 
 - `app-intents-apple-intelligence`: 367
 - `app-intents-testing`: 87
-- `apple-ai-media-vision`: 135
-- `apple-ai-performance-debugging`: 513
-- `apple-ai-safety-security`: 381
+- `apple-ai-media-vision`: 136
+- `apple-ai-performance-debugging`: 514
+- `apple-ai-safety-security`: 382
 - `core-ai`: 144
 - `core-ml`: 604
 - `core-spotlight-llm-search`: 4
 - `evaluations`: 222
-- `foundation-models`: 422
-- `image-playground`: 54
+- `foundation-models`: 423
+- `image-playground`: 55
 - `music-understanding`: 67
 - `python-apple-fm-sdk`: 34
 - `visual-intelligence`: 288
 
 ## Real examples by source family
 
-- `apple-docc`: 1653
+- `apple-docc`: 1655
 - `apple-github`: 3
 - `coreai-optimization`: 1
 - `coreai-torch`: 1

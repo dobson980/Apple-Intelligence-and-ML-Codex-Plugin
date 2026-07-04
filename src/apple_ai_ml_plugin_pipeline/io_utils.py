@@ -142,12 +142,7 @@ def public_source_cues(source_bits: Any, tags: list[str]) -> list[str]:
     if isinstance(source_bits, dict):
         concept_phrase = source_concept_phrase("", source_bits, tags)
         if concept_phrase:
-            cues.append(f"source concepts {concept_phrase}")
-        metadata = source_bits.get("metadata")
-        if isinstance(metadata, dict):
-            role = metadata.get("role")
-            if role:
-                cues.append(f"metadata role {role}")
+            cues.append(concept_phrase)
         fragments = declaration_text(source_bits)
         if fragments:
             cues.append(f"declaration fragment {fragments}")
@@ -157,9 +152,9 @@ def public_source_cues(source_bits: Any, tags: list[str]) -> list[str]:
             if isinstance(section, dict) and section.get("title")
         ]
         if section_titles:
-            cues.append("topic sections " + ", ".join(section_titles[:4]))
+            cues.append(", ".join(section_titles[:4]))
     if tags:
-        cues.append("source tags " + ", ".join(tags[:4]))
+        cues.append(", ".join(tags[:4]))
 
     deduped: list[str] = []
     for cue in cues:
@@ -257,22 +252,33 @@ SOURCE_TERM_STOPWORDS = {
     "available",
     "before",
     "can",
+    "codevoice",
     "create",
     "creating",
+    "could",
     "data",
     "does",
+    "either",
     "for",
     "from",
     "have",
     "into",
+    "inlinecontent",
+    "isactive",
     "needs",
     "not",
     "object",
+    "otherwise",
+    "overview",
     "provides",
+    "reference",
+    "similar",
     "that",
     "the",
     "their",
+    "then",
     "this",
+    "text",
     "type",
     "use",
     "used",
@@ -280,6 +286,8 @@ SOURCE_TERM_STOPWORDS = {
     "using",
     "value",
     "values",
+    "variety",
+    "version",
     "when",
     "with",
     "work",
@@ -314,8 +322,15 @@ def source_concept_phrase(title: str, source_bits: Any, tags: list[str]) -> str:
             break
     if terms:
         return ", ".join(terms)
-    if tags:
-        return ", ".join(tags[:3])
+    filtered_tags = [
+        tag
+        for tag in tags
+        if re.sub(r"[^a-z0-9]+", "", tag.lower()) not in SOURCE_TERM_STOPWORDS
+    ]
+    if filtered_tags:
+        return ", ".join(filtered_tags[:3])
+    if re.sub(r"[^a-z0-9]+", "", title.lower()) in SOURCE_TERM_STOPWORDS:
+        return ""
     return title
 
 

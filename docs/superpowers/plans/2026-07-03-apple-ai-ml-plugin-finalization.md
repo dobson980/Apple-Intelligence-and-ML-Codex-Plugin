@@ -57,7 +57,7 @@ PYTHONPATH=. .venv/bin/python tests/test_plugin_contract.py
 .venv/bin/python -m apple_ai_ml_plugin_pipeline --contract-smoke
 .venv/bin/python validate_plugin.py .
 for d in skills/*; do .venv/bin/python scripts/quick_validate.py "$d"; done
-.venv/bin/python /Users/tomdobson/.codex/skills/robust-docs/scripts/audit_doc_system.py . --json
+.venv/bin/python scripts/audit_docs.py --json
 git status --short --ignored
 ```
 

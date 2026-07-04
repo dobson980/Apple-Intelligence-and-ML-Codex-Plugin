@@ -5,10 +5,12 @@ import re
 import subprocess
 import sys
 from collections import defaultdict
+from pathlib import Path
 from typing import Any
 
 from . import pipeline_state as state
 from . import quality_gates
+from .docs_audit import PORTABLE_DOCS_AUDIT_COMMAND
 from .pipeline_state import load_playbooks
 from .examples import generic_wwdc_example_count, is_template_example, optional_no_example_limitation, row_requires_example
 from .io_utils import active_seeds_document, read_json, sha256_text
@@ -22,6 +24,19 @@ from .reports import (
     wwdc_extraction_digest_fields,
     wwdc_extraction_row,
 )
+
+FINAL_REVIEW_COMMAND_ALLOWLIST = {
+    ".venv/bin/python scripts/apple_doc_pipeline.py validate",
+    ".venv/bin/python -m pytest -q",
+    "PYTHONWARNINGS=error::DeprecationWarning .venv/bin/python -m pytest -q",
+    "PYTHONPATH=. .venv/bin/python tests/test_plugin_contract.py",
+    ".venv/bin/python -m apple_ai_ml_plugin_pipeline --contract-smoke",
+    ".venv/bin/python validate_plugin.py .",
+    'for d in skills/*; do .venv/bin/python scripts/quick_validate.py "$d"; done',
+    PORTABLE_DOCS_AUDIT_COMMAND,
+    "git status --short --ignored",
+    "git diff --check",
+}
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
@@ -347,6 +362,7 @@ def validate_source_quality_report(coverage: dict[str, Any]) -> list[str]:
         )
     )
     final_content_counters = quality_gates.final_generated_content_counters(topic_rows, wwdc)
+    accepted_limitations = quality_gates.accepted_limitations_summary(topic_rows)
     expected_overall = quality_gates.overall_quality_status(
         rows=topic_rows,
         audit_status=str(audit["status"]),
@@ -456,6 +472,7 @@ def validate_source_quality_report(coverage: dict[str, Any]) -> list[str]:
         errors.append("hidden partial rows must be zero")
     if "Unresolved limitation rows count: 0" not in report:
         errors.append("unresolved limitation rows must be zero")
+    errors.extend(quality_gates.accepted_limitations_report_errors(report, accepted_limitations, expected_overall))
     if coverage.get("status") == "partial":
         for root in coverage.get("partial_roots", [])[:12]:
             if str(root.get("title")) not in report:
@@ -568,7 +585,9 @@ def validate_final_review_report(
         or row.get("source_metadata", {}).get("verified_no_symbol_reason")
     )
     schema_versions = {row.get("schema_version") for row in topic_rows}
+    accepted_limitations = quality_gates.accepted_limitations_summary(topic_rows)
     expected_scalars: dict[str, Any] = {
+        "schema_version": 3,
         "status": "pass",
         "source_quality_status": source_quality_status,
         "public_safety_status": audit.get("status"),
@@ -587,6 +606,13 @@ def validate_final_review_report(
     for key, expected in expected_scalars.items():
         if report.get(key) != expected:
             errors.append(f"final-review-report.json {key} does not match recomputed value {expected!r}")
+
+    if report.get("accepted_limitations") != accepted_limitations:
+        errors.append("final-review-report.json accepted_limitations does not match recomputed value")
+    if source_quality_status == "pass-with-limits" and accepted_limitations["unresolved_rows"] != 0:
+        errors.append("final-review-report.json pass-with-limits cannot have unresolved accepted limitation rows")
+    if source_quality_status == "pass" and accepted_limitations["total_rows"] != 0:
+        errors.append("final-review-report.json pass hides verified limitations")
 
     counters = report.get("final_content_counters")
     if not isinstance(counters, dict):
@@ -615,6 +641,12 @@ def validate_final_review_report(
     if not isinstance(tracks, list) or not tracks:
         errors.append("final-review-report.json independent_review_tracks must be nonempty")
     else:
+        topic_ids = {
+            str(row.get("canonical_id"))
+            for row in topic_rows
+            if isinstance(row.get("canonical_id"), str) and row.get("canonical_id")
+        }
+        repo_root = state.REPO_ROOT.resolve()
         for track in tracks:
             if not isinstance(track, dict):
                 errors.append("final-review-report.json has invalid review track")
@@ -623,32 +655,55 @@ def validate_final_review_report(
             if track.get("status") != "pass":
                 errors.append(f"final-review-report.json review track {name} is not pass")
             for required_key in (
-                "track",
-                "status",
-                "reviewer",
-                "reviewed_at",
-                "commands",
-                "sampled_rows",
-                "sampled_files",
-                "findings",
-                "remediations",
-                "residual_risk",
-                "unresolved_p1",
-                "unresolved_p2",
-                "unresolved_p3",
+                "track", "status", "reviewer", "reviewed_at", "commands", "sampled_rows", "sampled_files",
+                "findings", "remediations", "residual_risk", "unresolved_p1", "unresolved_p2", "unresolved_p3",
             ):
                 if required_key not in track:
                     errors.append(f"final-review-report.json review track {name} missing {required_key}")
             commands = track.get("commands")
             if not isinstance(commands, list) or not commands or any(not isinstance(command, str) or not command.strip() for command in commands):
                 errors.append(f"final-review-report.json review track {name} has no runnable commands")
+            else:
+                for command in commands:
+                    if command not in FINAL_REVIEW_COMMAND_ALLOWLIST:
+                        errors.append(f"final-review-report.json review track {name} has unknown command {command!r}")
             sampled_rows = track.get("sampled_rows")
             sampled_files = track.get("sampled_files")
+            real_sample_count = 0
+            if not isinstance(sampled_rows, list):
+                errors.append(f"final-review-report.json review track {name} sampled_rows must be a list")
+            else:
+                for row_id in sampled_rows:
+                    if not isinstance(row_id, str) or not row_id.strip():
+                        errors.append(f"final-review-report.json review track {name} has invalid sampled row {row_id!r}")
+                        continue
+                    if row_id not in topic_ids:
+                        errors.append(f"final-review-report.json review track {name} sampled row {row_id} does not exist in topic index")
+                        continue
+                    real_sample_count += 1
+            if not isinstance(sampled_files, list):
+                errors.append(f"final-review-report.json review track {name} sampled_files must be a list")
+            else:
+                for sampled_file in sampled_files:
+                    if not isinstance(sampled_file, str) or not sampled_file.strip():
+                        errors.append(f"final-review-report.json review track {name} has invalid sampled file {sampled_file!r}")
+                        continue
+                    sample_path = Path(sampled_file)
+                    resolved = (sample_path if sample_path.is_absolute() else repo_root / sample_path).resolve(strict=False)
+                    if not resolved.is_relative_to(repo_root):
+                        errors.append(f"final-review-report.json review track {name} sampled file {sampled_file} is outside repo")
+                        continue
+                    if not resolved.is_file():
+                        errors.append(f"final-review-report.json review track {name} sampled file {sampled_file} does not exist")
+                        continue
+                    real_sample_count += 1
             sample_count = (
                 len(sampled_rows) if isinstance(sampled_rows, list) else 0
             ) + (
                 len(sampled_files) if isinstance(sampled_files, list) else 0
             )
+            if real_sample_count == 0:
+                errors.append(f"final-review-report.json review track {name} has no real sampled row or file")
             if track.get("row_based") is not False and sample_count < 5:
                 errors.append(f"final-review-report.json review track {name} has insufficient samples")
             if not isinstance(track.get("residual_risk"), str) or not track["residual_risk"].strip():

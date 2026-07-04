@@ -4,6 +4,7 @@ from typing import Any
 
 from . import pipeline_state as state
 from . import quality_gates
+from .docs_audit import PORTABLE_DOCS_AUDIT_COMMAND
 from .io_utils import now_iso, write_json
 
 
@@ -102,7 +103,7 @@ def write_final_review_report(
         _review_track(
             track="semantic-example-alignment",
             commands=[
-                ".venv/bin/python -m pytest -q tests/test_pipeline_quality_regressions.py::test_wwdc_image_understanding_second_example_stays_in_vision_domain tests/test_final_content_quality.py::test_known_cross_domain_recipe_leakage_rows_are_clean",
+                ".venv/bin/python -m pytest -q",
                 ".venv/bin/python scripts/apple_doc_pipeline.py validate",
             ],
             sampled_rows=protected_rows,
@@ -124,7 +125,6 @@ def write_final_review_report(
         _review_track(
             track="schema-and-quality-gates",
             commands=[
-                ".venv/bin/python -m pytest -q tests/test_final_content_quality.py::test_examples_include_recipe_provenance_and_domain_reason tests/test_final_content_quality.py::test_semantic_quality_counters_catch_recipe_mismatches_and_repetition",
                 "PYTHONWARNINGS=error::DeprecationWarning .venv/bin/python -m pytest -q",
                 ".venv/bin/python scripts/apple_doc_pipeline.py validate",
             ],
@@ -148,7 +148,7 @@ def write_final_review_report(
             track="public-safety-and-source-limits",
             commands=[
                 ".venv/bin/python scripts/apple_doc_pipeline.py validate",
-                ".venv/bin/python /Users/tomdobson/.codex/skills/robust-docs/scripts/audit_doc_system.py . --json",
+                PORTABLE_DOCS_AUDIT_COMMAND,
                 "git status --short --ignored",
             ],
             sampled_rows=_sample_row_ids(rows, limit=5),
@@ -157,6 +157,7 @@ def write_final_review_report(
                 "generated/source-graph.json",
                 "generated/extraction-coverage.json",
                 "generated/final-review-report.json",
+                "scripts/audit_docs.py",
                 "docs/reviews/final-release-audit.md",
             ],
             findings=[
@@ -220,7 +221,7 @@ def write_final_review_report(
     write_json(
         state.REPO_ROOT / "generated" / "final-review-report.json",
         {
-            "schema_version": 2,
+            "schema_version": 3,
             "generated_at": now_iso(),
             "status": "pass",
             "source_quality_status": source_quality_status,
@@ -236,6 +237,7 @@ def write_final_review_report(
             "verified_missing_availability_count": len(verified_missing_availability),
             "unresolved_missing_availability_count": len(missing_availability) - len(verified_missing_availability),
             "parser_limitation_count": parser_limitation_count,
+            "accepted_limitations": quality_gates.accepted_limitations_summary(rows),
             "final_content_counters": {
                 _final_counter_key(label): value
                 for label, value in final_content_counters.items()

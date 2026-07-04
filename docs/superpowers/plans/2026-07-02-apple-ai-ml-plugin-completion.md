@@ -47,8 +47,8 @@ This is a superseded Phase 5 completion snapshot. Use `docs/reviews/final-releas
 .venv/bin/python -m pytest -q
 PYTHONPATH=. .venv/bin/python tests/test_plugin_contract.py
 .venv/bin/python -m apple_ai_ml_plugin_pipeline --contract-smoke
-.venv/bin/python /Users/tomdobson/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py .
-for d in skills/*; do .venv/bin/python /Users/tomdobson/.codex/skills/.system/skill-creator/scripts/quick_validate.py "$d"; done
+.venv/bin/python validate_plugin.py .
+for d in skills/*; do .venv/bin/python scripts/quick_validate.py "$d"; done
 ```
 
 Run these sequentially because some contract tests temporarily mutate generated files and restore them.

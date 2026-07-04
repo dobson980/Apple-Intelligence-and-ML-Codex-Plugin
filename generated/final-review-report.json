@@ -1,6 +1,41 @@
 {
+  "accepted_limitations": {
+    "counts_by_primary_skill": {
+      "app-intents-apple-intelligence": 260,
+      "app-intents-testing": 72,
+      "apple-ai-media-vision": 3,
+      "apple-ai-performance-debugging": 1,
+      "apple-ai-safety-security": 2,
+      "core-ai": 122,
+      "core-ml": 391,
+      "core-spotlight-llm-search": 3,
+      "evaluations": 154,
+      "foundation-models": 318,
+      "image-playground": 46,
+      "music-understanding": 65,
+      "python-apple-fm-sdk": 17,
+      "visual-intelligence": 9
+    },
+    "counts_by_source_family": {
+      "apple-docc": 1414,
+      "apple-github": 3,
+      "coreai-optimization": 1,
+      "coreai-torch": 1,
+      "ml-explore-github": 1,
+      "python-apple-fm-sdk": 15,
+      "wwdc": 28
+    },
+    "counts_by_source_limitation_reason": {
+      "availability-not-present-in-source": 954,
+      "beta-without-version": 485,
+      "platform-present-without-version": 17
+    },
+    "missing_availability_rows": 954,
+    "total_rows": 1463,
+    "unresolved_rows": 0
+  },
   "coverage_status": "pass",
-  "example_count": 1738,
+  "example_count": 1740,
   "final_content_counters": {
     "boilerplate_example_count": 0,
     "cross-domain_recipe_leakage_count": 0,
@@ -15,11 +50,11 @@
     "weak_fallback_summary_count": 0,
     "weak_wwdc_cue_count": 0
   },
-  "generated_at": "2026-07-03T21:45:43Z",
+  "generated_at": "2026-07-04T00:07:47Z",
   "independent_review_tracks": [
     {
       "commands": [
-        ".venv/bin/python -m pytest -q tests/test_pipeline_quality_regressions.py::test_wwdc_image_understanding_second_example_stays_in_vision_domain tests/test_final_content_quality.py::test_known_cross_domain_recipe_leakage_rows_are_clean",
+        ".venv/bin/python -m pytest -q",
         ".venv/bin/python scripts/apple_doc_pipeline.py validate"
       ],
       "findings": [
@@ -35,7 +70,7 @@
         "Changed WWDC smoke-test selection to choose a distinct compatible recipe or emit one example."
       ],
       "residual_risk": "Pass-with-limits remains possible only for verified upstream Apple source omissions, not local recipe alignment gaps.",
-      "reviewed_at": "2026-07-03T21:45:43Z",
+      "reviewed_at": "2026-07-04T00:07:47Z",
       "reviewer": "codex",
       "row_based": true,
       "sampled_files": [
@@ -63,7 +98,6 @@
     },
     {
       "commands": [
-        ".venv/bin/python -m pytest -q tests/test_final_content_quality.py::test_examples_include_recipe_provenance_and_domain_reason tests/test_final_content_quality.py::test_semantic_quality_counters_catch_recipe_mismatches_and_repetition",
         "PYTHONWARNINGS=error::DeprecationWarning .venv/bin/python -m pytest -q",
         ".venv/bin/python scripts/apple_doc_pipeline.py validate"
       ],
@@ -80,7 +114,7 @@
         "Added semantic mismatch, cross-domain leakage, invalid cross-skill, missing provenance, repeated title, and repeated opening counters."
       ],
       "residual_risk": "The semantic gates depend on curated recipe metadata staying current when new recipe families are added.",
-      "reviewed_at": "2026-07-03T21:45:43Z",
+      "reviewed_at": "2026-07-04T00:07:47Z",
       "reviewer": "codex",
       "row_based": true,
       "sampled_files": [
@@ -111,7 +145,7 @@
     {
       "commands": [
         ".venv/bin/python scripts/apple_doc_pipeline.py validate",
-        ".venv/bin/python /Users/tomdobson/.codex/skills/robust-docs/scripts/audit_doc_system.py . --json",
+        ".venv/bin/python scripts/audit_docs.py --json",
         "git status --short --ignored"
       ],
       "findings": [
@@ -127,7 +161,7 @@
         "Preserved verified limitation evidence in generated rows and reports."
       ],
       "residual_risk": "Future Apple documentation changes may add availability or relationship metadata; rerun the canonical refresh before relying on beta API names.",
-      "reviewed_at": "2026-07-03T21:45:43Z",
+      "reviewed_at": "2026-07-04T00:07:47Z",
       "reviewer": "codex",
       "row_based": true,
       "sampled_files": [
@@ -135,6 +169,7 @@
         "generated/source-graph.json",
         "generated/extraction-coverage.json",
         "generated/final-review-report.json",
+        "scripts/audit_docs.py",
         "docs/reviews/final-release-audit.md"
       ],
       "sampled_rows": [
@@ -163,7 +198,7 @@
         "Kept skill SKILL.md files compact and detailed source-backed guidance in reference indexes."
       ],
       "residual_risk": "Skill quality remains bounded by the public Apple sources included in the current seed and WWDC manifests.",
-      "reviewed_at": "2026-07-03T21:45:43Z",
+      "reviewed_at": "2026-07-04T00:07:47Z",
       "reviewer": "codex",
       "row_based": true,
       "sampled_files": [
@@ -198,7 +233,7 @@
         "Kept the unaffiliated public-repo-safe plugin notice in user-facing docs and metadata."
       ],
       "residual_risk": "Final handoff assumes ignored cache/build/runtime directories remain ignored by git.",
-      "reviewed_at": "2026-07-03T21:45:43Z",
+      "reviewed_at": "2026-07-04T00:07:47Z",
       "reviewer": "codex",
       "row_based": true,
       "sampled_files": [
@@ -233,7 +268,7 @@
   },
   "public_safety_status": "pass",
   "remaining_limitations": "Verified upstream-source absences only; see generated/source-quality-report.md.",
-  "schema_version": 2,
+  "schema_version": 3,
   "source_quality_status": "pass-with-limits",
   "status": "pass",
   "topic_count": 1606,
